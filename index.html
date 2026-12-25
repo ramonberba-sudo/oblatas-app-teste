@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow,noimageindex">
 <meta name="theme-color" content="#770710">
 <title>Irmãs Oblatas do Cenáculo</title>
 <meta name="claude:search" content="Demonstração navegável do aplicativo das Irmãs Oblatas do Cenáculo. Reúne Evangelho do dia, orações, Santo Terço, avisos, o portal Por eles eu rogo com a caminhada do seminarista até a ordenação, a página Como ajudar com Pix e necessidades, o ateliê e a área das irmãs com painel. Visual bordô e marfim, pensado para celular. Dados de doação são de exemplo.">
@@ -488,11 +488,16 @@ details.or .co{padding:0 18px 18px}
 .ceu-brilho{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,244,214,.78) 0,rgba(233,200,130,.3) 34%,rgba(233,200,130,0) 68%);opacity:0}
 .ceu.f2 .ceu-brilho{animation:ceu-pulsa 1.8s ease-in-out .5s infinite both}
-.ceu-pomba{position:absolute;left:50%;top:50%;width:150px;height:124px;margin:-62px 0 0 -75px;opacity:0;transform:translateY(-44vh) scale(.6);
+.ceu-pomba{position:absolute;left:50%;top:50%;width:166px;height:138px;margin:-64px 0 0 -83px;opacity:0;transform:translateY(-44vh) scale(.6);
   transition:transform 1.7s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
 .ceu.f2 .ceu-pomba{opacity:1;transform:none}
-.ceu-pomba svg{width:100%;height:100%;fill:none;stroke:#fff8e6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,236,190,.85))}
-.ceu-pomba .au{stroke:#f0cf8a;stroke-width:1}
+.ceu-pomba svg{width:100%;height:100%;overflow:visible;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 9px rgba(255,236,190,.8))}
+.ceu-pomba .p,.ceu-pomba .c{fill:url(#pg);stroke:#dcc08c;stroke-width:.8}
+.ceu-pomba .c{fill:#fffaf0}
+.ceu-pomba .b{fill:#fff}
+.ceu-pomba .l{fill:none;stroke:#e2c792;stroke-width:1.1}
+.ceu-pomba .bi{fill:#e5b04e}
+.ceu-pomba .ol{fill:#4a0a12}
 .ceu-dons{position:relative;display:flex;gap:16px;align-items:flex-start;justify-content:center;height:34px;flex:none}
 .ceu-dons i{width:8px;height:8px;border-radius:50%;background:#f0cf8a;box-shadow:0 0 10px 3px rgba(255,226,160,.7);opacity:.1;transform:translateY(var(--y)) scale(.6);
   transition:opacity .5s ease,transform .5s ease}
@@ -953,11 +958,11 @@ details.or .co{padding:0 18px 18px}
         <h2>Digite o <i>PIN</i></h2>
         <p class="suave" style="margin-top:10px">Somente as irmãs têm acesso a esta área.</p>
         <label for="pin" class="peq" style="display:block;margin-top:14px">PIN da casa</label>
-        <input id="pin" type="password" inputmode="text" autocomplete="off" aria-describedby="pin-erro">
+        <p class="peq" id="pin-dica" style="margin:4px 0 8px;font-size:17px"><b>PIN de teste: Oblatas27</b></p>
+        <input id="pin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pin-erro">
         <div class="erro" id="pin-erro" role="alert"></div>
         <button class="bt" type="submit" id="bt-pin">Entrar</button>
         <p class="peq" id="pin-nota" style="margin-top:18px">Versão de demonstração: o PIN é só de exemplo e os dados são inventados.</p>
-        <p class="peq" id="pin-dica" style="margin-top:8px"><b>PIN desta demonstração: Oblatas27</b></p>
       </form>
     </div>
   </div>
@@ -1001,6 +1006,7 @@ details.or .co{padding:0 18px 18px}
    Com api_url vazio, a página lê os arquivos da pasta dados/ (demonstração).
    ============================================================ */
 const CONFIG = {
+  teste_fotos: {"NIT-01": "img/sem/NIT-01.jpg", "NIT-02": "img/sem/NIT-02.jpg", "NIT-03": "img/sem/NIT-03.jpg", "NIT-04": "img/sem/NIT-04.jpg", "NIT-05": "img/sem/NIT-05.jpg", "NIT-06": "img/sem/NIT-06.jpg", "NIT-07": "img/sem/NIT-07.jpg", "NIT-08": "img/sem/NIT-08.jpg", "NIT-09": "img/sem/NIT-09.jpg", "NIT-10": "img/sem/NIT-10.jpg", "NIT-11": "img/sem/NIT-11.jpg", "NIT-12": "img/sem/NIT-12.jpg", "NIT-13": "img/sem/NIT-13.jpg", "NIT-14": "img/sem/NIT-14.jpg", "NIT-15": "img/sem/NIT-15.jpg", "NIT-16": "img/sem/NIT-16.jpg", "NIT-17": "img/sem/NIT-17.jpg", "NIT-19": "img/sem/NIT-19.jpg", "NIT-22": "img/sem/NIT-22.jpg", "NIT-24": "img/sem/NIT-24.jpg", "NIT-25": "img/sem/NIT-25.jpg", "NIT-28": "img/sem/NIT-28.jpg", "NIT-34": "img/sem/NIT-34.jpg", "NIT-38": "img/sem/NIT-38.jpg", "NIT-39": "img/sem/NIT-39.jpg"},   // SO NO ENDERECO DE TESTE
   demo_mostrar_fotos: true,   // SO NA DEMONSTRACAO: mostra a foto mesmo sem autorizacao. No ar: false.
   api_url: 'https://script.google.com/macros/s/AKfycbw1jnAVBD1DYZQx_KnHr2MBONMEu6lH_waYvZedGxtZniNx0NdX4L_AohWORk89bs-5qw/exec',                // endereço do Apps Script da plataforma (termina em /exec). Vazio = demonstração.
   google_client_id: '',       // ID do cliente do Google (entrada com a conta Google). Vazio = entrada de demonstração.
@@ -1118,7 +1124,7 @@ const Api = {
   async necessidades() { return DEMO ? this._arquivo('necessidades') : this._lista('necessidades'); },
   async metas() { return DEMO ? this._arquivo('metas') : this._lista('metas'); },
   async pix() { return this._arquivo('pix'); },
-  async seminaristas() { return DEMO ? this._arquivo('seminaristas') : this._lista('seminaristas'); },
+  async seminaristas() { return DEMO ? this._arquivo('seminaristas') : (await this._lista('seminaristas')).map(s => Object.assign({}, s, {foto: s.foto || CONFIG.teste_fotos[s.id] || ''})); },
   async avisos() { return DEMO ? this._arquivo('avisos') : this._lista('avisos'); },
   async atualizacoes() {
     if (DEMO) return this._arquivo('atualizacoes');
@@ -1151,10 +1157,10 @@ const Api = {
       if (!r || !r.id) throw new Error('sortear');
       return r;
     }
-    let todos = (DEMO ? (await this._arquivo('seminaristas')).map(comDemo) : await this._lista('seminaristas'))
+    let todos = (DEMO ? (await this._arquivo('seminaristas')).map(comDemo) : await this.seminaristas())
       .filter(s => String(s.ativo || 'sim').toLowerCase() !== 'não' && (s.situacao || SITUACOES[0]) === SITUACOES[0] && (excluir || []).indexOf(s.id) < 0);
     // SO NA DEMONSTRACAO: sorteia entre os que ja tem foto, para o cartao sempre sair com foto.
-    if (DEMO && CONFIG.demo_mostrar_fotos) { const cf = todos.filter(s => s.foto); if (cf.length) todos = cf; }
+    if (CONFIG.demo_mostrar_fotos) { const cf = todos.filter(s => s.foto); if (cf.length) todos = cf; }
     if (!todos.length) throw new Error('sortear');
     const v = new Uint32Array(1); (window.crypto || window.msCrypto).getRandomValues(v);
     return todos[v[0] % todos.length];
@@ -1280,7 +1286,7 @@ function lerPerfil() { return lerJ(K.perfil, null); }
 function lerRogo() { return lerJ(K.rogo, null); }
 function lerRezei() { const v = lerJ(K.rezei, []); return Array.isArray(v) ? v : []; }
 function gravarRezei(v) { gravarJ(K.rezei, v); }
-function podeFoto(s) { return !!s.foto && (sim(s.autorizado) || (DEMO && CONFIG.demo_mostrar_fotos)); }
+function podeFoto(s) { return !!s.foto && (sim(s.autorizado) || CONFIG.demo_mostrar_fotos); }
 // etapa e notícias são dados pessoais: só com a autorização do seminarista (na demonstração aparecem com aviso)
 function podePessoal(s) { return sim(s.autorizado) || DEMO; }
 
@@ -1511,7 +1517,7 @@ async function abrirRogo() {
   if (g) {
     const s = await meuSeminarista();
     // SÓ NA DEMONSTRAÇÃO: um sorteio antigo, sem foto, é refeito para o cartão sair com foto
-    if (DEMO && CONFIG.demo_mostrar_fotos && !s.foto) { apagarJ(K.rogo); g = null; }
+    if (CONFIG.demo_mostrar_fotos && !s.foto) { apagarJ(K.rogo); g = null; }
     else {
       gravarJ(K.rogo, Object.assign({}, g, {foto: s.foto || '', autorizado: s.autorizado || 'não'}));
       await desenharRogo(s);
@@ -1584,11 +1590,7 @@ let toque = () => {};
    O sorteado chega ANTES da animação (Api.sortear) e a roleta só termina nele.
    Só usa transform e opacity. "Pular" aparece em 1,5 s. Sem som.
    ============================================================ */
-const POMBA = '<svg viewBox="0 0 120 100" aria-hidden="true"><circle class="au" cx="60" cy="74" r="16"/>' +
-  '<path d="M53 36C40 26 22 22 4 30c10 2 16 7 20 14-8 0-14 3-18 8 12 0 20 3 26 9 8-3 16-3 23 1"/>' +
-  '<path d="M67 36c13-10 31-14 49-6-10 2-16 7-20 14 8 0 14 3 18 8-12 0-20 3-26 9-8-3-16-3-23 1"/>' +
-  '<path d="M54 30l-4-18 7 8 3-12 3 12 7-8-4 18"/><path d="M54 30c-4 14-3 28 2 38M66 30c4 14 3 28-2 38"/>' +
-  '<circle cx="60" cy="74" r="7"/><path d="M57.500 80.500L60 88l2.500-7.500"/></svg>';
+const POMBA = '<svg viewBox="0 0 240 200" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fbe9c4"/></linearGradient></defs><path class="p" d="M120.0 128.0C124.0 143.9 139.3 163.7 150.3 167.7C152.2 161.2 136.6 140.4 120.0 128.0Z"/><path class="p" d="M120.0 128.0C105.6 135.8 90.0 155.3 88.8 167.1C95.6 167.3 112.0 147.1 120.0 128.0Z"/><path class="p" d="M120.0 128.0C122.1 145.9 135.0 170.8 145.8 177.7C148.6 171.2 135.4 145.2 120.0 128.0Z"/><path class="p" d="M120.0 128.0C106.3 139.7 92.9 164.4 93.2 177.2C100.2 175.8 114.3 150.4 120.0 128.0Z"/><path class="p" d="M120.0 128.0C119.3 147.2 128.3 175.8 138.0 185.2C141.8 179.0 132.6 149.1 120.0 128.0Z"/><path class="p" d="M120.0 128.0C108.2 143.1 98.7 171.5 100.9 184.9C107.6 182.0 117.8 152.5 120.0 128.0Z"/><path class="p" d="M120.0 128.0C116.4 147.7 121.1 178.8 129.3 190.3C134.0 184.5 129.4 152.0 120.0 128.0Z"/><path class="p" d="M120.0 128.0C110.5 145.6 105.4 176.7 109.6 190.1C115.8 186.0 121.5 153.8 120.0 128.0Z"/><path class="p" d="M120.0 128.0C113.4 147.5 113.2 180.0 119.5 193.0C125.0 187.8 125.5 154.0 120.0 128.0Z"/><path class="p" d="M110.0 98.0C98.7 108.3 89.9 129.6 92.3 140.4C98.7 139.1 108.2 117.1 110.0 98.0Z"/><path class="p" d="M103.7 91.7C91.2 101.8 80.0 123.5 81.2 135.1C87.8 134.1 99.8 111.6 103.7 91.7Z"/><path class="p" d="M97.4 85.4C83.7 95.2 69.9 117.0 69.8 129.1C76.6 128.5 91.2 105.9 97.4 85.4Z"/><path class="p" d="M91.1 79.1C76.1 88.4 59.7 110.1 58.2 122.6C65.2 122.4 82.6 100.0 91.1 79.1Z"/><path class="p" d="M84.9 72.9C68.5 81.4 49.3 102.8 46.4 115.6C53.6 115.7 73.8 93.7 84.9 72.9Z"/><path class="p" d="M78.6 66.6C60.9 74.3 39.0 95.0 34.6 107.8C41.9 108.5 64.9 87.2 78.6 66.6Z"/><path class="p" d="M72.3 60.3C53.4 67.0 28.7 86.7 22.8 99.5C30.2 100.6 56.1 80.4 72.3 60.3Z"/><path class="p" d="M66.0 54.0C45.9 59.6 18.4 77.9 11.0 90.5C18.4 92.1 47.2 73.3 66.0 54.0Z"/><path class="p" d="M67.0 54.0C46.0 58.5 16.5 75.3 7.8 87.5C15.3 89.6 46.2 72.4 67.0 54.0Z"/><path class="p" d="M67.0 53.6C45.0 55.0 12.2 67.3 1.4 78.2C8.6 81.3 42.8 68.8 67.0 53.6Z"/><path class="p" d="M67.0 53.2C44.6 51.3 9.5 58.5 -3.2 67.6C3.5 71.8 40.1 64.6 67.0 53.2Z"/><path class="p" d="M67.0 52.9C45.0 47.4 8.8 49.1 -5.3 56.1C0.8 61.3 38.4 59.9 67.0 52.9Z"/><path class="p" d="M67.0 52.5C46.2 43.7 10.4 39.7 -4.5 44.4C0.6 50.5 37.8 55.0 67.0 52.5Z"/><path class="p" d="M67.0 52.1C48.3 40.3 14.4 31.0 -0.9 33.4C3.2 40.1 38.4 50.2 67.0 52.1Z"/><path class="p" d="M67.0 51.8C51.1 37.5 20.3 23.5 5.4 23.7C8.1 31.0 40.0 45.8 67.0 51.8Z"/><path class="p" d="M67.0 51.4C54.5 35.4 27.7 17.7 13.6 16.0C14.9 23.4 42.5 42.0 67.0 51.4Z"/><path class="p" d="M67.0 51.0C58.0 34.1 35.9 13.8 22.8 10.4C22.7 17.7 45.5 39.0 67.0 51.0Z"/><path class="c" d="M112.0 92.0C102.8 96.6 96.0 108.9 98.4 116.5C103.9 116.9 111.2 104.2 112.0 92.0Z"/><path class="c" d="M106.5 87.0C96.7 91.0 88.7 103.1 90.3 111.0C95.7 111.8 104.4 99.5 106.5 87.0Z"/><path class="c" d="M101.0 82.0C90.7 85.4 81.3 97.1 82.1 105.3C87.6 106.5 97.6 94.5 101.0 82.0Z"/><path class="c" d="M95.5 77.0C84.8 79.7 74.1 90.9 74.0 99.3C79.3 100.9 90.7 89.5 95.5 77.0Z"/><path class="c" d="M90.0 72.0C78.9 74.0 66.8 84.5 65.9 93.0C71.1 95.0 83.8 84.3 90.0 72.0Z"/><path class="c" d="M84.5 67.0C73.0 68.2 59.7 77.9 57.8 86.5C63.0 88.9 77.0 78.9 84.5 67.0Z"/><path class="c" d="M79.0 62.0C67.2 62.3 52.6 71.2 49.9 79.6C54.9 82.4 70.1 73.4 79.0 62.0Z"/><path class="c" d="M73.5 57.0C61.4 56.4 45.7 64.2 42.1 72.4C46.9 75.6 63.3 67.8 73.5 57.0Z"/><path class="c" d="M68.0 52.0C55.7 50.5 39.0 57.0 34.4 65.0C39.0 68.6 56.5 62.0 68.0 52.0Z"/><path class="c" d="M70.0 54.0C59.0 51.9 43.9 57.2 39.8 64.5C43.8 68.1 59.6 62.8 70.0 54.0Z"/><path class="c" d="M70.0 53.5C59.8 48.9 43.9 50.5 38.2 56.7C41.2 61.1 57.8 59.7 70.0 53.5Z"/><path class="c" d="M70.0 53.0C61.2 46.2 45.3 44.0 38.3 48.6C40.3 53.7 56.7 56.2 70.0 53.0Z"/><path class="c" d="M70.0 52.5C63.0 43.8 48.1 38.0 40.2 40.8C40.9 46.2 56.3 52.5 70.0 52.5Z"/><path class="c" d="M70.0 52.0C65.2 41.9 52.1 32.8 43.7 33.7C43.2 39.1 56.7 48.8 70.0 52.0Z"/><path class="b" d="M120 106C108 96 88 74 68 54C63 48 62 43 66 42C72 42 78 50 88 58C100 67 110 70 120 72Z"/><g transform="matrix(-1 0 0 1 240 0)"><path class="p" d="M110.0 98.0C98.7 108.3 89.9 129.6 92.3 140.4C98.7 139.1 108.2 117.1 110.0 98.0Z"/><path class="p" d="M103.7 91.7C91.2 101.8 80.0 123.5 81.2 135.1C87.8 134.1 99.8 111.6 103.7 91.7Z"/><path class="p" d="M97.4 85.4C83.7 95.2 69.9 117.0 69.8 129.1C76.6 128.5 91.2 105.9 97.4 85.4Z"/><path class="p" d="M91.1 79.1C76.1 88.4 59.7 110.1 58.2 122.6C65.2 122.4 82.6 100.0 91.1 79.1Z"/><path class="p" d="M84.9 72.9C68.5 81.4 49.3 102.8 46.4 115.6C53.6 115.7 73.8 93.7 84.9 72.9Z"/><path class="p" d="M78.6 66.6C60.9 74.3 39.0 95.0 34.6 107.8C41.9 108.5 64.9 87.2 78.6 66.6Z"/><path class="p" d="M72.3 60.3C53.4 67.0 28.7 86.7 22.8 99.5C30.2 100.6 56.1 80.4 72.3 60.3Z"/><path class="p" d="M66.0 54.0C45.9 59.6 18.4 77.9 11.0 90.5C18.4 92.1 47.2 73.3 66.0 54.0Z"/><path class="p" d="M67.0 54.0C46.0 58.5 16.5 75.3 7.8 87.5C15.3 89.6 46.2 72.4 67.0 54.0Z"/><path class="p" d="M67.0 53.6C45.0 55.0 12.2 67.3 1.4 78.2C8.6 81.3 42.8 68.8 67.0 53.6Z"/><path class="p" d="M67.0 53.2C44.6 51.3 9.5 58.5 -3.2 67.6C3.5 71.8 40.1 64.6 67.0 53.2Z"/><path class="p" d="M67.0 52.9C45.0 47.4 8.8 49.1 -5.3 56.1C0.8 61.3 38.4 59.9 67.0 52.9Z"/><path class="p" d="M67.0 52.5C46.2 43.7 10.4 39.7 -4.5 44.4C0.6 50.5 37.8 55.0 67.0 52.5Z"/><path class="p" d="M67.0 52.1C48.3 40.3 14.4 31.0 -0.9 33.4C3.2 40.1 38.4 50.2 67.0 52.1Z"/><path class="p" d="M67.0 51.8C51.1 37.5 20.3 23.5 5.4 23.7C8.1 31.0 40.0 45.8 67.0 51.8Z"/><path class="p" d="M67.0 51.4C54.5 35.4 27.7 17.7 13.6 16.0C14.9 23.4 42.5 42.0 67.0 51.4Z"/><path class="p" d="M67.0 51.0C58.0 34.1 35.9 13.8 22.8 10.4C22.7 17.7 45.5 39.0 67.0 51.0Z"/><path class="c" d="M112.0 92.0C102.8 96.6 96.0 108.9 98.4 116.5C103.9 116.9 111.2 104.2 112.0 92.0Z"/><path class="c" d="M106.5 87.0C96.7 91.0 88.7 103.1 90.3 111.0C95.7 111.8 104.4 99.5 106.5 87.0Z"/><path class="c" d="M101.0 82.0C90.7 85.4 81.3 97.1 82.1 105.3C87.6 106.5 97.6 94.5 101.0 82.0Z"/><path class="c" d="M95.5 77.0C84.8 79.7 74.1 90.9 74.0 99.3C79.3 100.9 90.7 89.5 95.5 77.0Z"/><path class="c" d="M90.0 72.0C78.9 74.0 66.8 84.5 65.9 93.0C71.1 95.0 83.8 84.3 90.0 72.0Z"/><path class="c" d="M84.5 67.0C73.0 68.2 59.7 77.9 57.8 86.5C63.0 88.9 77.0 78.9 84.5 67.0Z"/><path class="c" d="M79.0 62.0C67.2 62.3 52.6 71.2 49.9 79.6C54.9 82.4 70.1 73.4 79.0 62.0Z"/><path class="c" d="M73.5 57.0C61.4 56.4 45.7 64.2 42.1 72.4C46.9 75.6 63.3 67.8 73.5 57.0Z"/><path class="c" d="M68.0 52.0C55.7 50.5 39.0 57.0 34.4 65.0C39.0 68.6 56.5 62.0 68.0 52.0Z"/><path class="c" d="M70.0 54.0C59.0 51.9 43.9 57.2 39.8 64.5C43.8 68.1 59.6 62.8 70.0 54.0Z"/><path class="c" d="M70.0 53.5C59.8 48.9 43.9 50.5 38.2 56.7C41.2 61.1 57.8 59.7 70.0 53.5Z"/><path class="c" d="M70.0 53.0C61.2 46.2 45.3 44.0 38.3 48.6C40.3 53.7 56.7 56.2 70.0 53.0Z"/><path class="c" d="M70.0 52.5C63.0 43.8 48.1 38.0 40.2 40.8C40.9 46.2 56.3 52.5 70.0 52.5Z"/><path class="c" d="M70.0 52.0C65.2 41.9 52.1 32.8 43.7 33.7C43.2 39.1 56.7 48.8 70.0 52.0Z"/><path class="b" d="M120 106C108 96 88 74 68 54C63 48 62 43 66 42C72 42 78 50 88 58C100 67 110 70 120 72Z"/></g><path class="b" d="M107 60C101 74 99 92 101 108C103 126 111 142 120 148C129 142 137 126 139 108C141 92 139 74 132 60C126 52 113 52 107 60Z"/><path class="l" d="M106 84q6 7 12 0"/><path class="l" d="M122 84q6 7 12 0"/><path class="l" d="M114 93q6 7 12 0"/><path class="l" d="M107 102q6 7 12 0"/><path class="l" d="M121 102q6 7 12 0"/><path class="l" d="M114 111q6 7 12 0"/><path class="bi" d="M103.500 41.500C98 42.500 94 45 91.500 48.500C96 49.500 101 49 105 47.500Z"/><path class="b" d="M132 66C136 54 135 40 128 33C121 27 110 28 105 35C102 39.500 102 45 104.500 49C108 53.500 108 59 106 66C112 74 126 74 132 66Z"/><circle class="ol" cx="111.500" cy="40" r="1.900"/></svg>';
 const espera = ms => new Promise(r => setTimeout(r, ms));
 async function sorteioDoCeu(s, noMeio) {
   // ----- as fotos que passam: no máximo 12 diferentes, repetidas em ciclo.
@@ -1813,7 +1815,7 @@ async function entrar(pin, silencioso) {
   desenharPainel(r);
   desenharCardSem();
 }
-$('#f-pin').addEventListener('submit', e => { e.preventDefault(); const v = $('#pin').value; if (!v.trim()) { $('#pin-erro').textContent = 'Digite o PIN.'; return; } entrar(v, false); });
+$('#f-pin').addEventListener('submit', e => { e.preventDefault(); const v = $('#pin').value.replace(/[\s.\u200b-\u200d\ufeff]/g, ''); if (!v.trim()) { $('#pin-erro').textContent = 'Digite o PIN.'; return; } entrar(v, false); });
 $('#bt-sair').addEventListener('click', () => {
   try { sessionStorage.removeItem('oblatas.painel'); } catch (e) {}
   ultimoPainel = null; psId = null;
