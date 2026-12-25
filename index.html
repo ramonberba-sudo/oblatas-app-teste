@@ -1,0 +1,2245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#770710">
+<title>Irmãs Oblatas do Cenáculo</title>
+<meta name="claude:search" content="Demonstração navegável do aplicativo das Irmãs Oblatas do Cenáculo. Reúne Evangelho do dia, orações, Santo Terço, avisos, o portal Por eles eu rogo com a caminhada do seminarista até a ordenação, a página Como ajudar com Pix e necessidades, o ateliê e a área das irmãs com painel. Visual bordô e marfim, pensado para celular. Dados de doação são de exemplo.">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plataforma das Irmãs Oblatas do Cenáculo · demonstração · celular primeiro */
+:root{
+  --bordo:#770710; --vinho:#430509; --vermelho:#B3271F; --ouro:#B98D45; --ouro-esc:#8a6426;
+  --linho:#E9DFCC; --marfim:#F7F1E6; --cafe:#2C1E1B; --cafe2:rgba(44,30,27,.74); --fio:rgba(119,7,16,.16);
+  --serif:"EB Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --barra:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--marfim);color:var(--cafe);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom));overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--bordo)}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--bordo);line-height:1.08;letter-spacing:-.01em}
+h1{font-size:40px} h2{font-size:32px} h3{font-size:24px}
+h1 i,h2 i{font-style:italic}
+p{margin:0 0 14px}
+.cx{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
+.sec{padding:44px 0}
+.sec.linho{background:var(--linho)}
+.sec.vinho{background:var(--vinho);color:var(--marfim)}
+.sec.vinho h2,.sec.vinho h3{color:var(--marfim)}
+.olho{font:600 13px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro-esc);margin-bottom:12px}
+.vinho .olho,.heroi .olho{color:var(--ouro)}
+.lead{font-size:19px;line-height:1.5}
+.suave{color:var(--cafe2)}
+.peq{font-size:15px;line-height:1.45;color:var(--cafe2)}
+.cit{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.2;color:var(--bordo)}
+.luzes{display:flex;gap:11px;align-items:center;margin:22px 0}
+.luzes span{width:6px;height:6px;border-radius:50%;background:var(--ouro)}
+.luzes span:nth-child(4){width:11px;height:11px;background:var(--vermelho)}
+.vinho .luzes span:nth-child(4),.heroi .luzes span:nth-child(4){background:var(--marfim)}
+.luzes.c{justify-content:center}
+.fio{height:1px;background:rgba(185,141,69,.6);margin:22px 0}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* botões */
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:14px 22px;border:1px solid var(--bordo);
+  border-radius:999px;background:var(--bordo);color:var(--marfim);font:600 17px/1.2 var(--sans);text-decoration:none;text-align:center;
+  transition:transform .15s ease, background .15s ease, opacity .15s ease}
+.bt:active{transform:scale(.98)}
+.bt:hover{background:#8d0d18}
+.bt.cl{background:transparent;color:var(--bordo)}
+.bt.cl:hover{background:rgba(119,7,16,.06)}
+.bt.ouro{background:var(--ouro);border-color:var(--ouro);color:var(--vinho)}
+.bt.ouro:hover{background:#c79b52}
+.bt.cm{background:transparent;border-color:rgba(247,241,230,.6);color:var(--marfim)}
+.bt.cm:hover{background:rgba(247,241,230,.08)}
+.bt[disabled]{opacity:.5;cursor:default}
+.bts{display:grid;gap:12px;margin-top:18px}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:8px}
+
+/* topo e navegação */
+.topo{background:var(--marfim);border-bottom:1px solid var(--fio);position:sticky;top:0;z-index:20}
+.topo .cx{display:flex;align-items:center;justify-content:space-between;height:60px}
+.topo .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.topo .marca img{height:40px;width:auto}
+.topo .sauda{font:italic 400 18px var(--serif);color:var(--bordo)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--marfim);border-top:1px solid var(--fio);
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--barra);text-decoration:none;
+  color:rgba(44,30,27,.66);font:500 12px/1.1 var(--sans);position:relative}
+.nav a svg{width:24px;height:24px}
+.nav a[aria-current="page"]{color:var(--bordo);font-weight:700}
+.nav a[aria-current="page"]::before{content:"";position:absolute;top:0;left:26%;right:26%;height:3px;background:var(--bordo);border-radius:0 0 3px 3px}
+
+/* telas */
+.tela{animation:entra .22s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* herói */
+.heroi{background:var(--vinho);color:var(--marfim);padding:34px 0 0;overflow:hidden;position:relative}
+.heroi .logo{width:132px;margin:0 auto 22px}
+.heroi h1{color:var(--marfim);font-style:italic;font-size:38px;text-align:center}
+.heroi .olho{text-align:center}
+.heroi .sub{text-align:center;color:rgba(247,241,230,.84);max-width:30em;margin:14px auto 0}
+.heroi .arco{width:min(78%,330px);aspect-ratio:3/3.5;margin:28px auto 0;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid rgba(185,141,69,.7);border-bottom:0;padding:8px 8px 0}
+.heroi .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0}
+
+/* cabeça das outras telas */
+.cab{background:var(--vinho);color:var(--marfim);padding:34px 0 38px;position:relative;overflow:hidden}
+.cab h1{color:var(--marfim)} .cab h1 i{color:var(--ouro);display:block}
+.cab p{color:rgba(247,241,230,.86);margin:14px 0 0;max-width:34em}
+.cab .ft{position:absolute;inset:0;opacity:.2}
+.cab .ft img{width:100%;height:100%;object-fit:cover}
+.cab .cx{position:relative}
+
+/* números */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--fio);border:1px solid var(--fio);border-radius:18px;overflow:hidden;margin-top:24px}
+.nums div{background:var(--marfim);padding:18px 16px}
+.nums b{display:block;font:400 38px/1 var(--serif);color:var(--bordo)}
+.nums span{font-size:15px;color:var(--cafe2)}
+
+/* caminhos */
+.caminhos{display:grid;gap:16px;margin-top:24px}
+.caminho{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;background:var(--marfim);border:1px solid var(--fio);border-radius:20px;padding:14px;text-decoration:none;color:var(--cafe);
+  transition:transform .15s ease, box-shadow .15s ease}
+.caminho:hover{box-shadow:0 10px 26px rgba(67,5,9,.10);transform:translateY(-2px)}
+.caminho .mini{width:96px;height:116px;border-radius:999px 999px 0 0;overflow:hidden;background:var(--linho)}
+.caminho .mini img{width:100%;height:100%;object-fit:cover}
+.caminho h3{font-size:25px;margin-bottom:4px}
+.caminho p{margin:0;font-size:16px;line-height:1.4;color:var(--cafe2)}
+.caminho .vai{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 15px var(--sans);color:var(--bordo)}
+.caminho .vai svg{width:18px;height:18px}
+
+.duas{display:grid;gap:26px}
+.arcofoto{border-radius:999px 999px 0 0;overflow:hidden;background:var(--linho);aspect-ratio:3/3.6;max-width:320px;margin:0 auto;width:100%}
+.arcofoto img{width:100%;height:100%;object-fit:cover}
+.lista{list-style:none;display:grid;gap:14px;margin:18px 0 0}
+.lista li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.lista li svg{color:var(--bordo);margin-top:1px}
+.vinho .lista li svg{color:var(--ouro)}
+
+/* selo de exemplo */
+.selo{display:inline-flex;align-items:center;gap:8px;background:#fff4d6;border:1px solid #d9b65c;color:#5b420b;border-radius:999px;padding:6px 14px 6px 10px;font:600 14px/1.2 var(--sans)}
+.selo svg{width:18px;height:18px}
+.prov{display:inline-block;background:rgba(185,141,69,.16);border:1px dashed var(--ouro);color:var(--ouro-esc);border-radius:8px;padding:3px 10px;font:600 13px/1.3 var(--sans)}
+
+/* rogo */
+.passos{counter-reset:p;list-style:none;display:grid;gap:16px;margin-top:20px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.passos li::before{content:counter(p);width:44px;height:44px;border-radius:50%;border:1px solid var(--ouro);display:grid;place-items:center;font:400 24px/1 var(--serif);color:var(--bordo)}
+.sorteio{background:var(--linho);border-radius:26px;padding:26px 20px;text-align:center;margin-top:-22px;position:relative;box-shadow:0 14px 34px rgba(67,5,9,.12)}
+.silhueta{width:150px;margin:0 auto 14px}
+.espera{padding:30px 0;text-align:center}
+.espera .luzes span{animation:pisca 1.05s ease-in-out infinite}
+.espera .luzes span:nth-child(2){animation-delay:.1s}.espera .luzes span:nth-child(3){animation-delay:.2s}.espera .luzes span:nth-child(4){animation-delay:.3s}
+.espera .luzes span:nth-child(5){animation-delay:.4s}.espera .luzes span:nth-child(6){animation-delay:.5s}.espera .luzes span:nth-child(7){animation-delay:.6s}
+@keyframes pisca{0%,100%{opacity:.25}50%{opacity:1}}
+.cartao{background:var(--vinho);color:var(--marfim);border-radius:26px;padding:26px 22px 28px;text-align:center;box-shadow:0 18px 40px rgba(67,5,9,.22);animation:entra .25s ease}
+.cartao .ano{font:600 13px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+.cartao .silhueta{width:170px;margin:18px auto 16px}
+.cartao .foto{width:170px;height:204px;margin:18px auto 16px;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid var(--ouro)}
+.cartao .foto img{width:100%;height:100%;object-fit:cover}
+.cartao .foto{width:210px;height:252px}
+.avisofoto{font-size:11px;letter-spacing:.04em;color:#E9DFCC;opacity:.75;margin:-6px auto 12px;max-width:240px}
+.cartao .nome{font:400 40px/1.05 var(--serif);color:var(--marfim);overflow-wrap:anywhere}
+.cartao .det{margin-top:12px;font-size:17px;line-height:1.4;color:rgba(247,241,230,.9)}
+.cartao .det small{display:block;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);margin-top:10px}
+.rezei{background:#fff;border:1px solid var(--fio);border-radius:22px;padding:22px 20px;margin-top:18px;transition:background .25s,border-color .25s}
+.rezei.feito{background:#f1f6ec;border-color:#b9cfa6}
+.rz-status{font:500 18px/1.4 var(--sans);color:var(--cafe);margin:0 0 14px}
+.rezei.feito .rz-status{color:#2f5a1e}
+.rz-semana{display:flex;justify-content:space-between;gap:6px;margin:0 0 12px}
+.rz-dia{flex:1;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--cafe2)}
+.rz-dia i{display:block;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;border:1.5px solid var(--ouro);background:transparent}
+.rz-dia.ok i{background:var(--bordo);border-color:var(--bordo);box-shadow:inset 0 0 0 5px #fff}
+.rz-dia.hoje{color:var(--bordo)}
+.rz-conta{font:400 15px/1.4 var(--sans);color:var(--cafe2);margin:0 0 16px}
+.rezei.feito #bt-rezei{background:transparent;color:#2f5a1e;border-color:#b9cfa6;pointer-events:none}
+.oracao{background:var(--marfim);border:1px solid var(--fio);border-radius:22px;padding:22px 20px;margin-top:18px}
+.oracao p.t{font:italic 400 21px/1.42 var(--serif);color:var(--cafe);margin:12px 0 0}
+.oracao p.t b{font-weight:500;color:var(--bordo)}
+
+/* ajudar */
+.pix{background:var(--marfim);border:1px solid var(--fio);border-radius:24px;padding:22px 20px;text-align:center}
+.pix .qr{width:212px;height:212px;margin:8px auto 14px;background:#fff;border-radius:14px;padding:12px;border:1px solid var(--fio)}
+.pix .qr svg{width:100%;height:100%;display:block}
+.pix dl{display:grid;gap:2px;margin:6px 0 4px}
+.pix dt{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-esc);margin-top:10px}
+.pix dd{font-size:18px}
+/* código técnico, só para conferência; o botão é que copia */
+.pix .cod{font:13px/1.35 ui-monospace,Consolas,monospace;word-break:break-all;background:var(--linho);border-radius:12px;padding:10px 12px;margin-top:14px;color:var(--cafe2);text-align:left}
+.itens{display:grid;gap:14px;margin-top:20px}
+.item{background:var(--marfim);border:1px solid var(--fio);border-radius:20px;padding:18px 18px 16px}
+.item .l1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item h3{font-size:24px}
+.item .cat{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cafe2);white-space:nowrap}
+.urg{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--sans);color:var(--vermelho);margin-top:4px}
+.urg svg{width:16px;height:16px}
+.medidor{height:10px;border-radius:5px;background:rgba(119,7,16,.12);overflow:hidden;margin:12px 0 8px}
+.medidor i{display:block;height:100%;border-radius:5px;background:var(--bordo);transition:width .6s ease}
+.medidor.ok i{background:var(--ouro-esc)}
+.item .q{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--cafe2)}
+.item .q b{color:var(--cafe);font-weight:600}
+.item .bt{min-height:50px;margin-top:14px;font-size:16px}
+.cheio{display:flex;align-items:center;gap:8px;margin-top:12px;font:600 15px var(--sans);color:var(--ouro-esc)}
+.cheio svg{width:20px;height:20px}
+.obras{display:grid;gap:16px;margin-top:20px}
+.obra{background:var(--marfim);border-radius:22px;overflow:hidden;color:var(--cafe)}
+.obra .cp{padding:20px}
+.obra .cid{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-esc)}
+.sec.vinho .obra h3{margin:4px 0 8px;color:var(--bordo)}
+.obra .falta{font:400 30px/1.1 var(--serif);color:var(--bordo);margin-top:6px}
+.formas{display:grid;gap:14px;margin-top:20px}
+.forma{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--marfim);border:1px solid var(--fio);border-radius:20px;padding:18px}
+.forma .ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--ouro);display:grid;place-items:center;color:var(--bordo)}
+.forma h3{font-size:22px;margin-bottom:4px}
+.forma p{margin:0;font-size:16px;line-height:1.42;color:var(--cafe2)}
+.forma a.lk{display:inline-block;margin-top:8px;font:600 15px var(--sans)}
+
+/* ateliê */
+.frentes{display:grid;gap:18px;margin-top:22px}
+.frente{background:var(--marfim);border:1px solid var(--fio);border-radius:24px;overflow:hidden}
+.frente .lg{height:190px;display:grid;place-items:center;background:#fff;border-bottom:1px solid var(--fio)}
+.frente .lg img{max-height:150px;max-width:70%;object-fit:contain}
+.frente .cp{padding:20px}
+.frente h3{margin-bottom:6px}
+.breve{display:inline-block;margin-top:6px;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-esc);border:1px solid var(--ouro);border-radius:999px;padding:5px 12px}
+
+/* painel */
+.pin{max-width:420px;margin:0 auto;text-align:center}
+.pin input{width:100%;min-height:58px;border:1px solid rgba(119,7,16,.4);border-radius:16px;background:#fff;font:500 24px var(--sans);letter-spacing:.3em;text-align:center;color:var(--cafe);padding:10px;margin:18px 0 4px}
+.erro{color:var(--vermelho);font:600 15px var(--sans);min-height:22px;margin:8px 0}
+.pcab{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cards{display:grid;gap:16px}
+.card{background:#fffdf8;border:1px solid var(--fio);border-radius:22px;padding:20px}
+.card h3{font-size:23px;margin-bottom:4px}
+.card .rot{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--cafe2)}
+.grande{font:400 42px/1.05 var(--serif);color:var(--cafe);margin:6px 0 2px}
+.estado{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px 7px 10px;font:600 15px var(--sans);margin-top:12px}
+.estado svg{width:20px;height:20px}
+.estado.ok{background:#e6efe2;color:#22521f;border:1px solid #9dbf97}
+.estado.falta{background:#fbe9e6;color:#8d1c14;border:1px solid #e0a59e}
+.trilho{position:relative;height:14px;border-radius:7px;background:rgba(119,7,16,.12);margin:16px 0 8px}
+.trilho i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--bordo)}
+.trilho u{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--cafe)}
+.leg{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--cafe2)}
+.linhas{display:grid;gap:12px;margin-top:14px}
+.ln{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;font-size:16px}
+.ln .v{font-weight:600;font-variant-numeric:tabular-nums}
+.ln .b{grid-column:1/-1;height:8px;border-radius:4px;background:rgba(119,7,16,.10);position:relative}
+.ln .b i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--bordo)}
+.ln .b u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--cafe)}
+.ln .s{grid-column:1/-1;font-size:14px;color:var(--cafe2);display:flex;align-items:center;gap:6px}
+.ln .s svg{width:16px;height:16px}
+.ln .s.ok{color:#22521f}.ln .s.falta{color:#8d1c14}
+.pessoas{list-style:none;display:grid;gap:0;margin-top:10px}
+.pessoas li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--fio);font-size:16px}
+.pessoas li span:last-child{color:var(--cafe2);text-align:right;white-space:nowrap}
+.pessoas li small{display:block;color:var(--cafe2);font-size:14px}
+.conta{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--bordo);color:var(--marfim);font:600 15px var(--sans);margin-left:8px;vertical-align:3px}
+.conta.al{background:var(--vermelho)}
+.tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.tab th{text-align:left;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cafe2);padding:8px 6px;border-bottom:1px solid var(--fio)}
+.tab td{padding:10px 6px;border-bottom:1px solid var(--fio);vertical-align:top}
+.tab td.n,.tab th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* esqueleto e aviso */
+.esq{border-radius:20px;height:110px;background:linear-gradient(90deg,rgba(119,7,16,.06),rgba(119,7,16,.12),rgba(119,7,16,.06));background-size:200% 100%;animation:esq 1.2s linear infinite}
+@keyframes esq{to{background-position:-200% 0}}
+.aviso{position:fixed;left:50%;bottom:calc(var(--barra) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--cafe);color:var(--marfim);
+  padding:13px 22px;border-radius:999px;font:600 16px var(--sans);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.aviso.on{opacity:1;transform:translateX(-50%)}
+
+.rodape{background:var(--vinho);color:rgba(247,241,230,.86);padding:40px 0 34px;text-align:center}
+.rodape img{width:120px;margin:0 auto 18px}
+.rodape .cit{color:var(--marfim);font-size:24px}
+.rodape a{color:var(--marfim)}
+.rodape .ct{display:grid;gap:6px;margin:18px 0;font-size:16px}
+.rodape .demo{font-size:14px;color:rgba(247,241,230,.6);margin-top:18px}
+
+/* telas maiores */
+@media (min-width:760px){
+  body{padding-bottom:0;font-size:18px}
+  h1{font-size:56px} h2{font-size:40px}
+  .sec{padding:72px 0}
+  .nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--fio);display:flex;justify-content:center;gap:6px;padding:0 22px;z-index:30}
+  .nav a{flex-direction:row;gap:8px;height:60px;padding:0 18px;font-size:16px}
+  .nav a[aria-current="page"]::before{top:auto;bottom:0;left:18px;right:18px;border-radius:3px 3px 0 0}
+  .topo{position:static}
+  .topo .cx{height:74px}
+  .topo .marca img{height:50px}
+  .aviso{bottom:30px}
+  .heroi{padding:64px 0 0}
+  .heroi .cx{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end}
+  .heroi .txt{padding-bottom:70px}
+  .heroi .logo{margin:0 0 30px;width:150px}
+  .heroi h1,.heroi .olho,.heroi .sub{text-align:left}
+  .heroi h1{font-size:60px}
+  .heroi .sub{margin-left:0}
+  .heroi .arco{width:100%;max-width:400px;margin:0 0 0 auto}
+  .cab{padding:64px 0}
+  .nums{grid-template-columns:repeat(4,1fr)}
+  .caminhos{grid-template-columns:repeat(3,1fr)}
+  .caminho{grid-template-columns:1fr;text-align:center;padding:26px 22px}
+  .caminho .mini{width:140px;height:170px;margin:0 auto}
+  .duas{grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .itens{grid-template-columns:repeat(2,1fr)}
+  .obras,.formas{grid-template-columns:repeat(2,1fr)}
+  .frentes{grid-template-columns:repeat(3,1fr)}
+  .rogo2{display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}
+  .rogo2 .oracao{margin-top:0}
+  .sorteio{max-width:560px;margin-left:auto;margin-right:auto;padding:40px}
+  .pixg{display:grid;grid-template-columns:380px 1fr;gap:50px;align-items:center}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards .larga{grid-column:1/-1}
+  .bts.lado{grid-template-columns:1fr 1fr}
+}
+
+/* ===== aplicativo: selo do seminarista, entrada, rezar, evangelho, orações, terços, avisos, caminhada ===== */
+.topo .cx{gap:12px}
+.selo-sem{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cafe);min-width:0;max-width:calc(100% - 56px);padding:4px 0 4px 6px}
+.selo-sem .fs{position:relative;flex:none;width:40px;height:40px}
+.selo-sem .fs img,.selo-sem .fs b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ouro);object-fit:cover;object-position:50% 18%;background:var(--linho);font:600 14px var(--sans);color:var(--bordo)}
+.selo-sem .fs u{position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:var(--vermelho);border:2px solid var(--marfim)}
+.selo-sem .st{font:500 14px/1.22 var(--sans);text-align:right;order:-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.selo-sem .st b{font-weight:700;color:var(--bordo)}
+.selo-sem.feito .st{color:#2f5a1e}.selo-sem.feito .st b{color:#2f5a1e}
+.selo-sem .st svg{width:15px;height:15px;vertical-align:-2px;margin-right:3px}
+.volta{display:inline-flex;align-items:center;gap:6px;color:var(--ouro);font:600 14px var(--sans);letter-spacing:.06em;text-decoration:none;margin-bottom:14px;min-height:32px}
+.volta svg{width:18px;height:18px;transform:rotate(180deg)}
+.portas{display:grid;gap:14px}
+.porta{display:grid;grid-template-columns:52px 1fr 22px;gap:14px;align-items:center;background:#fffdf8;border:1px solid var(--fio);border-radius:20px;padding:18px 16px;text-decoration:none;color:var(--cafe);transition:transform .15s ease, box-shadow .15s ease}
+.porta:hover{box-shadow:0 10px 26px rgba(67,5,9,.10);transform:translateY(-2px)}
+.porta .ic{width:52px;height:52px;border-radius:50%;border:1px solid var(--ouro);display:grid;place-items:center;color:var(--bordo)}
+.porta h3{font-size:25px;margin-bottom:2px}
+.porta p{margin:0;font-size:16px;line-height:1.4;color:var(--cafe2)}
+.porta>svg{color:var(--bordo);width:22px;height:22px}
+.hoje{display:grid;gap:14px}
+.hj{background:#fffdf8;border:1px solid var(--fio);border-radius:22px;padding:20px}
+.hj h3{font-size:25px;margin:2px 0 6px}
+.hj .ref{font:400 30px/1.1 var(--serif);color:var(--bordo);margin:4px 0 6px}
+.hj p{margin:0 0 4px}
+.hj .bt{margin-top:14px;min-height:50px;font-size:16px}
+.cor{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:1px solid rgba(44,30,27,.35);vertical-align:0}
+.entrada{text-align:left}
+.entrada h2{text-align:center}
+.entrada label{display:block;font:600 15px var(--sans);margin:16px 0 6px}
+.campo{width:100%;min-height:54px;border:1px solid rgba(119,7,16,.4);border-radius:14px;background:#fff;font:400 18px var(--sans);color:var(--cafe);padding:10px 14px}
+select.campo{appearance:auto}
+textarea.campo{min-height:84px;line-height:1.4}
+.nota{background:rgba(185,141,69,.14);border-left:3px solid var(--ouro);border-radius:0 10px 10px 0;padding:10px 12px;font-size:15px;line-height:1.4;color:var(--cafe);margin:14px 0 0}
+.ola{font:500 17px var(--sans);margin:0 0 6px}
+.sit{display:inline-flex;align-items:center;gap:7px;margin-top:12px;border-radius:999px;padding:6px 14px 6px 10px;font:600 15px var(--sans);border:1px solid var(--ouro);color:var(--marfim)}
+.sit svg{width:18px;height:18px}
+.sit.ord{background:var(--ouro);color:var(--vinho)}
+.sit.enc{border-color:rgba(247,241,230,.5);color:rgba(247,241,230,.9)}
+.sitc{font-size:13px;color:rgba(247,241,230,.72);margin-top:6px}
+.desde{margin-top:14px;padding-top:12px;border-top:1px solid rgba(185,141,69,.45);font:italic 400 19px var(--serif);color:var(--marfim)}
+.bloco{background:#fffdf8;border:1px solid var(--fio);border-radius:22px;padding:22px 20px;margin-top:18px}
+.bloco h3{font-size:24px;margin-bottom:6px}
+.bloco .cabb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bloco.graca{background:var(--vinho);color:var(--marfim);border-color:var(--vinho)}
+.bloco.graca h3{color:var(--marfim)}.bloco.graca .olho{color:var(--ouro)}
+.bloco.convite{background:var(--bordo);color:var(--marfim);border-color:var(--bordo)}
+.bloco.convite h3{color:var(--marfim);font-size:27px}.bloco.convite .olho{color:#e6c88e}
+.bloco.convite dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0;font-size:17px}
+.bloco.convite dt{color:#e6c88e;font:600 12px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.bloco.convite .falta{font:400 28px/1.1 var(--serif);margin:4px 0 12px}
+.etapas{list-style:none;margin:14px 0 0;position:relative}
+.etapas li{position:relative;padding:0 0 16px 38px;font-size:17px;color:var(--cafe2)}
+.etapas li::before{content:"";position:absolute;left:5px;top:4px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ouro);background:#fffdf8;z-index:1}
+.etapas li::after{content:"";position:absolute;left:13px;top:20px;bottom:-4px;width:1.5px;background:rgba(185,141,69,.6)}
+.etapas li:last-child{padding-bottom:0}.etapas li:last-child::after{display:none}
+.etapas li.f{color:var(--cafe)}.etapas li.f::before{background:var(--ouro)}
+.etapas li.a{color:var(--bordo);font-weight:700}
+.etapas li.a::before{left:1px;top:0;width:24px;height:24px;background:var(--bordo);border-color:var(--bordo);box-shadow:inset 0 0 0 4px #fffdf8}
+.etapas li small{display:block;font:500 13px var(--sans);color:var(--ouro-esc);letter-spacing:.04em}
+.tempo{list-style:none;margin:10px 0 0}
+.tempo li{padding:12px 0;border-top:1px solid var(--fio)}
+.tempo li time{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-esc)}
+.tempo li b{font-weight:600}
+.tempo li p{margin:2px 0 0;font-size:15px;color:var(--cafe2)}
+.novo{display:inline-block;background:var(--vermelho);color:#fff;border-radius:999px;padding:2px 9px;font:700 11px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-left:8px;vertical-align:2px}
+.lkb{background:none;border:0;text-decoration:underline;color:var(--cafe2);font-size:15px;padding:8px 0;min-height:36px}
+.datas{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.datas button{min-height:46px;min-width:46px;border-radius:50%;border:1px solid var(--bordo);background:transparent;color:var(--bordo);display:grid;place-items:center}
+.datas button[disabled]{opacity:.3}
+.datas button svg{width:20px;height:20px}
+.datas .dt{text-align:center;font:600 16px/1.3 var(--sans)}
+.datas .dt::first-letter,.pm::first-letter{text-transform:uppercase}
+.leitura{background:#fffdf8;border:1px solid var(--fio);border-radius:22px;padding:24px 20px}
+.leitura .ref{font:400 34px/1.1 var(--serif);color:var(--bordo);margin:6px 0 12px}
+.leitura .txt{font:400 21px/1.5 var(--serif);color:var(--cafe)}
+.leitura .txt sup{font:600 11px var(--sans);color:var(--ouro-esc);margin-right:2px}
+.grupo{margin-top:28px}.grupo:first-child{margin-top:0}
+.grupo>h3{margin-bottom:10px}
+details.or{background:#fffdf8;border:1px solid var(--fio);border-radius:18px;margin-top:10px;overflow:hidden}
+details.or summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;min-height:58px;font:500 18px/1.25 var(--sans);cursor:pointer}
+details.or summary::-webkit-details-marker{display:none}
+details.or summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--bordo);flex:none}
+details.or[open] summary::after{content:"–"}
+details.or[open] summary{color:var(--bordo);font-weight:600}
+details.or .co{padding:0 18px 18px}
+.reza{font:400 21px/1.48 var(--serif);color:var(--cafe)}
+.reza p{margin:0 0 12px}
+.fonte{font-size:14px;line-height:1.4;color:var(--cafe2);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid var(--bordo);background:transparent;color:var(--bordo);font:600 15px var(--sans)}
+.chip[aria-pressed="true"]{background:var(--bordo);color:var(--marfim)}
+.chip small{font-weight:500;opacity:.85}
+.tconta{background:#fffdf8;border:1px solid var(--fio);border-radius:24px;padding:22px 20px;margin-top:18px}
+.tconta .mis{border-bottom:1px solid var(--fio);padding-bottom:14px;margin-bottom:16px}
+.tconta .mis h3{font-size:25px;margin:2px 0 6px}
+.tconta .mis p{margin:0;font-size:16px;line-height:1.45;color:var(--cafe2)}
+.contas{display:flex;gap:7px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
+.contas i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ouro);background:transparent}
+.contas i.f{background:var(--bordo);border-color:var(--bordo)}
+.contas i.g{width:26px;height:26px;margin-top:-3px}
+.tconta .qual{font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-esc);text-align:center}
+.tconta .tit{font:400 28px/1.1 var(--serif);color:var(--bordo);text-align:center;margin:4px 0 12px}
+.bt.conta-bt{min-height:76px;font-size:20px;margin-top:16px}
+.tconta .prog{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:var(--cafe2)}
+.avs{display:grid;gap:14px}
+.av{background:#fffdf8;border:1px solid var(--fio);border-radius:22px;padding:20px}
+.av.dq{border:1px solid var(--ouro);box-shadow:0 10px 26px rgba(67,5,9,.08)}
+.av .tp{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-esc)}
+.av .tp svg{width:17px;height:17px}
+.av h3{font-size:25px;margin:6px 0 6px}
+.av .qd{font:600 16px/1.35 var(--sans);color:var(--bordo);margin:0 0 6px}
+.av p{margin:0 0 6px}
+.av .bt{margin-top:12px;min-height:50px;font-size:16px}
+.av .selo{margin-top:10px;font-size:13px;padding:4px 12px 4px 8px}
+.psg{display:grid;gap:12px;margin-top:12px}
+.psg label{display:block;font:600 14px var(--sans);margin-bottom:5px}
+.psn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.psn div{background:var(--linho);border-radius:14px;padding:12px}
+.psn b{display:block;font:400 30px/1 var(--serif);color:var(--bordo)}
+.psn span{font-size:14px;color:var(--cafe2)}
+.subt{font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-esc);margin:22px 0 4px;padding-top:16px;border-top:1px solid var(--fio)}
+@media (min-width:760px){
+  .topo{position:sticky;top:0}
+  .nav{top:74px}
+  .selo-sem .st{font-size:15px}
+  .portas{grid-template-columns:repeat(2,1fr)}
+  .hoje{grid-template-columns:repeat(2,1fr)}
+  .avs{grid-template-columns:repeat(2,1fr)}
+  .estreita{max-width:760px;margin-left:auto;margin-right:auto}
+  .psg.d2{grid-template-columns:1fr 1fr}
+}
+
+/* ===== gráficos de atingimento (bordô = atingido, linho = fundo, ouro = meta, verde = meta batida) ===== */
+.medidor,.trilho,.ln .b{background:var(--linho)}
+.item .medidor,.obra .medidor{background:rgba(119,7,16,.10)}
+.medidor.ok i{background:#3d6b3a}
+.trilho u,.ln .b u{background:var(--ouro-esc);width:3px}
+.anelg{display:flex;gap:18px;align-items:center;margin-top:14px}
+.anel{position:relative;width:118px;height:118px;flex:none}
+.anel svg{width:100%;height:100%;display:block}
+.anel-f{fill:none;stroke:var(--linho);stroke-width:10}
+.anel-v{fill:none;stroke:var(--bordo);stroke-width:10;stroke-linecap:round}
+.anel.ok .anel-v{stroke:#3d6b3a}
+.anel b{position:absolute;inset:0;display:grid;place-items:center;font:400 30px/1 var(--serif);color:var(--bordo);font-variant-numeric:tabular-nums}
+.anel.ok b{color:#2f5a1e}
+.batida{display:inline-flex;align-items:center;gap:6px;color:#2f5a1e;font:600 15px var(--sans)}
+.batida svg{width:18px;height:18px}
+.rz-meta{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:15px;color:var(--cafe2)}
+.rz-meta b{color:var(--cafe);font-weight:600}
+.rz-pts{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:0 0 16px}
+.rz-pts i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ouro);width:100%;max-width:15px}
+.rz-pts i.f{background:var(--bordo);border-color:var(--bordo)}
+.rz-pts i.d{opacity:.3}
+.grande,.falta,.psn b{font-variant-numeric:tabular-nums}
+@media (min-width:760px){.psn.tres{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== toque de luz: ondas douradas no ponto tocado ===== */
+.tq-camada{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.tq{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1.4px solid var(--ouro);opacity:0;transform:scale(.25);
+  animation:tq-onda .8s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d,0ms)}
+.tq.nucleo{border:0;background:radial-gradient(circle,rgba(255,244,214,.95),rgba(185,141,69,.55) 45%,rgba(185,141,69,0) 70%);animation-name:tq-nucleo;animation-duration:.6s}
+@keyframes tq-onda{0%{transform:scale(.25);opacity:.9}100%{transform:scale(var(--s,2.2));opacity:0}}
+@keyframes tq-nucleo{0%{transform:scale(.3);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:0}}
+.rz-dia i.agora{animation:rz-enche .5s cubic-bezier(.2,.8,.3,1.3)}
+@keyframes rz-enche{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* ===== sorteio em tela cheia: o Espírito Santo desce e as fotos giram até o sorteado ===== */
+.ceu{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 80% at 50% 18%,#6a0a12 0%,#430509 42%,#1d0204 100%);color:var(--marfim);overflow:hidden;
+  opacity:0;transition:opacity .45s ease;display:flex;flex-direction:column;align-items:center}
+.ceu.on{opacity:1}
+.ceu canvas{position:absolute;inset:0;width:100%;height:100%}
+.ceu-veni{position:relative;margin-top:max(6vh,30px);font:italic 400 30px/1.1 var(--serif);color:var(--ouro);opacity:0;transform:translateY(8px);
+  transition:opacity .7s ease,transform .7s ease;text-align:center}
+.ceu.f1 .ceu-veni{opacity:1;transform:none}
+.ceu-alto{position:relative;width:240px;height:138px;margin-top:8px;flex:none}
+.ceu-raios{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;
+  background:repeating-conic-gradient(from 0deg,rgba(255,236,190,.17) 0 4deg,rgba(255,236,190,0) 4deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 28%,transparent 60%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 28%,transparent 60%);
+  opacity:0;transition:opacity 1.2s ease;animation:ceu-gira 46s linear infinite}
+.ceu.f2 .ceu-raios{opacity:1}
+.ceu-brilho{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,214,.78) 0,rgba(233,200,130,.3) 34%,rgba(233,200,130,0) 68%);opacity:0}
+.ceu.f2 .ceu-brilho{animation:ceu-pulsa 1.8s ease-in-out .5s infinite both}
+.ceu-pomba{position:absolute;left:50%;top:50%;width:150px;height:124px;margin:-62px 0 0 -75px;opacity:0;transform:translateY(-44vh) scale(.6);
+  transition:transform 1.7s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.ceu.f2 .ceu-pomba{opacity:1;transform:none}
+.ceu-pomba svg{width:100%;height:100%;fill:none;stroke:#fff8e6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,236,190,.85))}
+.ceu-pomba .au{stroke:#f0cf8a;stroke-width:1}
+.ceu-dons{position:relative;display:flex;gap:16px;align-items:flex-start;justify-content:center;height:34px;flex:none}
+.ceu-dons i{width:8px;height:8px;border-radius:50%;background:#f0cf8a;box-shadow:0 0 10px 3px rgba(255,226,160,.7);opacity:.1;transform:translateY(var(--y)) scale(.6);
+  transition:opacity .5s ease,transform .5s ease}
+.ceu-dons i:nth-child(4){width:13px;height:13px;background:#fff8e6}
+.ceu-dons i.on{opacity:1;transform:translateY(var(--y)) scale(1)}
+.ceu-arco{position:relative;width:min(58vw,236px,30vh);aspect-ratio:5/6;margin-top:10px;flex:none;opacity:0;transform:translateY(16px) scale(.96);
+  transition:opacity .6s ease,transform .6s ease}
+.ceu.f3 .ceu-arco{opacity:1;transform:none}
+.ceu-janela{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;border:1.5px solid rgba(185,141,69,.8);background:var(--linho)}
+.ceu-fita{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.ceu-fita>div{width:100%;aspect-ratio:5/6;overflow:hidden;position:relative;background:var(--linho)}
+.ceu-fita img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ceu-fita svg{width:100%;height:100%;display:block}
+.ceu-fita b{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:400 30px var(--serif);color:var(--bordo)}
+.ceu-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(67,5,9,.6),rgba(247,241,230,.38) 50%,rgba(67,5,9,.6));opacity:0;pointer-events:none}
+.ceu-moldura{position:absolute;inset:-6px;border-radius:999px 999px 0 0;border:2px solid #f0cf8a;box-shadow:0 0 28px rgba(255,226,160,.85),inset 0 0 18px rgba(255,226,160,.45);
+  opacity:0;transition:opacity .6s ease;pointer-events:none}
+.ceu.f4 .ceu-moldura{opacity:1}
+.ceu-clarao{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,rgba(255,250,235,.95),rgba(255,236,190,.35) 40%,rgba(255,236,190,0) 72%);opacity:0;pointer-events:none}
+.ceu.f4 .ceu-clarao{animation:ceu-clarao .9s ease-out forwards}
+.ceu-nome{position:relative;margin-top:16px;font:400 38px/1.05 var(--serif);text-align:center;padding:0 20px;min-height:40px}
+.ceu-nome span{opacity:0;transition:opacity .35s ease;transition-delay:calc(var(--k) * 45ms)}
+.ceu.f5 .ceu-nome span{opacity:1}
+.ceu-det{position:relative;margin-top:8px;font-size:16px;line-height:1.4;text-align:center;color:rgba(247,241,230,.9);padding:0 24px;opacity:0;transform:translateY(6px);
+  transition:opacity .6s ease,transform .6s ease}
+.ceu.f6 .ceu-det{opacity:1;transform:none}
+.ceu-pular{position:absolute;right:14px;top:14px;background:none;border:1px solid rgba(247,241,230,.4);color:rgba(247,241,230,.85);border-radius:999px;padding:8px 16px;
+  font:500 14px var(--sans);min-height:40px;opacity:0;pointer-events:none;transition:opacity .4s ease;z-index:2}
+.ceu-pular.on{opacity:1;pointer-events:auto}
+@keyframes ceu-gira{to{transform:rotate(360deg)}}
+@keyframes ceu-pulsa{0%{transform:scale(.9);opacity:0}50%{transform:scale(1.08);opacity:1}100%{transform:scale(.92);opacity:.72}}
+@keyframes ceu-clarao{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- desenhos em traço fino -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 21V11a8 8 0 0 1 16 0v10M2.5 21h19M10 21v-5a2 2 0 0 1 4 0v5"/></symbol>
+  <symbol id="i-cruz" viewBox="0 0 24 24"><path d="M12 3v18M7 8h10"/></symbol>
+  <symbol id="i-maos" viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-9.4A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.6C19 15.800 12 20 12 20z"/></symbol>
+  <symbol id="i-chama" viewBox="0 0 24 24"><path d="M12 3c1 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3.200 2-4 .2 1.500 1 2.300 1.800 2.600C10.500 9 11 6 12 3z"/><path d="M9 21h6"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 19L4 20z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-baixa" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v5M12 17.500v.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.01"/></symbol>
+  <symbol id="i-cesta" viewBox="0 0 24 24"><path d="M4 10h16l-1.500 9h-13L4 10zM8 10l4-6 4 6"/></symbol>
+  <symbol id="i-banco" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 9v9M9.500 9v9M14.500 9v9M19 9v9M3 20h18"/></symbol>
+  <symbol id="i-sair" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></symbol>
+  <symbol id="i-terco" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v6.500M9.800 18.500h4.400"/></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.500 2h-15L6 17zM10 21.500h4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.500l5-3v9l-5-3"/></symbol>
+  <symbol id="i-bolo" viewBox="0 0 24 24"><path d="M5 20v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M3 20h18M12 11V7M12 4v.01"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="cx">
+    <a class="marca" href="#inicio" aria-label="Irmãs Oblatas do Cenáculo, início"><img src="img/simbolo_bordo.png" alt="" width="33" height="50"></a>
+    <span class="sauda" id="sauda">Veni Sancte Spiritus!</span>
+    <a class="selo-sem" id="selo" href="#rogo" hidden></a>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Áreas do aplicativo">
+  <a href="#inicio" data-t="inicio"><svg class="i"><use href="#i-casa"/></svg>Início</a>
+  <a href="#rezar" data-t="rezar"><svg class="i"><use href="#i-cruz"/></svg>Rezar</a>
+  <a href="#avisos" data-t="avisos"><svg class="i"><use href="#i-sino"/></svg>Avisos</a>
+  <a href="#ajudar" data-t="ajudar"><svg class="i"><use href="#i-maos"/></svg>Ajudar</a>
+  <a href="#irmas" data-t="irmas"><svg class="i"><use href="#i-chave"/></svg>Irmãs</a>
+</nav>
+
+<main>
+
+<!-- ============================== INÍCIO ============================== -->
+<section class="tela" id="t-inicio">
+  <div class="heroi">
+    <div class="cx">
+      <div class="txt">
+        <img class="logo" src="img/logo_branco.png" alt="Oblatas do Cenáculo" width="298" height="300">
+        <div class="olho">Veni Sancte Spiritus!</div>
+        <h1>Por eles eu rogo; e por eles eu me consagro</h1>
+        <p class="sub">Pelo triunfo do Espírito Santo e santificação das almas sacerdotais.</p>
+      </div>
+      <div class="arco"><img src="img/irma_arco.jpg" alt="Irmã Oblata do Cenáculo em oração, com coroa de flores" width="900" height="1097"></div>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-bottom:0">
+    <div class="cx">
+      <div class="olho">Hoje</div>
+      <div class="hoje">
+        <div class="hj" id="ini-ev"><div class="esq"></div></div>
+        <div class="hj" id="ini-aviso"><div class="esq"></div></div>
+      </div>
+      <div class="bts estreita"><a class="bt" href="#rezar"><svg class="i"><use href="#i-cruz"/></svg>Rezar com as irmãs</a></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="cx duas">
+      <div>
+        <div class="olho">Quem somos</div>
+        <h2>Irmãs Oblatas <i>do Cenáculo</i></h2>
+        <div class="luzes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="lead">Somos um instituto de vida consagrada fundado por Madre Viviane do Sagrado Coração de Jesus Sacerdote, em 1º de fevereiro de 2007.</p>
+        <p>Vivemos a maternidade espiritual: rezamos e nos oferecemos pelos sacerdotes e pelos seminaristas, a fim de que o Espírito Santo seja mais conhecido, amado e invocado, e se instaure um novo Pentecostes sacerdotal.</p>
+        <p class="suave">Nossa padroeira é Santa Elena Guerra. A Casa Mãe fica em Rio Bonito; há uma casa de missão no Rio de Janeiro e um terreno em Paciência, onde nascerá mais uma.</p>
+      </div>
+      <div class="nums">
+        <div><b>2007</b><span>ano da fundação</span></div>
+        <div><b>12</b><span>irmãs professas</span></div>
+        <div><b>3</b><span>noviças</span></div>
+        <div><b>6</b><span>postulante e vocacionadas internas</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec linho">
+    <div class="cx">
+      <div class="olho">Caminhe conosco</div>
+      <h2>Três modos de <i>estar perto</i></h2>
+      <div class="caminhos">
+        <a class="caminho" href="#rogo">
+          <div class="mini"><img src="img/crucifixo.jpg" alt="" loading="lazy" style="object-position:50% 40%"></div>
+          <div><h3>Rezar por um seminarista</h3><p>Receba um seminarista e acompanhe a caminhada dele até a ordenação.</p><span class="vai">Por eles eu rogo <svg class="i"><use href="#i-seta"/></svg></span></div>
+        </a>
+        <a class="caminho" href="#ajudar">
+          <div class="mini"><img src="img/altar.jpg" alt="" loading="lazy"></div>
+          <div><h3>Ajudar a casa</h3><p>Veja o que a casa precisa hoje e ajude com Pix, alimentos ou materiais.</p><span class="vai">Como ajudar <svg class="i"><use href="#i-seta"/></svg></span></div>
+        </a>
+        <a class="caminho" href="#atelie">
+          <div class="mini"><img src="img/irma_cirio.jpg" alt="" loading="lazy" style="object-position:50% 70%"></div>
+          <div><h3>Conhecer o ateliê</h3><p>Círios, alfaias e trabalhos feitos à mão pelas irmãs.</p><span class="vai">Ver o ateliê <svg class="i"><use href="#i-seta"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="cx duas">
+      <div class="arcofoto"><img src="img/elena.jpg" alt="Santa Elena Guerra, padroeira das Irmãs Oblatas do Cenáculo" loading="lazy"></div>
+      <div>
+        <div class="olho">Fale com as irmãs</div>
+        <h2>Estamos <i>à disposição</i></h2>
+        <ul class="lista">
+          <li><svg class="i"><use href="#i-zap"/></svg><span>WhatsApp <a href="https://wa.me/5521984060529" target="_blank" rel="noopener">(21) 98406-0529</a>, das 10h às 17h</span></li>
+          <li><svg class="i"><use href="#i-info"/></svg><span>E-mail <a href="mailto:oblatascomunicar@gmail.com">oblatascomunicar@gmail.com</a></span></li>
+          <li><svg class="i"><use href="#i-chama"/></svg><span>@oblatasdocenaculo no Instagram, no Facebook e no YouTube</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REZAR (porta de entrada) ============================== -->
+<section class="tela" id="t-rezar" hidden>
+  <div class="cab">
+    <div class="ft"><img src="img/crucifixo.jpg" alt=""></div>
+    <div class="cx">
+      <div class="olho">Veni Sancte Spiritus!</div>
+      <h1>Rezar <i>com as irmãs</i></h1>
+      <p class="lead">O Evangelho de cada dia, as orações, o Santo Terço e o seu seminarista.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="cx">
+      <div class="portas">
+        <a class="porta" href="#rogo"><div class="ic"><svg class="i"><use href="#i-cruz"/></svg></div><div><h3>Por eles eu rogo</h3><p id="porta-rogo">Receba um seminarista e acompanhe a caminhada dele até a ordenação.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
+        <a class="porta" href="#evangelho"><div class="ic"><svg class="i"><use href="#i-livro"/></svg></div><div><h3>Evangelho do dia</h3><p id="porta-ev">A Palavra de hoje.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
+        <a class="porta" href="#oracoes"><div class="ic"><svg class="i"><use href="#i-chama"/></svg></div><div><h3>Orações</h3><p>Ao Espírito Santo, pelos sacerdotes e as orações de todo dia.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
+        <a class="porta" href="#tercos"><div class="ic"><svg class="i"><use href="#i-terco"/></svg></div><div><h3>Terços</h3><p id="porta-terco">O Santo Terço, com os mistérios de hoje.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== POR ELES EU ROGO ============================== -->
+<section class="tela" id="t-rogo" hidden>
+  <div class="cab">
+    <div class="ft"><img src="img/crucifixo.jpg" alt=""></div>
+    <div class="cx">
+      <a class="volta" href="#rezar"><svg class="i"><use href="#i-seta"/></svg>Rezar</a>
+      <div class="olho">Veni Sancte Spiritus!</div>
+      <h1>Por eles <i>eu rogo</i></h1>
+      <p class="lead">Receba um seminarista e acompanhe a caminhada dele até a ordenação.</p>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-top:0">
+    <div class="cx">
+      <!-- entrada (cada pessoa com a sua conta) -->
+      <div id="rogo-entrada" class="sorteio entrada" hidden>
+        <div class="silhueta" data-silhueta></div>
+        <h2>Entre para <i>receber</i></h2>
+        <p class="suave" style="margin:12px 0 0;text-align:center">Assim o seu seminarista e os dias em que você rezou ficam ligados a você.</p>
+        <div id="entrada-google" hidden>
+          <div id="g-botao" style="display:flex;justify-content:center;margin-top:20px;min-height:44px"></div>
+        </div>
+        <form id="f-entrada" autocomplete="off" hidden>
+          <label for="en-nome">Seu primeiro nome</label>
+          <input class="campo" id="en-nome" type="text" maxlength="30" autocomplete="off" aria-describedby="en-erro">
+          <div class="erro" id="en-erro" role="alert"></div>
+          <button class="bt" type="submit">Entrar (demonstração)</button>
+          <p class="nota">No aplicativo publicado, a entrada será com a conta Google. Nesta demonstração o nome fica só neste aparelho.</p>
+        </form>
+        <p class="peq" id="en-priv" style="margin-top:14px">Privacidade: guardamos só o seu nome, o seu e-mail, o seminarista que você recebeu e os dias em que rezou. Ninguém mais vê esses dados.</p>
+      </div>
+      <!-- antes do sorteio -->
+      <div id="rogo-antes" class="sorteio" hidden>
+        <div class="silhueta" data-silhueta></div>
+        <p class="ola" data-ola></p>
+        <h2>Quem o Senhor <i>confia a você?</i></h2>
+        <p class="suave" style="margin:12px auto 0;max-width:26em">Toque no botão. Você receberá um dos seminaristas da Arquidiocese de Niterói, para acompanhá-lo com a sua oração até a ordenação.</p>
+        <div class="bts"><button class="bt" id="bt-sortear">Receber meu seminarista</button></div>
+        <p style="margin-top:6px"><button class="lkb" data-sair>Sair</button></p>
+      </div>
+      <!-- durante -->
+      <div id="rogo-espera" class="sorteio espera" hidden aria-live="polite">
+        <div class="cit">Veni Sancte Spiritus…</div>
+        <div class="luzes c"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="suave">Recebendo o seu seminarista.</p>
+      </div>
+      <!-- depois -->
+      <div id="rogo-depois" hidden style="margin-top:-22px;position:relative">
+        <div class="rogo2">
+          <div>
+            <div class="cartao" id="cartao"></div>
+            <div class="bts">
+              <button class="bt cl" id="bt-guardar"><svg class="i"><use href="#i-baixa"/></svg>Guardar a imagem</button>
+            </div>
+          </div>
+          <div>
+            <div id="convite"></div>
+            <div id="situacao-msg"></div>
+            <div class="rezei graf" id="rezei">
+              <div class="olho" style="margin-bottom:8px">Minha oração</div>
+              <p class="rz-status" id="rz-status" aria-live="polite"></p>
+              <div class="rz-semana" id="rz-semana" aria-hidden="true"></div>
+              <p class="rz-conta" id="rz-conta"></p>
+              <div id="rz-mes"></div>
+              <button class="bt" id="bt-rezei"><svg class="i"><use href="#i-cruz"/></svg><span>Rezei por ele hoje</span></button>
+              <p class="peq" id="rz-desfazer-l" hidden><button class="lkb" id="bt-rezei-desfazer">Marquei sem querer: desfazer</button></p>
+            </div>
+            <div class="bloco graf" id="caminhada"></div>
+            <div class="bloco" id="noticias"></div>
+            <div class="oracao">
+              <div class="olho" style="margin-bottom:8px">Oração pelo seu seminarista</div>
+              <span class="prov">Texto provisório, a aprovar pelas irmãs</span>
+              <p class="t" id="oracao"></p>
+            </div>
+            <p class="peq" style="margin-top:16px"><span data-ola></span> Você acompanha sempre o mesmo seminarista, ano após ano, até a ordenação.</p>
+            <div class="bts"><button class="bt cl" id="bt-refazer">Ver o sorteio de novo (demonstração)</button></div>
+            <p><button class="lkb" data-sair>Sair</button></p>
+          </div>
+        </div>
+      </div>
+      <div id="sair-conf" class="bloco estreita" hidden>
+        <p style="margin:0 0 12px">Sair apaga deste aparelho o seu nome, o seu seminarista e os dias rezados da demonstração.</p>
+        <div class="bts lado"><button class="bt" id="bt-sair-sim">Sair mesmo assim</button><button class="bt cl" id="bt-sair-nao">Continuar aqui</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec linho">
+    <div class="cx duas">
+      <div>
+        <div class="olho">Como funciona</div>
+        <h2>Uma caminhada <i>de oração</i></h2>
+        <ol class="passos">
+          <li><div><b>Receba um seminarista.</b> Cada pessoa recebe um, e todos são lembrados por igual.</div></li>
+          <li><div><b>Reze por ele.</b> Na Santa Missa, no terço, na oração de cada dia. O aplicativo lembra você.</div></li>
+          <li><div><b>Acompanhe a caminhada.</b> As irmãs avisam cada passo, até o convite para a ordenação.</div></li>
+        </ol>
+      </div>
+      <div>
+        <div class="olho">Para os seminaristas</div>
+        <h3>Você é seminarista?</h3>
+        <p style="margin-top:10px">Hoje cada seminarista aparece somente com o nome, a paróquia e a arquidiocese. A foto, a etapa e as notícias só entram com a sua autorização.</p>
+        <div class="bts"><a class="bt cl" href="autorizacao/">Autorizar minha foto e meus dados</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== EVANGELHO DO DIA ============================== -->
+<section class="tela" id="t-evangelho" hidden>
+  <div class="cab">
+    <div class="cx">
+      <a class="volta" href="#rezar"><svg class="i"><use href="#i-seta"/></svg>Rezar</a>
+      <div class="olho">Veni Sancte Spiritus!</div>
+      <h1>Evangelho <i>do dia</i></h1>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="cx"><div class="estreita" id="ev-corpo"><div class="esq"></div></div></div>
+  </div>
+</section>
+
+<!-- ============================== ORAÇÕES ============================== -->
+<section class="tela" id="t-oracoes" hidden>
+  <div class="cab">
+    <div class="cx">
+      <a class="volta" href="#rezar"><svg class="i"><use href="#i-seta"/></svg>Rezar</a>
+      <div class="olho">Veni Sancte Spiritus!</div>
+      <h1>Orações</h1>
+      <p class="lead">Toque no nome da oração para abrir o texto.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="cx"><div class="estreita" id="or-lista"><div class="esq"></div></div></div>
+  </div>
+</section>
+
+<!-- ============================== TERÇOS ============================== -->
+<section class="tela" id="t-tercos" hidden>
+  <div class="cab">
+    <div class="cx">
+      <a class="volta" href="#rezar"><svg class="i"><use href="#i-seta"/></svg>Rezar</a>
+      <div class="olho">Veni Sancte Spiritus!</div>
+      <h1>Santo <i>Terço</i></h1>
+      <p class="lead">Toque no botão a cada oração. O aplicativo conta as contas por você.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="cx"><div class="estreita" id="tc-corpo"><div class="esq"></div></div></div>
+  </div>
+</section>
+
+<!-- ============================== AVISOS ============================== -->
+<section class="tela" id="t-avisos" hidden>
+  <div class="cab">
+    <div class="ft"><img src="img/altar.jpg" alt=""></div>
+    <div class="cx">
+      <div class="olho">Veni Sancte Spiritus!</div>
+      <h1>Avisos <i>das irmãs</i></h1>
+      <p class="lead">A adoração, as transmissões ao vivo e os recados da casa.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="cx"><div class="avs" id="av-lista"><div class="esq"></div><div class="esq"></div></div></div>
+  </div>
+</section>
+
+<!-- ============================== COMO AJUDAR ============================== -->
+<section class="tela" id="t-ajudar" hidden>
+  <div class="cab">
+    <div class="ft"><img src="img/altar.jpg" alt=""></div>
+    <div class="cx">
+      <div class="olho">Veni Sancte Spiritus!</div>
+      <h1>Como <i>ajudar</i></h1>
+      <p class="lead">A casa vive da Providência. Veja o que falta hoje e escolha como deseja ajudar.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="cx pixg">
+      <div class="pix">
+        <div class="olho" style="margin-bottom:4px">Pix</div>
+        <div class="qr" id="qr" role="img" aria-label="QR Code do Pix"></div>
+        <dl>
+          <dt>Chave (CNPJ)</dt><dd id="pix-chave"></dd>
+          <dt>Favorecido</dt><dd id="pix-nome"></dd>
+        </dl>
+        <div class="bts"><button class="bt" id="bt-pix"><svg class="i"><use href="#i-copia"/></svg>Copiar o código Pix</button></div>
+        <div class="cod" id="pix-cod" aria-label="Código Pix copia e cola"></div>
+      </div>
+      <div>
+        <h2 style="margin-top:26px">Doe pelo <i>Pix</i></h2>
+        <ol class="passos">
+          <li><div>Abra o aplicativo do seu banco e escolha <b>Pix</b>.</div></li>
+          <li><div>Aponte a câmera para o QR Code, ou toque em <b>Copiar o código Pix</b> e cole no banco.</div></li>
+          <li><div>Confira o nome <b>Instituto Irmãs Oblatas do Cenáculo</b>, escolha o valor e confirme.</div></li>
+        </ol>
+        <p class="peq" style="margin-top:16px">Se desejar, envie o comprovante pelo WhatsApp, para que as irmãs possam agradecer e rezar por você.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec linho">
+    <div class="cx">
+      <div class="olho">O que a casa precisa hoje</div>
+      <h2>Necessidades <i>da casa</i></h2>
+      <p id="selo-nec" style="margin-top:14px"><span class="selo"><svg class="i"><use href="#i-info"/></svg>Dados de exemplo</span></p>
+      <div class="item graf" id="casa-mes" style="margin-top:20px" hidden></div>
+      <div class="itens" id="itens"><div class="esq"></div><div class="esq"></div><div class="esq"></div></div>
+    </div>
+  </div>
+
+  <div class="sec vinho">
+    <div class="cx">
+      <div class="olho">Obras e projetos</div>
+      <h2>O que estamos <i>construindo</i></h2>
+      <p id="selo-obras" style="margin-top:14px"><span class="selo"><svg class="i"><use href="#i-info"/></svg>Dados de exemplo</span></p>
+      <div class="obras" id="obras"><div class="esq"></div><div class="esq"></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="cx">
+      <div class="olho">Outras formas</div>
+      <h2>Há outros modos <i>de ajudar</i></h2>
+      <div class="formas">
+        <div class="forma"><div class="ic"><svg class="i"><use href="#i-banco"/></svg></div><div><h3>Depósito ou transferência</h3><p>As irmãs informam os dados da conta pelo WhatsApp.</p><a class="lk" data-zap="Veni Sancte Spiritus! Gostaria de ajudar a casa com um depósito ou transferência. Podem me informar os dados da conta?" target="_blank" rel="noopener">Pedir os dados</a></div></div>
+        <div class="forma"><div class="ic"><svg class="i"><use href="#i-chama"/></svg></div><div><h3>Círios e produtos</h3><p>Cada círio e cada peça do ateliê sustenta a vida de oração da casa.</p><a class="lk" href="#atelie">Conhecer o ateliê</a></div></div>
+        <div class="forma"><div class="ic"><svg class="i"><use href="#i-cesta"/></svg></div><div><h3>Alimentos e materiais</h3><p>Combine a entrega com as irmãs pelo WhatsApp, das 10h às 17h. Casa Mãe em Rio Bonito.</p><a class="lk" data-zap="Veni Sancte Spiritus! Gostaria de doar alimentos ou materiais para a casa. Como posso combinar a entrega?" target="_blank" rel="noopener">Combinar a entrega</a></div></div>
+        <div class="forma"><div class="ic"><svg class="i"><use href="#i-cruz"/></svg></div><div><h3>Oração</h3><p>Reze por um seminarista e acompanhe a caminhada dele até a ordenação.</p><a class="lk" href="#rogo">Por eles eu rogo</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ATELIÊ ============================== -->
+<section class="tela" id="t-atelie" hidden>
+  <div class="cab">
+    <div class="ft"><img src="img/santinhos.jpg" alt=""></div>
+    <div class="cx">
+      <div class="olho">Veni Sancte Spiritus!</div>
+      <h1>O ateliê <i>das irmãs</i></h1>
+      <p class="lead">O trabalho das mãos também é oração. Cada peça ajuda a sustentar a casa.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="cx">
+      <div class="frentes">
+        <div class="frente"><div class="lg"><img src="img/lumen_vertical.png" alt="Lumen Cordium, velas artesanais" loading="lazy"></div>
+          <div class="cp"><h3>Lumen Cordium</h3><p>Círios e velas artesanais, feitos pelas irmãs.</p><span class="breve">Catálogo em breve</span></div></div>
+        <div class="frente"><div class="lg"><img src="img/mather_christi.png" alt="Ateliê Mather Christi" loading="lazy"></div>
+          <div class="cp"><h3>Mather Christi</h3><p>Alfaias e amitos para o altar e para o sacerdote.</p><span class="breve">Catálogo em breve</span></div></div>
+        <div class="frente"><div class="lg"><img src="img/maos_providencia.png" alt="Mãos da Providência" loading="lazy"></div>
+          <div class="cp"><h3>Mãos da Providência</h3><p>Biscoitos, cocadas, terços e pulseiras, tudo feito à mão.</p><span class="breve">Catálogo em breve</span></div></div>
+      </div>
+      <div class="bts" style="max-width:420px;margin:28px auto 0"><a class="bt" data-zap="Veni Sancte Spiritus! Gostaria de conhecer os círios e os produtos do ateliê das irmãs." target="_blank" rel="noopener"><svg class="i"><use href="#i-zap"/></svg>Perguntar pelo WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ÁREA DAS IRMÃS ============================== -->
+<section class="tela" id="t-irmas" hidden>
+  <div class="cab">
+    <div class="cx">
+      <div class="olho">Área reservada</div>
+      <h1>Área <i>das irmãs</i></h1>
+      <p class="lead">A caminhada dos seminaristas, o que chegou, o que falta e a quem agradecer.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="pin-area">
+    <div class="cx">
+      <form class="pin" id="f-pin" autocomplete="off">
+        <svg class="i" style="width:44px;height:44px;color:var(--bordo);margin:0 auto 10px;display:block"><use href="#i-chave"/></svg>
+        <h2>Digite o <i>PIN</i></h2>
+        <p class="suave" style="margin-top:10px">Somente as irmãs têm acesso a esta área.</p>
+        <label for="pin" class="peq" style="display:block;margin-top:14px">PIN da casa</label>
+        <input id="pin" type="password" inputmode="text" autocomplete="off" aria-describedby="pin-erro">
+        <div class="erro" id="pin-erro" role="alert"></div>
+        <button class="bt" type="submit" id="bt-pin">Entrar</button>
+        <p class="peq" id="pin-nota" style="margin-top:18px">Versão de demonstração: o PIN é só de exemplo e os dados são inventados.</p>
+        <p class="peq" id="pin-dica" style="margin-top:8px"><b>PIN desta demonstração: Oblatas27</b></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="sec" id="painel" hidden>
+    <div class="cx">
+      <div class="pcab">
+        <span class="selo" id="selo-painel"><svg class="i"><use href="#i-info"/></svg>Dados de exemplo</span>
+        <button class="bt cl" id="bt-sair" style="margin-left:auto;width:auto;min-height:44px;padding:8px 18px;font-size:15px"><svg class="i" style="width:20px;height:20px"><use href="#i-sair"/></svg>Sair</button>
+      </div>
+      <div class="card" id="card-sem" style="margin-bottom:16px"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<button id="bt-zerar" type="button" style="position:fixed;left:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:40;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid rgba(119,7,16,.45);background:rgba(255,253,248,.94);color:#770710;font:600 12px Figtree,system-ui,sans-serif;box-shadow:0 4px 14px rgba(60,10,10,.18)">Zerar (provisório)</button>
+<footer class="rodape">
+  <div class="cx">
+    <img src="img/logo_branco.png" alt="Oblatas do Cenáculo" width="298" height="300" loading="lazy">
+    <div class="cit">Veni Lumen Cordium</div>
+    <div class="ct">
+      <span>Instituto Irmãs Oblatas do Cenáculo</span>
+      <span>Rio Bonito e Rio de Janeiro, RJ</span>
+      <span><a href="https://wa.me/5521984060529" target="_blank" rel="noopener">(21) 98406-0529</a> · <a href="mailto:oblatascomunicar@gmail.com">oblatascomunicar@gmail.com</a></span>
+      <span>@oblatasdocenaculo</span>
+    </div>
+    <div class="demo">Demonstração para aprovação das irmãs. Ainda não publicada.</div>
+  </div>
+</footer>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   CONFIGURAÇÃO
+   Na versão real, api_url recebe o endereço do Apps Script (termina em /exec).
+   Com api_url vazio, a página lê os arquivos da pasta dados/ (demonstração).
+   ============================================================ */
+const CONFIG = {
+  demo_mostrar_fotos: true,   // SO NA DEMONSTRACAO: mostra a foto mesmo sem autorizacao. No ar: false.
+  api_url: 'https://script.google.com/macros/s/AKfycbw1jnAVBD1DYZQx_KnHr2MBONMEu6lH_waYvZedGxtZniNx0NdX4L_AohWORk89bs-5qw/exec',                // endereço do Apps Script da plataforma (termina em /exec). Vazio = demonstração.
+  google_client_id: '',       // ID do cliente do Google (entrada com a conta Google). Vazio = entrada de demonstração.
+  liturgia_url: '',           // no ar: 'https://liturgia.up.railway.app/v2/' (a mesma fonte do App Amparo). Vazio = só a reserva local.
+  whatsapp: '5521984060529'
+};
+// SÓ PARA TESTE NESTE COMPUTADOR: abrir com ?api=ENDEREÇO liga a página a um servidor nesta abertura.
+// Fora de localhost e 127.0.0.1 esse parâmetro é ignorado.
+(function () {
+  try {
+    if (['localhost', '127.0.0.1'].indexOf(location.hostname) < 0) return;
+    const u = new URLSearchParams(location.search).get('api');
+    if (u && /^https?:\/\//.test(u)) CONFIG.api_url = u;
+  } catch (e) {}
+})();
+/* TRÊS MODOS, decididos só pelo CONFIG:
+   'demo'     api_url vazio: tudo vem dos arquivos de dados/ e fica neste aparelho.
+   'ligado'   api_url preenchido e google_client_id vazio: a parte pública e a Área das irmãs usam a planilha;
+              a pessoa entra só com o primeiro nome e o seminarista, os dias rezados e o "Quero ir" ficam neste aparelho.
+   'completo' os dois preenchidos: entrada com a conta Google e tudo por pessoa na planilha. */
+const MODO = !CONFIG.api_url ? 'demo' : !CONFIG.google_client_id ? 'ligado' : 'completo';
+const DEMO = MODO === 'demo';
+
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const reais = (v, cent) => Number(v || 0).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL', minimumFractionDigits: cent ? 2 : 0, maximumFractionDigits: cent ? 2 : 0});
+const num = v => Number(v || 0).toLocaleString('pt-BR');
+const sim = v => String(v || '').trim().toLowerCase() === 'sim';
+const zap = texto => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto);
+const ico = n => '<svg class="i"><use href="#i-' + n + '"/></svg>';
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+function avisar(t) {
+  const a = $('#aviso'); a.textContent = t; a.classList.add('on');
+  clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove('on'), 2600);
+}
+
+/* ============================================================
+   GRÁFICOS ANIMADOS
+   O valor final já está escrito na tela (e no aria-label). A animação só "enche" até ele:
+   barras, anéis, números e os passos da caminhada. Dispara uma vez, quando o bloco entra na tela.
+   Com "reduzir movimento" ligado no aparelho, nada se move: o valor final aparece direto.
+   ============================================================ */
+const SEM_MOVIMENTO = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const fmtN = (v, f) => f === 'r' ? reais(v) : f === 'p' ? Math.round(v) + '%' : num(Math.round(v));
+const olheiro = ('IntersectionObserver' in window) && !SEM_MOVIMENTO ?
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { olheiro.unobserve(e.target); e.target._solta(); } }), {threshold: .15}) : null;
+function anel(pc, rotulo) {
+  // passou de 100%: o anel fecha e o texto mostra o excedente
+  const c = 2 * Math.PI * 52, p = Math.max(0, Math.min(100, pc));
+  return '<div class="anel' + (pc >= 100 ? ' ok' : '') + '" role="img" aria-label="' + esc(rotulo) + '"><svg viewBox="0 0 120 120"><circle class="anel-f" cx="60" cy="60" r="52"/>' +
+    '<circle class="anel-v" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(1) + '" style="stroke-dashoffset:' + (c * (1 - p / 100)).toFixed(1) + '"/></svg>' +
+    '<b data-n="' + pc + '" data-f="p">' + Math.round(pc) + '%</b></div>';
+}
+function animar(raiz) {
+  if (!olheiro || !raiz) return;
+  $$('.item,.obra,.card,.graf', raiz).forEach(g => {
+    if (g._graf) return; g._graf = true;
+    const bs = $$('.medidor i,.trilho i,.b i', g), ns = $$('[data-n]', g), as = $$('.anel-v', g), es = $$('.etapas li', g);
+    bs.forEach(b => { b._w = b.style.width; b.style.transition = 'none'; b.style.width = '0'; });
+    ns.forEach(n => { n._fim = n.textContent; n.textContent = fmtN(0, n.dataset.f); });
+    as.forEach(a => { a._d = a.style.strokeDashoffset; a.style.transition = 'none'; a.style.strokeDashoffset = a.getAttribute('stroke-dasharray'); });
+    es.forEach(e => { e.style.opacity = '.2'; });
+    g._solta = () => {
+      bs.forEach((b, i) => { void b.offsetWidth; b.style.transition = 'width .8s cubic-bezier(.2,.7,.2,1) ' + Math.min(i, 8) * 70 + 'ms'; b.style.width = b._w; });
+      as.forEach(a => { void a.getBoundingClientRect(); a.style.transition = 'stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)'; a.style.strokeDashoffset = a._d; });
+      es.forEach((e, i) => { e.style.transition = 'opacity .35s ease ' + i * 100 + 'ms'; e.style.opacity = ''; });
+      const t0 = performance.now(), dura = 800;
+      const passo = t => {
+        const k = Math.min(1, Math.max(0, (t - t0) / dura)), q = 1 - Math.pow(1 - k, 3);
+        ns.forEach(n => { n.textContent = k === 1 ? n._fim : fmtN(Number(n.dataset.n) * q, n.dataset.f); });
+        if (k < 1) requestAnimationFrame(passo);
+      };
+      if (ns.length) requestAnimationFrame(passo);
+    };
+    olheiro.observe(g);
+  });
+}
+
+/* ============================================================
+   PONTO DE TROCA: de onde vêm os dados
+   Hoje: arquivos em dados/*.json (mesmas colunas das abas da planilha).
+   Depois: Apps Script + Planilha. Só este bloco muda; as telas continuam iguais.
+   ============================================================ */
+const Api = {
+  _cache: {},
+  async _arquivo(nome) {
+    if (!this._cache[nome]) {
+      this._cache[nome] = fetch('dados/' + nome + '.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(nome); return r.json(); });
+    }
+    return this._cache[nome];
+  },
+  async _servidor(acao, dados) {
+    // text/plain evita a consulta prévia (CORS) do Apps Script
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
+    try {
+      const r = await fetch(CONFIG.api_url, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({acao}, dados || {})), signal: ctl.signal});
+      if (!r.ok) throw new Error(acao);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  },
+  // leitura pública do servidor: sempre uma lista, guardada por um minuto para a tela não esperar a cada toque
+  _pub: {},
+  async _lista(acao, dados) {
+    const ch = acao + JSON.stringify(dados || {}), c = this._pub[ch];
+    if (c && Date.now() - c.t < 60000) return c.p;
+    const p = this._servidor(acao, dados).then(l => { if (!Array.isArray(l)) throw new Error(acao); return l; });
+    this._pub[ch] = {t: Date.now(), p};
+    p.catch(() => { delete this._pub[ch]; });
+    return p;
+  },
+  limpar() { this._pub = {}; },
+  // ----- parte pública
+  async necessidades() { return DEMO ? this._arquivo('necessidades') : this._lista('necessidades'); },
+  async metas() { return DEMO ? this._arquivo('metas') : this._lista('metas'); },
+  async pix() { return this._arquivo('pix'); },
+  async seminaristas() { return DEMO ? this._arquivo('seminaristas') : this._lista('seminaristas'); },
+  async avisos() { return DEMO ? this._arquivo('avisos') : this._lista('avisos'); },
+  async atualizacoes() {
+    if (DEMO) return this._arquivo('atualizacoes');
+    const p = lerPerfil(), g = lerRogo();
+    // No ar completo: o servidor sabe quem é a pessoa e devolve as notícias gerais e as do seminarista dela.
+    if (MODO === 'completo' && p && p.sessao) return this._servidor('atualizacoes', {sessao: p.sessao});
+    // Ligado sem o Google: as notícias gerais (TODOS) e as do seminarista deste aparelho. Em qualquer caso,
+    // o servidor só entrega as de um seminarista se ele autorizou.
+    return this._lista('noticias', g ? {seminarista_id: g.id} : {});
+  },
+  async oracoes() { return this._arquivo('oracoes'); },
+  async tercos() { return this._arquivo('tercos'); },
+  async evangelhoReserva() { return this._arquivo('evangelho'); },
+  async evangelhoOnline(d) {
+    // Como no App Amparo: liturgia diária da Igreja no Brasil. Só roda com CONFIG.liturgia_url preenchido.
+    const u = CONFIG.liturgia_url + '?dia=' + String(d.getDate()).padStart(2, '0') + '&mes=' + String(d.getMonth() + 1).padStart(2, '0') + '&ano=' + d.getFullYear();
+    const r = await fetch(u); if (!r.ok) throw new Error('liturgia');
+    const l = await r.json(); let ev = l.leituras && l.leituras.evangelho; ev = Array.isArray(ev) ? ev[0] : ev;
+    return {liturgia: l.liturgia || '', cor: l.cor || '', referencia: String(ev.referencia || '').split('(')[0].trim(), texto: ev.texto || ''};
+  },
+  // ----- por pessoa (com a conta Google, no ar)
+  async entrarGoogle(credential) { return this._servidor('entrar', {credential}); },
+  async sortear(excluir) {
+    // Versão real: o servidor entrega o seminarista com MENOS pessoas rezando (distribui por igual),
+    // liga o sorteio à conta da pessoa e anota na planilha (aba PESSOAS).
+    // Ligado sem o Google: o sorteio é feito neste aparelho, sobre a lista que está HOJE na planilha.
+    const p = lerPerfil();
+    if (MODO === 'completo') {
+      const r = await this._servidor('sortear', {sessao: p && p.sessao, excluir: excluir || []});
+      if (!r || !r.id) throw new Error('sortear');
+      return r;
+    }
+    let todos = (DEMO ? (await this._arquivo('seminaristas')).map(comDemo) : await this._lista('seminaristas'))
+      .filter(s => String(s.ativo || 'sim').toLowerCase() !== 'não' && (s.situacao || SITUACOES[0]) === SITUACOES[0] && (excluir || []).indexOf(s.id) < 0);
+    // SO NA DEMONSTRACAO: sorteia entre os que ja tem foto, para o cartao sempre sair com foto.
+    if (DEMO && CONFIG.demo_mostrar_fotos) { const cf = todos.filter(s => s.foto); if (cf.length) todos = cf; }
+    if (!todos.length) throw new Error('sortear');
+    const v = new Uint32Array(1); (window.crypto || window.msCrypto).getRandomValues(v);
+    return todos[v[0] % todos.length];
+  },
+  marcarRezei(dia, feito) {
+    const p = lerPerfil(); if (MODO === 'completo' && p && p.sessao) this._servidor('rezei', {sessao: p.sessao, dia, feito}).catch(() => {});
+  },
+  queroIr(seminarista_id, quero) {
+    const p = lerPerfil(); if (MODO === 'completo' && p && p.sessao) this._servidor('queroir', {sessao: p.sessao, seminarista_id, quero}).catch(() => {});
+  },
+  async casaDoMes() {
+    // Versão real: o servidor devolve SÓ o percentual do mês (nunca valores nem nomes).
+    if (!DEMO) { const c = await this._servidor('casaDoMes'); if (!c || !(c.mes >= 1)) throw new Error('casaDoMes'); return c; }
+    // Na demonstração o percentual sai dos dados de exemplo.
+    const [ent, metas] = await Promise.all([this._arquivo('entradas'), this._arquivo('metas')]);
+    const custo = Number((metas.find(m => m.tipo === 'custo_mensal') || {}).valor_meta || 0);
+    const chave = e => { const p = String(e.data).split('/'); return p[2] + '-' + p[1]; };
+    const atual = ent.map(chave).sort().pop(), doMes = ent.filter(e => chave(e) === atual && e.destino === 'CASA');
+    return {pc: custo ? 100 * doMes.reduce((t, e) => t + Number(e.valor), 0) / custo : 0, mes: +atual.split('-')[1], dia: Math.max.apply(null, doMes.map(e => +String(e.data).split('/')[0]))};
+  },
+  // ----- parte reservada (só com PIN)
+  async painel(pin) {
+    // Versão real: o PIN vai ao servidor, é conferido lá (Propriedades do script) e só então
+    // o servidor devolve entradas e benfeitores. Esses dados nunca ficam em arquivo público.
+    if (!DEMO) return this._servidor('painel', {pin});
+    const demo = await this._arquivo('demo.exemplo');
+    const lim = v => String(v).trim().toLowerCase().replace(/^0/, 'o');   // aceita maiúsculas e o zero no lugar do O
+    if (lim(pin) !== lim(demo.pin_demo)) return {ok: false};
+    const [entradas, benfeitores, metas, necessidades] = await Promise.all(
+      ['entradas', 'benfeitores', 'metas', 'necessidades'].map(n => this._arquivo(n)));
+    return {ok: true, entradas, benfeitores, metas, necessidades};
+  },
+  // grava na planilha o que as irmãs mudaram na caminhada de um seminarista (o PIN vai junto e é conferido lá)
+  async salvarSeminarista(pin, id, campos, noticia) {
+    const r = await this._servidor('salvarSeminarista', {pin, id, campos, noticia: noticia || null});
+    this.limpar();
+    return r;
+  }
+};
+
+// sem ligação: um recado simples e um botão para tentar de novo (nunca tela em branco)
+function semRede(cx, denovo) {
+  cx.innerHTML = '<div class="semrede"><p>Não foi possível carregar agora. Confira a internet e tente de novo.</p>' +
+    '<button class="bt cl" type="button">Tentar de novo</button></div>';
+  $('button', cx).onclick = () => { cx.innerHTML = '<p class="peq">Carregando…</p>'; denovo(); };
+}
+const temExemplo = lista => DEMO || (lista || []).some(x => sim(x.exemplo));
+
+/* ============================================================
+   NAVEGAÇÃO
+   ============================================================ */
+const TELAS = ['inicio', 'rezar', 'rogo', 'evangelho', 'oracoes', 'tercos', 'avisos', 'ajudar', 'atelie', 'irmas'];
+const TITULOS = {inicio: 'Irmãs Oblatas do Cenáculo', rezar: 'Rezar', rogo: 'Por eles eu rogo', evangelho: 'Evangelho do dia', oracoes: 'Orações', tercos: 'Santo Terço',
+  avisos: 'Avisos das irmãs', ajudar: 'Como ajudar', atelie: 'Ateliê', irmas: 'Área das irmãs'};
+// na barra de baixo são cinco áreas; as outras telas acendem a área a que pertencem
+const NA_BARRA = {rogo: 'rezar', evangelho: 'rezar', oracoes: 'rezar', tercos: 'rezar', atelie: 'ajudar'};
+const jaAbriu = {};
+function mostrar() {
+  let t = location.hash.replace('#', '');
+  if (TELAS.indexOf(t) < 0) t = 'inicio';
+  TELAS.forEach(n => { $('#t-' + n).hidden = n !== t; });
+  const barra = NA_BARRA[t] || t;
+  $$('.nav a').forEach(a => { if (a.dataset.t === barra) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.title = t === 'inicio' ? TITULOS.inicio : TITULOS[t] + ' · Irmãs Oblatas do Cenáculo';
+  window.scrollTo(0, 0);
+  // telas que mudam com o dia ou com o que a pessoa fez: redesenham a cada visita
+  if (t === 'inicio' || t === 'rezar') abrirInicio();
+  if (t === 'rogo') abrirRogo();
+  if (t === 'evangelho') abrirEvangelho();
+  if (t === 'tercos') abrirTercos();
+  if (t === 'avisos') abrirAvisos();
+  if (!jaAbriu[t]) { jaAbriu[t] = true; if (t === 'ajudar') abrirAjudar(); if (t === 'oracoes') abrirOracoes(); if (t === 'irmas') abrirIrmas(); }
+  desenharSelo();
+}
+window.addEventListener('hashchange', mostrar);
+$$('[data-zap]').forEach(a => { a.href = zap(a.dataset.zap); });
+
+/* ============================================================
+   A CAMINHADA: etapas e situações
+   UM LUGAR SÓ para os nomes. Proposta nossa, A CONFIRMAR COM AS IRMÃS.
+   (Na planilha: aba ETAPAS e coluna "situacao" da aba SEMINARISTAS.)
+   ============================================================ */
+const ETAPAS = ['Propedêutico', 'Discipulado (Filosofia)', 'Configuração (Teologia)', 'Síntese pastoral', 'Diácono', 'Sacerdote'];
+const SITUACOES = ['Segue na caminhada', 'Ordenado diácono', 'Ordenado sacerdote', 'Encerrou a caminhada no seminário'];
+const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+
+/* ============================================================
+   O QUE FICA GUARDADO NO APARELHO
+   Chaves sem ano: a pessoa acompanha o mesmo seminarista ano após ano.
+   ============================================================ */
+const K = {perfil: 'oblatas.perfil', rogo: 'oblatas.rogo', rezei: 'oblatas.rezei', vistos: 'oblatas.vistos', queroir: 'oblatas.queroir', demo: 'oblatas.demo.irmas'};
+function lerJ(k, padrao) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? padrao : v; } catch (e) { return padrao; } }
+function gravarJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function apagarJ(k) { try { localStorage.removeItem(k); } catch (e) {} }
+// migração: as chaves antigas tinham o ano (oblatas.rogo.2027, oblatas.rezei.2027). Nada se perde.
+(function migrar() {
+  try {
+    const antigas = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^oblatas\.(rogo|rezei)\.\d{4}$/.test(k)) antigas.push(k); }
+    antigas.sort().forEach(k => {
+      const nova = k.replace(/\.\d{4}$/, ''), v = localStorage.getItem(k);
+      if (nova === K.rezei) { const junta = Array.from(new Set(lerJ(K.rezei, []).concat(JSON.parse(v) || []))).sort(); gravarJ(K.rezei, junta); }
+      else if (localStorage.getItem(nova) == null) localStorage.setItem(nova, v);
+      localStorage.removeItem(k);
+    });
+  } catch (e) {}
+})();
+
+const SILHUETA = '<svg viewBox="0 0 200 240" role="img" aria-label="Sem foto"><path d="M4 240V100a96 96 0 0 1 192 0v140z" fill="#E9DFCC" stroke="#B98D45" stroke-width="1.5"/>' +
+  '<g fill="none" stroke="#770710" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"><circle cx="100" cy="108" r="30"/>' +
+  '<path d="M40 239c0-38 26-62 60-62s60 24 60 62"/><path d="M86 180l14 14 14-14"/></g></svg>';
+$$('[data-silhueta]').forEach(e => { e.innerHTML = SILHUETA; });
+
+function diaLocal(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+const isoDe = t => { const p = String(t || '').split('/'); return p.length === 3 ? p[2] + '-' + p[1].padStart(2, '0') + '-' + p[0].padStart(2, '0') : ''; };
+const brDe = iso => { const p = String(iso).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+const dataDeIso = iso => { const p = String(iso).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+const dataLonga = d => DIAS[d.getDay()] + ', ' + d.getDate() + (d.getDate() === 1 ? 'º' : '') + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear();
+const mesAno = t => { const p = String(t || '').split('/'); return p.length === 2 ? MESES[+p[0] - 1] + ' de ' + p[1] : ''; };
+const paragrafos = t => String(t || '').split(/\n\s*\n/).map(p => '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('');
+
+function lerPerfil() { return lerJ(K.perfil, null); }
+function lerRogo() { return lerJ(K.rogo, null); }
+function lerRezei() { const v = lerJ(K.rezei, []); return Array.isArray(v) ? v : []; }
+function gravarRezei(v) { gravarJ(K.rezei, v); }
+function podeFoto(s) { return !!s.foto && (sim(s.autorizado) || (DEMO && CONFIG.demo_mostrar_fotos)); }
+// etapa e notícias são dados pessoais: só com a autorização do seminarista (na demonstração aparecem com aviso)
+function podePessoal(s) { return sim(s.autorizado) || DEMO; }
+
+// mudanças feitas na Área das irmãs durante a demonstração (ficam só neste aparelho)
+function demoIrmas() { const d = (DEMO && lerJ(K.demo, null)) || {}; return {sem: d.sem || {}, atualizacoes: d.atualizacoes || []}; }
+function comDemo(s) { const d = demoIrmas().sem[s.id]; return d ? Object.assign({}, s, d, {_demo: true}) : s; }
+
+// o seminarista deste aparelho, com o cadastro em dia
+async function meuSeminarista() {
+  const g = lerRogo(); if (!g) return null;
+  let s = g;
+  try { const a = (await Api.seminaristas()).find(x => x.id === g.id); if (a) s = Object.assign({}, g, comDemo(a)); } catch (e) {}
+  return s;
+}
+function etapaDe(s) {
+  if (s.situacao === 'Ordenado sacerdote') return ETAPAS.length - 1;
+  const i = ETAPAS.indexOf(s.etapa);
+  return s.situacao === 'Ordenado diácono' ? Math.max(ETAPAS.length - 2, i) : i;
+}
+async function noticiasDe(s) {
+  let base = []; try { base = await Api.atualizacoes(); } catch (e) {}
+  if (!Array.isArray(base)) base = [];
+  const hoje = diaLocal();
+  return base.concat(demoIrmas().atualizacoes)
+    .filter(u => (u.seminarista_id === s.id || u.seminarista_id === 'TODOS') && isoDe(u.data) && isoDe(u.data) <= hoje)
+    .sort((a, b) => isoDe(b.data).localeCompare(isoDe(a.data)) || String(b.id).localeCompare(String(a.id)));
+}
+function conviteDe(s) {
+  if (!s || !s.ordenacao_data || s.situacao === 'Encerrou a caminhada no seminário') return null;
+  const iso = isoDe(s.ordenacao_data); if (!iso) return null;
+  const dias = Math.round((dataDeIso(iso) - dataDeIso(diaLocal())) / 864e5);
+  if (dias < 0) return null;
+  return {iso, dias, tipo: String(s.ordenacao_tipo || 'sacerdotal').toLowerCase(), hora: s.ordenacao_hora || '', local: s.ordenacao_local || '', obs: s.ordenacao_observacao || ''};
+}
+
+/* ============================================================
+   SELO DO SEMINARISTA (cantinho do cabeçalho, em todas as telas)
+   ============================================================ */
+let alvoRogo = null;
+async function desenharSelo() {
+  const selo = $('#selo'), g = lerRogo();
+  if (!g || !lerPerfil()) { selo.hidden = true; $('#sauda').hidden = false; return; }
+  const s = await meuSeminarista();
+  const feito = lerRezei().includes(diaLocal());
+  const iniciais = s.nome.split(/\s+/).slice(0, 2).map(p => p.charAt(0)).join('').toUpperCase();
+  let novidade = false;
+  try { const vistos = lerJ(K.vistos, []); novidade = (await noticiasDe(s)).some(u => vistos.indexOf(u.id) < 0); } catch (e) {}
+  selo.className = 'selo-sem' + (feito ? ' feito' : '');
+  selo.innerHTML = '<span class="fs">' + (podeFoto(s) ? '<img src="' + esc(s.foto) + '" alt="">' : '<b>' + esc(iniciais) + '</b>') + (novidade ? '<u></u>' : '') + '</span>' +
+    '<span class="st">' + (feito ? ico('ok') + 'Você já rezou por <b>' + esc(s.nome) + '</b> hoje' : 'Reze hoje por <b>' + esc(s.nome) + '</b>') + '</span>';
+  selo.setAttribute('aria-label', (feito ? 'Você já rezou por ' + s.nome + ' hoje' : 'Reze hoje por ' + s.nome) + (novidade ? '. Há novidade sobre ele.' : '') + ' Abrir a minha oração.');
+  selo.hidden = false; $('#sauda').hidden = true;
+}
+$('#selo').addEventListener('click', e => {
+  e.preventDefault(); alvoRogo = 'rezei';
+  if (location.hash === '#rogo') abrirRogo(); else location.hash = '#rogo';
+});
+
+/* ============================================================
+   ENTRADA: cada pessoa com a sua conta
+   No ar: "Entrar com o Google" (CONFIG.google_client_id preenchido). O Google devolve um comprovante,
+   o servidor confere e guarda, por pessoa, o seminarista e os dias rezados (valem em qualquer aparelho).
+   Na demonstração: só o primeiro nome, guardado neste aparelho.
+   ============================================================ */
+function desenharEntrada() {
+  if (MODO === 'completo') {
+    $('#entrada-google').hidden = false; $('#f-entrada').hidden = true;
+    if (desenharEntrada.pronto) return; desenharEntrada.pronto = true;
+    const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = () => {
+      google.accounts.id.initialize({client_id: CONFIG.google_client_id, callback: async r => {
+        try {
+          const e = await Api.entrarGoogle(r.credential);
+          if (!e || !e.ok) { avisar('Não foi possível entrar. Tente de novo.'); return; }
+          gravarJ(K.perfil, {nome: e.nome, modo: 'google', sessao: e.sessao});
+          if (e.rogo) gravarJ(K.rogo, e.rogo);
+          gravarRezei(e.rezei || []); gravarJ(K.queroir, e.queroir || {});
+          abrirRogo(); desenharSelo();
+        } catch (x) { avisar('Não foi possível entrar. Tente de novo.'); }
+      }});
+      google.accounts.id.renderButton($('#g-botao'), {theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: 'pt-BR'});
+    };
+    sc.onerror = () => avisar('Sem ligação com o Google agora.');
+    document.head.appendChild(sc);
+  } else {
+    $('#entrada-google').hidden = true; $('#f-entrada').hidden = false;
+    if (MODO === 'ligado') {
+      $('#f-entrada button[type=submit]').textContent = 'Entrar';
+      $('#f-entrada .nota').textContent = 'No aplicativo publicado, a entrada será com a conta Google. Por enquanto, o seu nome, o seu seminarista e os dias rezados ficam só neste aparelho.';
+      $('#en-priv').textContent = 'Privacidade: por enquanto nada disso sai deste aparelho. Ninguém mais vê esses dados.';
+    }
+  }
+}
+$('#f-entrada').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = $('#en-nome').value.trim().replace(/\s+/g, ' ');
+  if (nome.length < 2) { $('#en-erro').textContent = 'Escreva o seu primeiro nome.'; return; }
+  $('#en-erro').textContent = ''; $('#en-nome').value = '';
+  gravarJ(K.perfil, {nome: nome, modo: 'demo'});
+  abrirRogo(); desenharSelo();
+});
+$$('[data-sair]').forEach(b => b.addEventListener('click', () => { $('#sair-conf').hidden = false; $('#sair-conf').scrollIntoView({block: 'center'}); }));
+$('#bt-sair-nao').addEventListener('click', () => { $('#sair-conf').hidden = true; });
+$('#bt-sair-sim').addEventListener('click', () => {
+  // no ar, o que é da pessoa continua guardado no servidor e volta quando ela entrar de novo
+  [K.perfil, K.rogo, K.rezei, K.vistos, K.queroir].forEach(apagarJ);
+  $('#sair-conf').hidden = true; abrirRogo(); desenharSelo(); window.scrollTo(0, 0);
+});
+
+/* ============================================================
+   POR ELES EU ROGO
+   ============================================================ */
+function oracaoDe(s) {
+  return '<b>Veni Sancte Spiritus!</b><br>Senhor Jesus, Sumo e Eterno Sacerdote, olhai por <b>' + esc(s.nome) + '</b>, que chamastes para seguir-vos mais de perto. ' +
+    'Dai-lhe um coração semelhante ao vosso, perseverança na vocação e alegria em vos servir. ' +
+    'Que o Espírito Santo o conduza, e que a Virgem Maria, Mãe da Igreja, o guarde.<br>Amém.<br><b>Veni Lumen Cordium.</b>';
+}
+function desdeDe(g) { const d = g && g.quando ? new Date(g.quando) : new Date(); return MESES[d.getMonth()] + ' de ' + d.getFullYear(); }
+
+// ----- Rezei hoje: lembrete de que a pessoa já rezou. A contagem não zera na virada do ano.
+function desenharRezei() {
+  const cx = $('#rezei'); if (!cx) return;
+  const s = lerRogo(); const nome = s ? s.nome : 'ele'; const dias = lerRezei(); const hoje = diaLocal(); const feito = dias.includes(hoje);
+  cx.classList.toggle('feito', feito);
+  $('#rz-status').textContent = feito ? 'Você já rezou hoje por ' + nome + '. Deus lhe pague.' : 'Hoje você ainda não rezou por ' + nome + '.';
+  const letras = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']; let h = '';
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = diaLocal(d);
+    h += '<div class="rz-dia' + (dias.includes(k) ? ' ok' : '') + (i === 0 ? ' hoje' : '') + '"><i></i>' + (i === 0 ? 'hoje' : letras[d.getDay()]) + '</div>'; }
+  $('#rz-semana').innerHTML = h;
+  const n = dias.length, ano = String(new Date().getFullYear()), noAno = dias.filter(d => d.slice(0, 4) === ano).length;
+  $('#rz-conta').textContent = n === 0 ? 'Quando rezar, toque no botão. Assim você sabe que hoje já rezou.' :
+    (n === 1 ? '1 dia de oração' : n + ' dias de oração') + ' desde o começo' + (noAno !== n ? ' (' + noAno + ' em ' + ano + ')' : '') + '.';
+  // meta pessoal simples: rezar todos os dias do mês
+  const ag = new Date(), ate = ag.getDate(), nd = new Date(ag.getFullYear(), ag.getMonth() + 1, 0).getDate(), pre = hoje.slice(0, 8);
+  const noMes = dias.filter(d => d.slice(0, 8) === pre).length, pcm = Math.round(100 * noMes / ate), rot = noMes + ' de ' + ate + (ate === 1 ? ' dia' : ' dias') + ' em ' + MESES[ag.getMonth()];
+  let pts = ''; for (let i = 1; i <= nd; i++) pts += '<i class="' + (dias.includes(pre + String(i).padStart(2, '0')) ? 'f' : i > ate ? 'd' : '') + '"></i>';
+  $('#rz-mes').innerHTML = '<div class="rz-meta"><span>Meta: rezar todos os dias</span><b>' + rot + '</b></div>' +
+    '<div class="medidor' + (pcm >= 100 ? ' ok' : '') + '" role="img" aria-label="Você rezou em ' + rot + '"><i style="width:' + Math.min(100, pcm) + '%"></i></div>' +
+    '<div class="rz-pts" aria-hidden="true">' + pts + '</div>';
+  $('#bt-rezei span').textContent = feito ? 'Rezado hoje' : 'Rezei por ele hoje';
+  $('#rz-desfazer-l').hidden = !feito;
+}
+function marcarRezei(feito) {
+  const h = diaLocal(); let v = lerRezei();
+  if (feito && !v.includes(h)) v.push(h); if (!feito) v = v.filter(d => d !== h);
+  gravarRezei(v); Api.marcarRezei(h, feito); desenharRezei(); desenharSelo();
+}
+$('#bt-rezei').addEventListener('click', () => {
+  marcarRezei(true);
+  const d = $('.rz-dia.hoje i'); if (d) { d.classList.add('agora'); const r = d.getBoundingClientRect(); toque(r.left + r.width / 2, r.top + r.height / 2); }
+  avisar('Oração de hoje anotada.');
+});
+$('#bt-rezei-desfazer').addEventListener('click', () => marcarRezei(false));
+
+const AVISO_DEMO = '<p class="nota">Demonstração: no ar, a etapa e as notícias só entram com a autorização dele.</p>';
+const SELO_EX = '<span class="selo">' + ico('info') + 'Dados de exemplo</span>';
+
+async function desenharRogo(s) {
+  const g = lerRogo(), comFoto = podeFoto(s), sit = s.situacao || SITUACOES[0];
+  const enc = sit === SITUACOES[3], ord = sit === SITUACOES[1] || sit === SITUACOES[2];
+  // ----- cartão: a foto só entra com "autorizado: sim" (na demonstração aparece com aviso)
+  $('#cartao').innerHTML =
+    '<div class="ano">Meu seminarista</div>' +
+    (comFoto ? '<div class="foto"><img src="' + esc(s.foto) + '" alt="Foto de ' + esc(s.nome) + '"></div>' + (sim(s.autorizado) ? '' : '<div class="avisofoto">Demonstração: no ar, a foto só entra com a autorização dele</div>') : '<div class="silhueta">' + SILHUETA + '</div>') +
+    '<div class="nome">' + esc(s.nome) + '</div>' +
+    '<div class="sit' + (ord ? ' ord' : enc ? ' enc' : '') + '">' + (enc ? '' : ico('ok')) + esc(sit) + '</div>' +
+    (s.situacao_confirmada ? '<div class="sitc">confirmado pelas irmãs em ' + esc(mesAno(s.situacao_confirmada)) + '</div>' : '') +
+    '<div class="det"><small>Paróquia ou comunidade</small>' + esc(s.paroquia) + '<small>Arquidiocese</small>' + esc(String(s.arquidiocese).replace(/^Arquidiocese de /, '')) + '</div>' +
+    '<div class="desde">Rezando por ele desde ' + esc(desdeDe(g)) + '</div>';
+  $('#oracao').innerHTML = oracaoDe(s);
+
+  // ----- convite para a ordenação
+  const cv = conviteDe(s), quero = lerJ(K.queroir, {});
+  $('#convite').innerHTML = !cv ? '' :
+    '<div class="bloco convite" id="bloco-convite"><div class="olho">Convite</div><h3>Você está convidado para a ordenação ' + esc(cv.tipo) + ' de ' + esc(s.nome) + '</h3>' +
+    '<dl><dt>Quando</dt><dd>' + esc(dataLonga(dataDeIso(cv.iso))) + (cv.hora ? ', às ' + esc(cv.hora.replace(':', 'h').replace(/h00$/, 'h')) : '') + '</dd>' +
+    (cv.local ? '<dt>Onde</dt><dd>' + esc(cv.local) + '</dd>' : '') + (cv.obs ? '<dt>Recado</dt><dd>' + esc(cv.obs) + '</dd>' : '') + '</dl>' +
+    '<div class="falta">' + (cv.dias === 0 ? 'É hoje.' : cv.dias === 1 ? 'É amanhã.' : 'Faltam ' + cv.dias + ' dias.') + '</div>' +
+    (quero[s.id] ? '<p style="margin:0 0 10px">' + 'Você marcou que pretende ir. As irmãs agradecem.</p><button class="bt cm" id="bt-quero" data-on="1">Não poderei ir</button>' :
+      '<button class="bt ouro" id="bt-quero">Quero ir</button><p class="peq" style="color:rgba(247,241,230,.8);margin:10px 0 0">Só marca a sua intenção, para as irmãs saberem quantos pretendem ir.</p>') +
+    (s._demo ? '<p style="margin:12px 0 0">' + SELO_EX + '</p>' : '') + '</div>';
+  const bq = $('#bt-quero');
+  if (bq) bq.onclick = () => { const q = lerJ(K.queroir, {}); if (bq.dataset.on) delete q[s.id]; else q[s.id] = true; gravarJ(K.queroir, q); Api.queroIr(s.id, !bq.dataset.on); desenharRogo(s); };
+
+  // ----- mensagem da situação
+  const ant = (g && g.anteriores) || [];
+  let m = '';
+  if (enc) m = '<div class="bloco" id="bloco-enc"><h3>Ele encerrou a caminhada no seminário</h3><p>Continue rezando pela vocação e pela vida dele.</p>' +
+    '<p class="suave">Se desejar, receba outro seminarista para acompanhar. ' + esc(s.nome) + ' continua na sua lembrança de oração.</p>' +
+    '<div class="bts"><button class="bt" id="bt-outro">Receber outro seminarista</button></div></div>';
+  else if (sit === SITUACOES[2]) m = '<div class="bloco graca"><div class="olho">Ação de graças</div><h3>Ele foi ordenado sacerdote</h3><p style="margin:0">Deus seja louvado. Continue rezando pelo seu ministério.</p></div>';
+  else if (sit === SITUACOES[1]) m = '<div class="bloco graca"><div class="olho">Ação de graças</div><h3>Ele foi ordenado diácono</h3><p style="margin:0">Deus seja louvado. Continue rezando por ele até a ordenação sacerdotal.</p></div>';
+  if (ant.length) m += '<p class="peq" style="margin-top:14px">Na sua lembrança de oração: ' + esc(ant.map(a => a.nome).join(', ')) + '.</p>';
+  $('#situacao-msg').innerHTML = m;
+  const bo = $('#bt-outro'); if (bo) bo.onclick = () => receber(true);
+
+  // ----- o caminho das etapas, até a ordenação
+  const et = etapaDe(s), mostraEt = podePessoal(s);
+  $('#caminhada').hidden = enc;
+  $('#caminhada').innerHTML = '<div class="olho" style="margin-bottom:6px">A caminhada dele</div><h3>Até a ordenação</h3>' +
+    '<p style="margin:0">Você está acompanhando <b>' + esc(s.nome) + '</b> até a ordenação.</p>' +
+    '<ol class="etapas">' + ETAPAS.map((e, i) => '<li class="' + (mostraEt && et >= 0 ? (i < et ? 'f' : i === et ? 'a' : '') : '') + '">' + esc(e) +
+      (mostraEt && i === et ? '<small>' + (i === ETAPAS.length - 1 ? 'Deus seja louvado' : 'Ele está aqui') + '</small>' : i === ETAPAS.length - 1 ? '<small>A meta: a ordenação sacerdotal</small>' : '') + '</li>').join('') + '</ol>' +
+    (et < 0 || !mostraEt ? '<p class="peq" style="margin:14px 0 0">As irmãs ainda não informaram em que etapa ele está.</p>' : '') +
+    (DEMO && !sim(s.autorizado) ? AVISO_DEMO : '');
+
+  // ----- notícias (secundário): linha do tempo curta
+  const nots = mostraEt ? await noticiasDe(s) : [], vistos = lerJ(K.vistos, []);
+  const novas = nots.filter(u => vistos.indexOf(u.id) < 0);
+  $('#noticias').innerHTML = '<div class="cabb"><div class="olho" style="margin:0">Notícias do seu seminarista</div>' + (nots.some(u => sim(u.exemplo)) ? SELO_EX : '') + '</div>' +
+    (nots.length ? '<ul class="tempo">' + nots.slice(0, 6).map(u => '<li><time>' + esc(u.data) + (u.tipo ? ' · ' + esc(u.tipo) : '') + '</time><b>' + esc(u.titulo) + '</b>' +
+      (vistos.indexOf(u.id) < 0 ? '<span class="novo">Novo</span>' : '') + (u.texto ? '<p>' + esc(u.texto) + '</p>' : '') + '</li>').join('') + '</ul>' :
+      '<p class="peq" style="margin:6px 0 0">Ainda não há notícias. Quando as irmãs escreverem, elas aparecem aqui.</p>') +
+    (DEMO && !sim(s.autorizado) ? AVISO_DEMO : '');
+  // ao abrir, o que era novo fica marcado como visto neste aparelho
+  if (novas.length) { gravarJ(K.vistos, vistos.concat(novas.map(u => u.id))); }
+
+  $$('[data-ola]').forEach(e => { const p = lerPerfil(); e.textContent = p ? 'Olá, ' + p.nome + '.' : ''; });
+  $('#rogo-entrada').hidden = true; $('#rogo-antes').hidden = true; $('#rogo-espera').hidden = true; $('#rogo-depois').hidden = false;
+  desenharRezei(); desenharSelo(); animar($('#rogo-depois'));
+}
+
+async function abrirRogo() {
+  const p = lerPerfil(); let g = lerRogo();
+  $$('[data-ola]').forEach(e => { e.textContent = p ? 'Olá, ' + p.nome + '.' : ''; });
+  $('#sair-conf').hidden = true; $('#rogo-espera').hidden = true;
+  if (!p) { $('#rogo-entrada').hidden = false; $('#rogo-antes').hidden = true; $('#rogo-depois').hidden = true; desenharEntrada(); return; }
+  if (g) {
+    const s = await meuSeminarista();
+    // SÓ NA DEMONSTRAÇÃO: um sorteio antigo, sem foto, é refeito para o cartão sair com foto
+    if (DEMO && CONFIG.demo_mostrar_fotos && !s.foto) { apagarJ(K.rogo); g = null; }
+    else {
+      gravarJ(K.rogo, Object.assign({}, g, {foto: s.foto || '', autorizado: s.autorizado || 'não'}));
+      await desenharRogo(s);
+      if (alvoRogo) { const el = $('#' + alvoRogo); alvoRogo = null; if (el) setTimeout(() => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 150), 60); }
+      return;
+    }
+  }
+  $('#rogo-entrada').hidden = true; $('#rogo-depois').hidden = true; $('#rogo-antes').hidden = false;
+}
+async function receber(outro) {
+  $('#rogo-antes').hidden = true; $('#rogo-depois').hidden = true; $('#rogo-espera').hidden = false;
+  window.scrollTo(0, 0);
+  try {
+    const atual = lerRogo();
+    const anteriores = ((atual && atual.anteriores) || []).concat(outro && atual ? [{id: atual.id, nome: atual.nome, ate: diaLocal()}] : []);
+    const s = await Api.sortear(anteriores.map(a => a.id));       // o sorteado vem ANTES da animação
+    gravarJ(K.rogo, {id: s.id, nome: s.nome, paroquia: s.paroquia, arquidiocese: s.arquidiocese, autorizado: s.autorizado || 'não', foto: s.foto || '',
+      quando: new Date().toISOString(), anteriores: anteriores});
+    const completo = await meuSeminarista();
+    if (SEM_MOVIMENTO) {
+      // sem giro: só um aparecer curto do cartão
+      await desenharRogo(completo);
+      try { $('#cartao').animate([{opacity: 0}, {opacity: 1}], {duration: 350, easing: 'ease-out'}); } catch (e) {}
+    } else {
+      try { await sorteioDoCeu(completo, () => { window.scrollTo(0, 0); desenharRogo(completo); }); }
+      catch (e) { const c = $('#ceu'); if (c) c.remove(); document.documentElement.style.overflow = ''; }
+      if ($('#rogo-depois').hidden) await desenharRogo(completo);
+    }
+  } catch (e) {
+    $('#rogo-espera').hidden = true; abrirRogo();
+    avisar('Não foi possível agora. Tente de novo.');
+  }
+}
+$('#bt-sortear').addEventListener('click', () => receber(false));
+$('#bt-refazer').addEventListener('click', () => {
+  [K.rogo, K.rezei, K.vistos, K.queroir].forEach(apagarJ);
+  desenharSelo();
+  receber(false);   // na demonstração, já toca o sorteio de novo
+});
+
+/* ============================================================
+   TOQUE DE LUZ (inspirado no toque do site do Hub: lá o logo se abre em ondas; aqui, uma luz dourada)
+   Só em botões e ligações. Sem movimento se o aparelho pedir.
+   ============================================================ */
+let toque = () => {};
+(function () {
+  if (SEM_MOVIMENTO) return;
+  const camada = document.createElement('div'); camada.className = 'tq-camada'; camada.setAttribute('aria-hidden', 'true'); document.body.appendChild(camada);
+  let ultimo = 0;
+  toque = (x, y) => {
+    const agora = Date.now(); if (agora - ultimo < 80) return; ultimo = agora;
+    [['tq nucleo', 0, 1], ['tq', 40, 2], ['tq', 170, 2.9]].forEach(o => {
+      const e = document.createElement('span'); e.className = o[0]; e.style.left = x + 'px'; e.style.top = y + 'px';
+      e.style.setProperty('--d', o[1] + 'ms'); e.style.setProperty('--s', o[2]); camada.appendChild(e);
+      setTimeout(() => e.remove(), 950 + o[1]);
+    });
+  };
+  addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('a,button,summary')) toque(e.clientX, e.clientY); }, {passive: true});
+})();
+
+/* ============================================================
+   O SORTEIO EM TELA CHEIA (cerca de 7 segundos)
+   0,0 s  a tela escurece em vinho; 0,15 s "Veni Sancte Spiritus!" em ouro
+   0,7 s  a pomba em luz desce do alto, com raios e um brilho que pulsa
+   1,3 s  o arco aparece; 1,4 s os sete dons acendem, um a um
+   1,7 s  as fotos giram dentro do arco, muito rápido, e vão desacelerando até 5,0 s
+   5,0 s  para no sorteado: clarão suave e a moldura acende em ouro
+   5,15 s o nome aparece letra a letra; 5,75 s paróquia e arquidiocese
+   6,5 s  a tela se desfaz e fica o cartão normal (já desenhado por baixo)
+   O sorteado chega ANTES da animação (Api.sortear) e a roleta só termina nele.
+   Só usa transform e opacity. "Pular" aparece em 1,5 s. Sem som.
+   ============================================================ */
+const POMBA = '<svg viewBox="0 0 120 100" aria-hidden="true"><circle class="au" cx="60" cy="74" r="16"/>' +
+  '<path d="M53 36C40 26 22 22 4 30c10 2 16 7 20 14-8 0-14 3-18 8 12 0 20 3 26 9 8-3 16-3 23 1"/>' +
+  '<path d="M67 36c13-10 31-14 49-6-10 2-16 7-20 14 8 0 14 3 18 8-12 0-20 3-26 9-8-3-16-3-23 1"/>' +
+  '<path d="M54 30l-4-18 7 8 3-12 3 12 7-8-4 18"/><path d="M54 30c-4 14-3 28 2 38M66 30c4 14 3 28-2 38"/>' +
+  '<circle cx="60" cy="74" r="7"/><path d="M57.500 80.500L60 88l2.500-7.500"/></svg>';
+const espera = ms => new Promise(r => setTimeout(r, ms));
+async function sorteioDoCeu(s, noMeio) {
+  // ----- as fotos que passam: no máximo 12 diferentes, repetidas em ciclo.
+  // PRIVACIDADE: podeFoto() decide. No ar, só passa a foto de quem autorizou; os demais passam em silhueta com as iniciais.
+  // Na demonstração (CONFIG.demo_mostrar_fotos) passam as fotos disponíveis.
+  let outros = [];
+  try { outros = (await Api.seminaristas()).map(comDemo).filter(x => x.id !== s.id && String(x.ativo || 'sim').toLowerCase() !== 'não'); } catch (e) {}
+  for (let i = outros.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = outros[i]; outros[i] = outros[j]; outros[j] = t; }
+  const comF = outros.filter(podeFoto).slice(0, 11), ciclo = comF.concat(outros.filter(x => !podeFoto(x)).slice(0, 11 - comF.length));
+  await Promise.race([Promise.all(ciclo.concat([s]).filter(podeFoto).map(x => carregarImagem(x.foto).catch(() => null))), espera(2500)]);   // pré-carrega, para não piscar
+
+  const iniciais = x => x.nome.split(/\s+/).slice(0, 2).map(p => p.charAt(0)).join('').toUpperCase();
+  const quadro = x => '<div data-id="' + esc(x.id) + '">' + (podeFoto(x) ? '<img src="' + esc(x.foto) + '" alt="">' : SILHUETA + '<b>' + esc(iniciais(x)) + '</b>') + '</div>';
+  const fila = []; if (ciclo.length) for (let i = 0; i < 33; i++) fila.push(ciclo[i % ciclo.length]);
+  fila.push(s);                                                 // o último quadro é sempre o sorteado
+  const ceu = document.createElement('div'); ceu.className = 'ceu'; ceu.id = 'ceu'; ceu.setAttribute('role', 'dialog'); ceu.setAttribute('aria-label', 'Recebendo o seu seminarista');
+  ceu.innerHTML = '<canvas aria-hidden="true"></canvas><button class="ceu-pular" type="button">Pular</button>' +
+    '<div class="ceu-veni">Veni Sancte Spiritus!</div>' +
+    '<div class="ceu-alto" aria-hidden="true"><div class="ceu-raios"></div><div class="ceu-brilho"></div><div class="ceu-pomba">' + POMBA + '</div></div>' +
+    '<div class="ceu-dons" aria-hidden="true">' + [0, 1, 2, 3, 4, 5, 6].map(k => '<i style="--y:' + ((k - 3) * (k - 3) * 2.4).toFixed(1) + 'px"></i>').join('') + '</div>' +
+    '<div class="ceu-arco"><div class="ceu-janela"><div class="ceu-fita">' + fila.map(quadro).join('') + '</div><div class="ceu-veu"></div><div class="ceu-clarao"></div></div><div class="ceu-moldura"></div></div>' +
+    '<div class="ceu-nome" aria-live="polite">' + s.nome.split('').map((c, k) => '<span style="--k:' + k + '">' + (c === ' ' ? '&nbsp;' : esc(c)) + '</span>').join('') + '</div>' +
+    '<div class="ceu-det">' + esc(s.paroquia) + '<br>' + esc(s.arquidiocese) + '</div>';
+  document.body.appendChild(ceu);
+  const rolagem = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+  const fita = $('.ceu-fita', ceu), veu = $('.ceu-veu', ceu), dons = $$('.ceu-dons i', ceu), pular = $('.ceu-pular', ceu), tela = $('canvas', ceu);
+  const ultimo = fila.length - 1, alt = fita.offsetHeight / fila.length;   // altura exata de cada quadro
+
+  // ----- partículas de luz, discretas
+  const L = tela.width = ceu.clientWidth, A = tela.height = ceu.clientHeight, ctx = tela.getContext('2d');
+  const luz = Array.from({length: 44}, () => ({x: Math.random() * L, y: Math.random() * A, r: .6 + Math.random() * 1.6, v: .25 + Math.random() * .7, f: Math.random() * 6.28, a: .15 + Math.random() * .5}));
+
+  const T = {veni: 150, pomba: 700, arco: 1300, dons: 1400, giro: 1700, para: 5000, nome: 5150, det: 5750, sai: 6500, fim: 7000};
+  let pulou = false, meio = false, saindo = false, t0 = 0;
+  const fazMeio = () => { if (!meio) { meio = true; try { noMeio(); } catch (e) {} } };
+  pular.addEventListener('click', () => { pulou = true; });
+  void ceu.offsetWidth; ceu.classList.add('on');
+
+  await new Promise(fim => {
+    const quadroA = agora => {
+      if (!t0) t0 = agora;
+      let t = agora - t0;
+      if (pulou && t < T.sai) { t0 = agora - T.sai; t = T.sai; ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'].forEach(c => ceu.classList.add(c)); dons.forEach(d => d.classList.add('on')); }
+      if (t >= T.veni) ceu.classList.add('f1');
+      if (t >= T.pomba) ceu.classList.add('f2');
+      if (t >= 900) fazMeio();                                   // o cartão é desenhado por baixo, com a tela já coberta
+      if (t >= T.arco) ceu.classList.add('f3');
+      if (t >= 1500 && t < T.sai) pular.classList.add('on');
+      dons.forEach((d, i) => { if (t >= T.dons + i * 170) d.classList.add('on'); });
+      // ----- o giro: muito rápido no começo, desacelera com suavização e para exatamente no sorteado
+      const k = Math.min(1, Math.max(0, (t - T.giro) / (T.para - T.giro))), pos = ultimo * (1 - Math.pow(1 - k, 4));
+      fita.style.transform = 'translate3d(0,' + (-pos * alt).toFixed(1) + 'px,0)';
+      veu.style.opacity = t < T.giro ? 0 : (.8 * Math.pow(1 - k, 2.2)).toFixed(3);    // véu de movimento enquanto está rápido
+      if (k === 1 && !ceu.dataset.parou) ceu.dataset.parou = fita.children[Math.round(pos)].dataset.id;
+      if (t >= T.para) ceu.classList.add('f4');
+      if (t >= T.nome) ceu.classList.add('f5');
+      if (t >= T.det) ceu.classList.add('f6');
+      // ----- luz caindo
+      ctx.clearRect(0, 0, L, A);
+      luz.forEach(p => { p.y += p.v; p.f += .02; if (p.y > A + 4) { p.y = -4; p.x = Math.random() * L; }
+        ctx.globalAlpha = p.a * (.6 + .4 * Math.sin(p.f * 3)); ctx.fillStyle = '#ffe9b8'; ctx.beginPath(); ctx.arc(p.x + Math.sin(p.f) * 6, p.y, p.r, 0, 6.2832); ctx.fill(); });
+      if (t >= T.sai && !saindo) { saindo = true; fazMeio(); pular.classList.remove('on'); ceu.classList.remove('on'); }
+      if (t >= T.fim) { fim(); return; }
+      requestAnimationFrame(quadroA);
+    };
+    requestAnimationFrame(quadroA);
+  });
+  document.documentElement.style.overflow = rolagem;
+  document.documentElement.dataset.roleta = ceu.dataset.parou || '';   // onde a roleta parou (usado no teste)
+  ceu.remove();
+}
+
+// imagem do cartão (1080 x 1350) desenhada no próprio aparelho
+function carregarImagem(src) { return new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; }); }
+function quebrar(ctx, texto, largura) {
+  const linhas = []; let atual = '';
+  texto.split(/\s+/).forEach(p => { const t = atual ? atual + ' ' + p : p; if (ctx.measureText(t).width > largura && atual) { linhas.push(atual); atual = p; } else atual = t; });
+  if (atual) linhas.push(atual); return linhas;
+}
+async function imagemDoCartao(s) {
+  const L = 1080, A = 1350, c = document.createElement('canvas'); c.width = L; c.height = A;
+  const x = c.getContext('2d');
+  try { await Promise.all([document.fonts.load('400 90px "EB Garamond"'), document.fonts.load('italic 400 40px "EB Garamond"'), document.fonts.load('600 26px "Figtree"'), document.fonts.load('400 34px "Figtree"')]); } catch (e) {}
+  const serif = '"EB Garamond", Georgia, serif', sans = '"Figtree", "Segoe UI", sans-serif';
+  x.fillStyle = '#430509'; x.fillRect(0, 0, L, A);
+  x.strokeStyle = 'rgba(185,141,69,.75)'; x.lineWidth = 2; x.strokeRect(36, 36, L - 72, A - 72);
+  x.textAlign = 'center';
+  const esp = (t, y, px, cor, espaco) => { x.font = '600 ' + px + 'px ' + sans; x.fillStyle = cor; if ('letterSpacing' in x) x.letterSpacing = espaco; x.fillText(t.toUpperCase(), L / 2, y); if ('letterSpacing' in x) x.letterSpacing = '0px'; };
+  esp('Veni Sancte Spiritus!', 120, 26, '#B98D45', '6px');
+  // arco com silhueta (ou foto autorizada)
+  const ax = L / 2 - 150, ay = 170, al = 300, aa = 360;
+  x.beginPath(); x.moveTo(ax, ay + aa); x.lineTo(ax, ay + 150); x.arc(L / 2, ay + 150, 150, Math.PI, 0); x.lineTo(ax + al, ay + aa); x.closePath();
+  x.fillStyle = '#E9DFCC'; x.fill(); x.strokeStyle = '#B98D45'; x.lineWidth = 3; x.stroke();
+  let pos = false;
+  if (podeFoto(s)) {
+    try { const f = await carregarImagem(s.foto); x.save(); x.clip(); const e = Math.max(al / f.width, aa / f.height); x.drawImage(f, L / 2 - f.width * e / 2, ay, f.width * e, f.height * e); x.restore(); pos = true; } catch (e) {}
+  }
+  if (!pos) {
+    x.save(); x.clip(); x.strokeStyle = 'rgba(119,7,16,.7)'; x.lineWidth = 3; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.beginPath(); x.arc(L / 2, ay + 164, 46, 0, Math.PI * 2); x.stroke();
+    x.beginPath(); x.moveTo(L / 2 - 92, ay + aa); x.bezierCurveTo(L / 2 - 92, ay + 300, L / 2 - 50, ay + 266, L / 2, ay + 266); x.bezierCurveTo(L / 2 + 50, ay + 266, L / 2 + 92, ay + 300, L / 2 + 92, ay + aa); x.stroke();
+    x.beginPath(); x.moveTo(L / 2 - 22, ay + 270); x.lineTo(L / 2, ay + 292); x.lineTo(L / 2 + 22, ay + 270); x.stroke(); x.restore();
+  }
+  esp('Meu seminarista', 596, 26, '#B98D45', '6px');
+  esp('Rezando por ele desde ' + desdeDe(s), 634, 19, 'rgba(247,241,230,.82)', '4px');
+  let px = 104; x.font = '400 ' + px + 'px ' + serif;
+  let linhas = quebrar(x, s.nome, L - 200);
+  while (linhas.length > 2 && px > 60) { px -= 8; x.font = '400 ' + px + 'px ' + serif; linhas = quebrar(x, s.nome, L - 200); }
+  x.fillStyle = '#F7F1E6'; let y = 720;
+  linhas.forEach(l => { x.fillText(l, L / 2, y); y += px * 1.05; });
+  y += 6; x.font = '400 36px ' + sans; x.fillStyle = 'rgba(247,241,230,.9)';
+  quebrar(x, s.paroquia, L - 240).slice(0, 3).forEach(l => { x.fillText(l, L / 2, y); y += 48; });
+  x.fillText(s.arquidiocese, L / 2, y); y += 40;
+  // sete luzes
+  for (let i = 0; i < 7; i++) { x.beginPath(); x.arc(L / 2 + (i - 3) * 30, y + 14, i === 3 ? 9 : 5, 0, Math.PI * 2); x.fillStyle = i === 3 ? '#F7F1E6' : '#B98D45'; x.fill(); }
+  y += 78; x.font = 'italic 400 44px ' + serif; x.fillStyle = '#F7F1E6';
+  x.fillText('“Por eles eu rogo;', L / 2, y); x.fillText('e por eles eu me consagro.”', L / 2, y + 52);
+  try { const lg = await carregarImagem('img/logo_branco.png'); const h = 120, w = lg.width * h / lg.height; x.drawImage(lg, L / 2 - w / 2, A - 190, w, h); } catch (e) {}
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+$('#bt-guardar').addEventListener('click', async () => {
+  const s = lerRogo(); if (!s) return;
+  const b = $('#bt-guardar'); b.disabled = true;
+  try {
+    const blob = await imagemDoCartao(s);
+    const nome = 'meu-seminarista.png';
+    const arq = new File([blob], nome, {type: 'image/png'});
+    const celular = /Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (celular && navigator.canShare && navigator.canShare({files: [arq]})) {
+      await navigator.share({files: [arq], title: 'Meu seminarista'});
+    } else {
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+      avisar('Imagem guardada');
+    }
+  } catch (e) { if (!e || e.name !== 'AbortError') avisar('Não foi possível guardar a imagem.'); }
+  b.disabled = false;
+});
+
+/* ============================================================
+   COMO AJUDAR
+   ============================================================ */
+function desenharQR(matriz) {
+  const n = matriz.length, m = 2; let d = '';
+  matriz.forEach((l, y) => { for (let x = 0; x < n; x++) if (l[x] === '1') d += 'M' + (x + m) + ' ' + (y + m) + 'h1v1h-1z'; });
+  return '<svg viewBox="0 0 ' + (n + 2 * m) + ' ' + (n + 2 * m) + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#1b0204"/></svg>';
+}
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); return true; } catch (e) {
+    const t = document.createElement('textarea'); t.value = texto; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok;
+  }
+}
+async function abrirAjudar() {
+  try {
+    const pix = await Api.pix();
+    $('#qr').innerHTML = desenharQR(pix.qr);
+    $('#pix-chave').textContent = pix.chave; $('#pix-nome').textContent = pix.favorecido; $('#pix-cod').textContent = pix.copia_e_cola;
+    $('#bt-pix').onclick = async () => { avisar((await copiar(pix.copia_e_cola)) ? 'Código Pix copiado' : 'Selecione o código abaixo e copie'); };
+    const [nec, metas] = await Promise.all([Api.necessidades(), Api.metas()]);
+    $('#selo-nec').hidden = !temExemplo(nec); $('#selo-obras').hidden = !temExemplo(metas.filter(m => m.tipo === 'obra'));
+
+    const lista = nec.filter(n => String(n.ativo).toLowerCase() !== 'não')
+      .map(n => Object.assign({}, n, {pc: Math.min(100, Math.round(100 * n.chegou / n.precisa))}))
+      .sort((a, b) => (sim(b.urgente) - sim(a.urgente)) || (a.pc - b.pc));
+    $('#itens').innerHTML = lista.map(n => {
+      const falta = Math.max(0, n.precisa - n.chegou), cheio = falta === 0;
+      return '<div class="item"><div class="l1"><h3>' + esc(n.item) + '</h3><span class="cat">' + esc(n.categoria) + '</span></div>' +
+        (sim(n.urgente) && !cheio ? '<div class="urg">' + ico('alerta') + 'Mais urgente</div>' : '') +
+        (n.observacao ? '<div class="peq" style="margin-top:4px">' + esc(n.observacao) + '</div>' : '') +
+        '<div class="medidor' + (cheio ? ' ok' : '') + '" role="img" aria-label="Chegou ' + n.pc + ' por cento"><i style="width:' + n.pc + '%"></i></div>' +
+        '<div class="q"><span>Chegou <b>' + num(n.chegou) + '</b> de ' + num(n.precisa) + ' ' + esc(n.unidade) + '</span><span>' + (cheio ? '' : 'Faltam <b>' + num(falta) + '</b>') + '</span></div>' +
+        (cheio ? '<div class="cheio">' + ico('ok') + 'Já chegou o necessário. Deus lhe pague!</div>' :
+          '<a class="bt" target="_blank" rel="noopener" href="' + zap('Veni Sancte Spiritus! Quero doar este item para a casa: ' + n.item + '. Como posso entregar?') + '">' + ico('zap') + 'Quero doar este item</a>') + '</div>';
+    }).join('');
+
+    $('#obras').innerHTML = metas.filter(m => m.tipo === 'obra' && String(m.ativo).toLowerCase() !== 'não').sort((a, b) => a.ordem - b.ordem).map(o => {
+      const pc = Math.min(100, Math.round(100 * o.valor_arrecadado / o.valor_meta)), falta = Math.max(0, o.valor_meta - o.valor_arrecadado);
+      return '<div class="obra"><div class="cp"><div class="cid">' + esc(o.cidade) + '</div><h3>' + esc(o.nome) + '</h3><p style="margin:0">' + esc(o.descricao) + '</p>' +
+        '<div class="anelg">' + anel(100 * o.valor_arrecadado / o.valor_meta, 'Já temos ' + reais(o.valor_arrecadado) + ' de ' + reais(o.valor_meta) + ', ' + Math.round(100 * o.valor_arrecadado / o.valor_meta) + ' por cento') +
+        '<div><div class="peq">Já temos</div><div class="falta" data-n="' + Number(o.valor_arrecadado) + '" data-f="r">' + reais(o.valor_arrecadado) + '</div><div class="peq">de ' + reais(o.valor_meta) + '</div></div></div>' +
+        '<div style="margin-top:14px">' + (falta ? 'Ainda faltam <b>' + reais(falta) + '</b>' : '<span class="batida">' + ico('ok') + 'Meta alcançada. Deo gratias!</span>') + '</div>' +
+        '<a class="bt" style="margin-top:16px" target="_blank" rel="noopener" href="' + zap('Veni Sancte Spiritus! Quero ajudar esta obra: ' + o.nome + '. Como posso contribuir?') + '">' + ico('zap') + 'Quero ajudar esta obra</a></div></div>';
+    }).join('');
+    try {
+      const c = await Api.casaDoMes(), pc = Math.round(c.pc);
+      $('#casa-mes').innerHTML = '<div class="l1"><h3>A casa em ' + esc(MESES[c.mes - 1]) + '</h3><span class="cat">até o dia ' + c.dia + '</span></div>' +
+        '<div class="anelg">' + anel(c.pc, 'Chegou ' + pc + ' por cento do custo da casa neste mês') +
+        '<div><p style="margin:0 0 6px">' + (pc >= 100 ? 'O custo do mês já foi alcançado: <b>' + pc + '% do custo</b>. O que passa ajuda as obras.' : 'Já chegou <b>' + pc + '%</b> do que a casa precisa para fechar o mês.') + '</p>' +
+        (pc >= 100 ? '<span class="batida">' + ico('ok') + 'Deo gratias!</span>' : '<span class="peq">Cada ajuda conta.</span>') + '</div></div>';
+      $('#casa-mes').hidden = false;
+    } catch (e) {}
+    animar($('#t-ajudar'));
+  } catch (e) {
+    $('#obras').innerHTML = ''; semRede($('#itens'), abrirAjudar);
+  }
+}
+
+/* ============================================================
+   ÁREA DAS IRMÃS (painel)
+   ============================================================ */
+const dataDe = t => { const p = String(t).split('/'); return {d: +p[0], m: +p[1], a: +p[2], chave: p[2] + '-' + p[1]}; };
+function abrirIrmas() {
+  // a sessão vale só enquanto a aba está aberta
+  let pin = null; try { pin = sessionStorage.getItem('oblatas.painel'); } catch (e) {}
+  if (pin) entrar(pin, true);
+}
+async function entrar(pin, silencioso) {
+  const b = $('#bt-pin'); b.disabled = true; b.textContent = 'Conferindo…';
+  let r; try { r = await Api.painel(pin); } catch (e) { r = {ok: false, erro: true}; }
+  b.disabled = false; b.textContent = 'Entrar';
+  if (!r || !r.ok) {
+    try { sessionStorage.removeItem('oblatas.painel'); } catch (e) {}
+    if (!silencioso) $('#pin-erro').textContent = r && r.erro ? 'Não foi possível conferir agora. Tente de novo.' : 'PIN incorreto. Confira e tente de novo.';
+    return;
+  }
+  try { sessionStorage.setItem('oblatas.painel', pin); } catch (e) {}
+  $('#pin').value = ''; $('#pin-erro').textContent = '';
+  $('#pin-area').hidden = true; $('#painel').hidden = false;
+  ultimoPainel = r;
+  $('#selo-painel').hidden = !temExemplo([].concat(r.entradas, r.benfeitores, r.metas, r.necessidades));
+  desenharPainel(r);
+  desenharCardSem();
+}
+$('#f-pin').addEventListener('submit', e => { e.preventDefault(); const v = $('#pin').value; if (!v.trim()) { $('#pin-erro').textContent = 'Digite o PIN.'; return; } entrar(v, false); });
+$('#bt-sair').addEventListener('click', () => {
+  try { sessionStorage.removeItem('oblatas.painel'); } catch (e) {}
+  ultimoPainel = null; psId = null;
+  $('#cards').innerHTML = ''; $('#card-sem').innerHTML = ''; $('#painel').hidden = true; $('#pin-area').hidden = false; window.scrollTo(0, 0);
+});
+
+function desenharPainel(r) {
+  const ent = r.entradas.map(e => Object.assign({}, e, dataDe(e.data)));
+  const custo = Number((r.metas.find(m => m.tipo === 'custo_mensal') || {}).valor_meta || 0);
+  const obras = r.metas.filter(m => m.tipo === 'obra' && String(m.ativo).toLowerCase() !== 'não').sort((a, b) => a.ordem - b.ordem);
+  const meses = Array.from(new Set(ent.map(e => e.chave))).sort();
+  const atual = meses[meses.length - 1] || diaLocal().slice(0, 7), [ano, mes] = atual.split('-').map(Number);
+  const doMes = ent.filter(e => e.chave === atual);
+  const ultimoDia = doMes.length ? Math.max.apply(null, doMes.map(e => e.d)) : new Date().getDate();
+  const soma = l => l.reduce((t, e) => t + Number(e.valor), 0);
+  const casa = soma(doMes.filter(e => e.destino === 'CASA')), paraObras = soma(doMes.filter(e => e.destino !== 'CASA'));
+  const sobra = Math.max(0, casa - custo), falta = Math.max(0, custo - casa);
+  const pc = custo ? Math.min(100, 100 * casa / custo) : 0;
+  const nomeMes = MESES[mes - 1] + ' de ' + ano;
+  let h = '';
+
+  // 1. arrecadado × custo da casa
+  h += '<div class="card"><div class="rot">' + esc(nomeMes) + ', até o dia ' + ultimoDia + '</div><h3>A casa neste mês</h3>' +
+    '<div class="grande" data-n="' + casa + '" data-f="r">' + reais(casa) + '</div><div class="peq">chegaram para a casa. O custo do mês é ' + reais(custo) + '.</div>' +
+    '<div class="trilho" role="img" aria-label="Chegou ' + Math.round(pc) + ' por cento do custo do mês"><i style="width:' + pc + '%"></i></div>' +
+    '<div class="leg"><span>' + (custo ? Math.round(100 * casa / custo) : 0) + '% do custo</span><span>Custo: ' + reais(custo) + '</span></div>' +
+    (falta ? '<div class="estado falta">' + ico('alerta') + 'Faltam ' + reais(falta) + ' para fechar o mês</div>' :
+      '<div class="estado ok">' + ico('ok') + 'Suficiente: sobram ' + reais(sobra) + '</div>') + '</div>';
+
+  // 2. sobra para a próxima obra
+  const prox = obras.find(o => o.valor_arrecadado < o.valor_meta);
+  h += '<div class="card"><div class="rot">Próxima obra</div><h3>' + (prox ? esc(prox.nome) : 'Obras') + '</h3>' +
+    '<div class="grande" data-n="' + (sobra + paraObras) + '" data-f="r">' + reais(sobra + paraObras) + '</div><div class="peq">é o que este mês deixa para a obra.</div>' +
+    '<div class="linhas"><div class="ln"><span>Sobra da casa no mês</span><span class="v">' + reais(sobra) + '</span></div>' +
+    '<div class="ln"><span>Doações feitas para obras</span><span class="v">' + reais(paraObras) + '</span></div>' +
+    (prox ? '<div class="ln"><span>Já guardado para esta obra</span><span class="v">' + reais(prox.valor_arrecadado) + '</span></div>' +
+      '<div class="ln"><span>Ainda falta</span><span class="v">' + reais(prox.valor_meta - prox.valor_arrecadado) + '</span></div>' : '') + '</div></div>';
+
+  // a oração: só a contagem, nunca os nomes. Na demonstração são números de exemplo; no ar vêm da aba PESSOAS.
+  const orc = r.oracao || {}, oN = DEMO ? [148, 2310, 40, 40] : [orc.pessoas || 0, orc.dias_no_mes || 0, orc.seminaristas_com_alguem || 0, orc.seminaristas_total || 0];
+  h += '<div class="card larga"><div class="rot">Por eles eu rogo</div><h3>A oração em ' + esc(MESES[mes - 1]) + '</h3>' +
+    (MODO === 'ligado' ? '<p id="or-semconta" style="margin:0">A contagem de quem reza começa quando a entrada com o Google for ligada.</p></div>' :
+    '<div class="psn tres">' +
+    '<div><b data-n="' + oN[0] + '" data-f="n">' + num(oN[0]) + '</b><span>pessoas rezam por um seminarista</span></div>' +
+    '<div><b data-n="' + oN[1] + '" data-f="n">' + num(oN[1]) + '</b><span>dias de oração marcados no mês</span></div>' +
+    '<div><b data-n="' + oN[2] + '" data-f="n">' + num(oN[2]) + '</b><span>dos ' + num(oN[3]) + ' seminaristas têm alguém rezando por eles</span></div></div>' +
+    '<div class="peq">' + (DEMO ? 'Números de exemplo. No ar, aparece só a contagem, nunca o nome de quem reza.' : 'Aparece só a contagem, nunca o nome de quem reza.') + '</div></div>');
+
+  // 3. entradas por tipo (mês)
+  const tipos = {}; doMes.forEach(e => { tipos[e.tipo] = (tipos[e.tipo] || 0) + Number(e.valor); });
+  const lt = Object.keys(tipos).map(t => ({t, v: tipos[t]})).sort((a, b) => b.v - a.v), mx = lt.length ? lt[0].v : 1, tot = casa + paraObras;
+  h += '<div class="card"><div class="rot">' + esc(nomeMes) + '</div><h3>De onde veio</h3><div class="linhas">' +
+    lt.map(x => '<div class="ln"><span>' + esc(x.t) + '</span><span class="v">' + reais(x.v) + '</span><div class="b" title="' + esc(x.t) + ': ' + reais(x.v) + '"><i style="width:' + (100 * x.v / mx) + '%"></i></div>' +
+      '<div class="s">' + Math.round(100 * x.v / tot) + '% do que entrou no mês</div></div>').join('') +
+    '</div><div class="fio"></div><div class="ln"><span><b>Total do mês</b> (casa e obras)</span><span class="v">' + reais(tot) + '</span></div></div>';
+
+  // 4. histórico mês a mês
+  const hist = meses.map(k => { const [a, m] = k.split('-').map(Number); return {k, rot: MESES[m - 1] + (k === atual ? ' (até o dia ' + ultimoDia + ')' : ''), v: soma(ent.filter(e => e.chave === k && e.destino === 'CASA'))}; });
+  const esc2 = Math.max(custo, Math.max.apply(null, hist.map(x => x.v))) * 1.04;
+  h += '<div class="card"><div class="rot">Últimos ' + hist.length + ' meses</div><h3>Mês a mês</h3>' +
+    '<div class="peq">O que chegou para a casa em cada mês. O traço escuro marca o custo da casa (' + reais(custo) + ').</div><div class="linhas">' +
+    hist.slice().reverse().map(x => { const d = x.v - custo;
+      return '<div class="ln"><span>' + esc(x.rot.charAt(0).toUpperCase() + x.rot.slice(1)) + '</span><span class="v">' + reais(x.v) + '</span>' +
+        '<div class="b" title="' + esc(x.rot) + ': ' + reais(x.v) + '"><i style="width:' + (100 * x.v / esc2) + '%"></i><u style="left:' + (100 * custo / esc2) + '%"></u></div>' +
+        '<div class="s ' + (d >= 0 ? 'ok' : 'falta') + '">' + ico(d >= 0 ? 'ok' : 'alerta') + (d >= 0 ? 'Suficiente, sobraram ' + reais(d) : 'Faltaram ' + reais(-d)) + '</div></div>'; }).join('') + '</div></div>';
+
+  // 5. benfeitores
+  const ultimoDe = {}; ent.forEach(e => { if (e.benfeitor_id && (!ultimoDe[e.benfeitor_id] || e.chave > ultimoDe[e.benfeitor_id])) ultimoDe[e.benfeitor_id] = e.chave; });
+  const anterior = meses[meses.length - 2] || atual;
+  const mensais = r.benfeitores.filter(b => sim(b.ajuda_todo_mes));
+  const rotMes = k => { if (!k) return 'sem registro'; const [a, m] = k.split('-').map(Number); return MESES[m - 1] + ' de ' + a; };
+  const emDia = mensais.filter(b => ultimoDe[b.id] === atual), aguardando = mensais.filter(b => ultimoDe[b.id] === anterior && anterior !== atual),
+    pararam = mensais.filter(b => !ultimoDe[b.id] || ultimoDe[b.id] < anterior);
+  const pessoa = (b, direita, sub) => '<li><span>' + esc(b.nome) + '<small>' + esc(sub || b.cidade) + '</small></span><span>' + direita + '</span></li>';
+  h += '<div class="card"><div class="rot">Benfeitores</div><h3>Ajudam todo mês <span class="conta">' + (emDia.length + aguardando.length) + '</span></h3>' +
+    '<div class="peq">Quem combinou ajudar todo mês e continua ajudando.</div><ul class="pessoas">' +
+    emDia.map(b => pessoa(b, reais(b.valor_combinado), 'Já ajudou em ' + MESES[mes - 1])).join('') +
+    aguardando.map(b => pessoa(b, reais(b.valor_combinado), 'Ainda não chegou em ' + MESES[mes - 1])).join('') + '</ul></div>';
+  h += '<div class="card"><div class="rot">Benfeitores</div><h3>Pararam de ajudar <span class="conta al">' + pararam.length + '</span></h3>' +
+    '<div class="peq">Ajudavam todo mês e estão há dois meses ou mais sem aparecer. Vale um contato com carinho.</div><ul class="pessoas">' +
+    (pararam.map(b => pessoa(b, 'última ajuda:<br>' + rotMes(ultimoDe[b.id]), b.cidade + ' · combinava ' + reais(b.valor_combinado))).join('') || '<li><span>Ninguém parou. Deo gratias!</span><span></span></li>') + '</ul></div>';
+
+  // aniversários nos próximos 30 dias
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const aniv = r.benfeitores.map(b => { const p = String(b.aniversario || '').split('/'); if (p.length < 2) return null;
+    let d = new Date(hoje.getFullYear(), +p[1] - 1, +p[0]); if (d < hoje) d = new Date(hoje.getFullYear() + 1, +p[1] - 1, +p[0]);
+    return {b, dias: Math.round((d - hoje) / 864e5)}; }).filter(x => x && x.dias <= 30).sort((a, b) => a.dias - b.dias);
+  h += '<div class="card"><div class="rot">Para agradecer</div><h3>Aniversários <span class="conta">' + aniv.length + '</span></h3>' +
+    '<div class="peq">Benfeitores que fazem aniversário nos próximos 30 dias.</div><ul class="pessoas">' +
+    (aniv.map(x => pessoa(x.b, esc(x.b.aniversario), x.dias === 0 ? 'É hoje!' : x.dias === 1 ? 'Amanhã' : 'Em ' + x.dias + ' dias')).join('') || '<li><span>Nenhum aniversário nos próximos 30 dias.</span><span></span></li>') + '</ul></div>';
+
+  // 6. necessidades
+  const nec = r.necessidades.filter(n => String(n.ativo).toLowerCase() !== 'não');
+  h += '<div class="card"><div class="rot">Aparece no site</div><h3>Lista de necessidades</h3>' +
+    '<div class="peq">Para mudar, basta alterar a aba NECESSIDADES da planilha.</div>' +
+    '<table class="tab"><thead><tr><th>Item</th><th class="n">Chegou</th><th class="n">Falta</th></tr></thead><tbody>' +
+    nec.map(n => '<tr><td>' + esc(n.item) + (sim(n.urgente) ? ' <span style="color:var(--vermelho);font-weight:600;font-size:13px">urgente</span>' : '') + '</td><td class="n">' + num(n.chegou) + ' de ' + num(n.precisa) + '</td><td class="n">' +
+      (n.precisa - n.chegou > 0 ? num(n.precisa - n.chegou) + ' ' + esc(n.unidade) : 'completo') + '</td></tr>').join('') + '</tbody></table></div>';
+
+  // obras
+  h += '<div class="card"><div class="rot">Aparece no site</div><h3>Obras</h3><div class="linhas">' +
+    obras.map(o => '<div class="ln"><span>' + esc(o.nome) + '</span><span class="v">' + reais(o.valor_arrecadado) + '</span><div class="b" title="' + esc(o.nome) + '"><i style="width:' + Math.min(100, 100 * o.valor_arrecadado / o.valor_meta) + '%"></i></div>' +
+      '<div class="s">' + Math.round(100 * o.valor_arrecadado / o.valor_meta) + '% de ' + reais(o.valor_meta) + ' · faltam ' + reais(o.valor_meta - o.valor_arrecadado) + '</div></div>').join('') + '</div></div>';
+
+  $('#cards').innerHTML = h;
+  animar($('#cards'));
+}
+
+/* ============================================================
+   EVANGELHO DO DIA
+   Reserva local: dados/evangelho.json (dia litúrgico e referência de cada data).
+   Com CONFIG.liturgia_url preenchido, busca o texto on-line (como no App Amparo)
+   e guarda no aparelho o que já foi lido, para abrir sem internet.
+   ============================================================ */
+const CORES = {branco: '#ffffff', vermelho: '#B3271F', verde: '#3d6b3a', roxo: '#5b2a6b', rosa: '#d98aa5'};
+const corDe = c => '<span class="cor" style="background:' + (CORES[String(c || '').toLowerCase()] || '#ccc') + '"></span>';
+const versiculos = t => esc(t).replace(/(^|[\s“"(])(\d{1,3})(?=[A-ZÁÉÍÓÚÂÊÔÃÕÀÇa-záéíóúâêôãõç“"«—–-])/g, '$1<sup>$2</sup>').replace(/\n/g, '<br>');
+async function evangelhoDe(d) {
+  const iso = diaLocal(d), guardado = lerJ('oblatas.liturgia.' + iso, null);
+  if (guardado && guardado.texto) return guardado;
+  let res = null;
+  try { res = (await Api.evangelhoReserva()).find(l => isoDe(l.data) === iso) || null; } catch (e) {}
+  if (res && res.texto) return res;
+  if (CONFIG.liturgia_url) {
+    try { const on = await Api.evangelhoOnline(d); if (on && on.texto) { gravarJ('oblatas.liturgia.' + iso, on); return on; } } catch (e) {}
+  }
+  return res;
+}
+let evDia = null;
+async function abrirEvangelho() {
+  if (!evDia) evDia = dataDeIso(diaLocal());
+  const cx = $('#ev-corpo'), d = evDia, hoje = diaLocal(), iso = diaLocal(d);
+  const l = await evangelhoDe(d);
+  const nav = '<div class="datas"><button id="ev-ant" aria-label="Dia anterior">' + ico('seta').replace('class="i"', 'class="i" style="transform:rotate(180deg)"') + '</button>' +
+    '<div class="dt">' + esc(dataLonga(d)) + (iso === hoje ? '<br><span class="peq">hoje</span>' : '') + '</div><button id="ev-seg" aria-label="Dia seguinte">' + ico('seta') + '</button></div>';
+  cx.innerHTML = nav + (l ?
+    '<article class="leitura"><div class="peq">' + corDe(l.cor) + esc(l.liturgia) + '</div><div class="olho" style="margin:16px 0 0">Evangelho</div><div class="ref">' + esc(l.referencia) + '</div>' +
+    (l.texto ? '<div class="txt">' + versiculos(l.texto) + '</div><p class="txt" style="margin-top:14px;color:var(--bordo)">— Palavra da Salvação.<br>— Glória a vós, Senhor.</p>' +
+      '<p class="fonte">Texto da liturgia diária da Igreja no Brasil.</p>' :
+      '<p style="margin:0 0 10px">Abra a sua Bíblia nesta passagem e leia com calma.</p><p class="nota">Nesta demonstração aparecem o dia litúrgico e a passagem. No aplicativo publicado, com internet, o texto completo do Evangelho aparece aqui.</p>') + '</article>' :
+    '<div class="leitura"><p style="margin:0">Não há Evangelho guardado para este dia. Com internet, o aplicativo publicado busca a liturgia do dia.</p></div>') +
+    (iso !== hoje ? '<div class="bts"><button class="bt cl" id="ev-hoje">Voltar para hoje</button></div>' : '');
+  const muda = n => { evDia = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); abrirEvangelho(); };
+  $('#ev-ant').onclick = () => muda(-1); $('#ev-seg').onclick = () => muda(1);
+  const bh = $('#ev-hoje'); if (bh) bh.onclick = () => { evDia = null; abrirEvangelho(); };
+}
+
+/* ============================================================
+   ORAÇÕES (dados/oracoes.json, aba ORACOES)
+   ============================================================ */
+async function abrirOracoes() {
+  const cx = $('#or-lista');
+  try {
+    const lista = (await Api.oracoes()).filter(o => String(o.ativo || 'sim').toLowerCase() !== 'não'), grupos = [];
+    lista.forEach(o => { if (grupos.indexOf(o.grupo) < 0) grupos.push(o.grupo); });
+    cx.innerHTML = grupos.map(g => '<div class="grupo"><h3>' + esc(g) + '</h3>' + lista.filter(o => o.grupo === g).map(o =>
+      '<details class="or" id="or-' + esc(o.id) + '"><summary>' + esc(o.titulo) + '</summary><div class="co">' + (sim(o.provisorio) ? '<span class="prov" style="margin-bottom:12px">Texto provisório, a aprovar pelas irmãs</span>' : '') +
+      '<div class="reza">' + paragrafos(o.texto) + '</div><p class="fonte">' + esc(o.fonte || '') + '</p></div></details>').join('') + '</div>').join('');
+  } catch (e) { cx.innerHTML = '<p>Não foi possível abrir as orações agora.</p>'; }
+}
+
+/* ============================================================
+   SANTO TERÇO, com contador de contas (dados/tercos.json)
+   ============================================================ */
+const TC = {dados: null, grupo: null, passos: [], i: 0};
+function gruposDeHoje(D) { const dia = DIAS[new Date().getDay()]; return D.grupos.find(g => g.dias.indexOf(dia) >= 0) || D.grupos[0]; }
+function montarTerco(D, g) {
+  const o = D.oracoes, p = [];
+  const ora = (titulo, texto, extra) => p.push(Object.assign({titulo, texto, m: -1, ave: 0, de: 0}, extra || {}));
+  ora('Sinal da cruz', o.sinal_da_cruz, {onde: 'Na cruz'});
+  ora('Oferecimento', o.oferecimento, {onde: 'Na cruz'});
+  ora('Creio', o.creio, {onde: 'Na cruz'});
+  ora('Pai-Nosso', o.pai_nosso, {onde: 'Na primeira conta grande'});
+  for (let a = 1; a <= 3; a++) ora('Ave-Maria', o.ave_maria, {onde: 'Nas três contas pequenas', ave: a, de: 3});
+  ora('Glória', o.gloria, {onde: 'Depois das três contas', ave: 3, de: 3});
+  g.misterios.forEach((m, k) => {
+    ora('Pai-Nosso', o.pai_nosso, {m: k, onde: 'Na conta grande', de: 10});
+    for (let a = 1; a <= 10; a++) ora('Ave-Maria', o.ave_maria, {m: k, onde: 'Nas dez contas pequenas', ave: a, de: 10});
+    ora('Glória e Ó meu Jesus', o.gloria + '\n\n' + o.o_meu_jesus, {m: k, onde: 'No fim da dezena', ave: 10, de: 10});
+  });
+  ora('Agradecimento', o.agradecimento, {onde: 'Para encerrar'});
+  ora('Salve-Rainha', o.salve_rainha, {onde: 'Para encerrar'});
+  ora('Sinal da cruz', 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.', {onde: 'Para encerrar'});
+  return p;
+}
+function desenharTerco() {
+  const D = TC.dados, g = TC.grupo, cx = $('#tc-corpo'), hoje = gruposDeHoje(D), fim = TC.i >= TC.passos.length;
+  let h = '<div class="olho">Escolha os mistérios</div><div class="chips">' + D.grupos.map(x =>
+    '<button class="chip" data-g="' + x.id + '" aria-pressed="' + (x.id === g.id) + '">' + esc(x.nome.replace('Mistérios ', '')) + (x.id === hoje.id ? ' <small>(de hoje)</small>' : '') + '</button>').join('') + '</div>' +
+    '<p class="peq" style="margin:10px 0 0">' + esc(g.nome) + ': ' + esc(g.sobre.charAt(0).toLowerCase() + g.sobre.slice(1)) + '. Rezam-se ' + (g.dias.length > 1 ? 'na ' + g.dias.join(' e no ') : 'na ' + g.dias[0]) + '.</p>';
+  if (fim) {
+    const s = lerRogo(), feito = lerRezei().includes(diaLocal());
+    h += '<div class="tconta" id="tc-conta" style="text-align:center"><div class="luzes c"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
+      '<div class="tit">Terço concluído</div><p>Deo gratias! Que Nossa Senhora apresente a Deus a sua oração.</p>' +
+      (s && lerPerfil() && !feito ? '<button class="bt" id="tc-rezei">' + ico('cruz') + 'Rezei por ' + esc(s.nome) + ' hoje</button>' : '') +
+      '<div class="bts"><button class="bt cl" id="tc-de-novo">Rezar de novo</button></div></div>';
+  } else {
+    const p = TC.passos[TC.i], m = p.m >= 0 ? g.misterios[p.m] : null;
+    const tm = m ? m.titulo.replace(/^\d+.\s*mist[ée]rio\s*\S\s*/i, '') : '';
+    let contas = '';
+    if (p.de) { contas = '<div class="contas" aria-hidden="true">' + (p.de === 10 ? '<i class="g' + (p.titulo !== 'Pai-Nosso' || p.ave ? ' f' : ' f') + '"></i>' : '');
+      for (let a = 1; a <= p.de; a++) contas += '<i class="' + (a <= p.ave ? 'f' : '') + '"></i>'; contas += '</div>'; }
+    h += '<div class="tconta" id="tc-conta">' +
+      (m ? '<div class="mis"><div class="olho" style="margin:0">' + (p.m + 1) + 'º mistério</div><h3>' + esc(tm) + '</h3><p>' + esc(m.meditacao) + '</p>' +
+        '<p style="margin-top:6px"><b>Leitura:</b> ' + esc(m.leitura) + (m.graca ? ' · <b>Peçamos a graça:</b> ' + esc(m.graca) : '') + '</p></div>' : '') +
+      contas + '<div class="qual">' + esc(p.onde || '') + (p.titulo === 'Ave-Maria' ? ' · ' + p.ave + ' de ' + p.de : '') + '</div><div class="tit">' + esc(p.titulo) + '</div>' +
+      '<div class="reza">' + paragrafos(p.texto) + '</div>' +
+      '<button class="bt conta-bt" id="tc-prox">' + (TC.i === TC.passos.length - 1 ? 'Concluir o terço' : 'Próxima conta') + '</button>' +
+      '<div class="prog"><button class="lkb" id="tc-volta"' + (TC.i === 0 ? ' disabled style="opacity:.4"' : '') + '>Voltar uma</button><span>' + (TC.i + 1) + ' de ' + TC.passos.length + '</span><button class="lkb" id="tc-zera">Recomeçar</button></div></div>';
+  }
+  h += '<div class="grupo"><h3>Outros terços</h3>' + D.outros.map(x => '<div class="bloco" style="margin-top:10px"><div class="cabb"><b style="font-size:18px">' + esc(x.nome) + '</b><span class="breve" style="margin:0">' + esc(x.estado) + '</span></div><p class="peq" style="margin:0">' + esc(x.nota) + '</p></div>').join('') + '</div>' +
+    '<p class="fonte" style="margin-top:18px">' + esc(D.fonte) + '</p>';
+  cx.innerHTML = h;
+  $$('.chip', cx).forEach(b => b.onclick = () => { TC.grupo = D.grupos.find(x => x.id === b.dataset.g); TC.passos = montarTerco(D, TC.grupo); TC.i = 0; desenharTerco(); });
+  const fica = () => { const el = $('#tc-conta'); if (el) { const y = el.getBoundingClientRect().top; if (y < 60 || y > 260) window.scrollTo(0, y + window.scrollY - 150); } };
+  const liga = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  liga('#tc-prox', () => { TC.i++; desenharTerco(); fica(); });
+  liga('#tc-volta', () => { if (TC.i > 0) { TC.i--; desenharTerco(); fica(); } });
+  liga('#tc-zera', () => { TC.i = 0; desenharTerco(); fica(); });
+  liga('#tc-de-novo', () => { TC.i = 0; desenharTerco(); fica(); });
+  liga('#tc-rezei', () => { marcarRezei(true); avisar('Oração de hoje anotada.'); desenharTerco(); });
+}
+async function abrirTercos() {
+  try {
+    if (!TC.dados) { TC.dados = await Api.tercos(); TC.grupo = gruposDeHoje(TC.dados); TC.passos = montarTerco(TC.dados, TC.grupo); TC.i = 0; }
+    desenharTerco();
+  } catch (e) { $('#tc-corpo').innerHTML = '<p>Não foi possível abrir o terço agora.</p>'; }
+}
+
+/* ============================================================
+   AVISOS DAS IRMÃS (dados/avisos.json, aba AVISOS)
+   ============================================================ */
+const horaCurta = h => String(h || '').replace(':', 'h').replace(/h00$/, 'h');
+function proximaData(a) {
+  const agora = new Date(), hoje = dataDeIso(diaLocal());
+  if (/semana/i.test(a.repete || '')) {
+    const alvo = DIAS.indexOf(String(a.dia_da_semana || '').toLowerCase()); if (alvo < 0) return null;
+    let d = new Date(hoje); d.setDate(d.getDate() + ((alvo - d.getDay() + 7) % 7));
+    if (+d === +hoje && a.hora_fim) { const p = a.hora_fim.split(':'); if (agora.getHours() * 60 + agora.getMinutes() > +p[0] * 60 + (+p[1] || 0)) d.setDate(d.getDate() + 7); }
+    return d;
+  }
+  const iso = isoDe(a.data); if (!iso) return hoje;
+  const d = dataDeIso(iso); return d < hoje ? null : d;
+}
+function quandoDe(a, d) {
+  const hoje = dataDeIso(diaLocal()), dias = Math.round((d - hoje) / 864e5);
+  const horas = a.hora_inicio ? (a.hora_fim ? ', das ' + horaCurta(a.hora_inicio) + ' às ' + horaCurta(a.hora_fim) : ', às ' + horaCurta(a.hora_inicio)) : '';
+  const dia = dias === 0 ? 'Hoje' : dias === 1 ? 'Amanhã' : DIAS[d.getDay()].charAt(0).toUpperCase() + DIAS[d.getDay()].slice(1) + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+  return /semana/i.test(a.repete || '') ? 'Toda ' + String(a.dia_da_semana).toLowerCase() + horas + '. Próxima: ' + dia.toLowerCase() + '.' : (isoDe(a.data) ? dia + horas : '');
+}
+async function avisosEmOrdem() {
+  const lista = (await Api.avisos()).filter(a => String(a.ativo || 'sim').toLowerCase() !== 'não').map(a => ({a, d: proximaData(a)})).filter(x => x.d);
+  return lista.sort((x, y) => (sim(y.a.destaque) - sim(x.a.destaque)) || (x.d - y.d));
+}
+function cartaoAviso(x) {
+  const a = x.a, ic = a.tipo === 'Adoração' ? 'chama' : a.tipo === 'Live' ? 'video' : 'sino';
+  return '<div class="av' + (sim(a.destaque) ? ' dq' : '') + '"><span class="tp">' + ico(ic) + esc(a.tipo) + '</span><h3>' + esc(a.titulo) + '</h3>' +
+    (quandoDe(a, x.d) ? '<p class="qd">' + esc(quandoDe(a, x.d)) + '</p>' : '') + (a.texto ? '<p>' + esc(a.texto) + '</p>' : '') +
+    (a.onde ? '<p class="suave">' + esc(a.onde) + '</p>' : '') +
+    (a.link ? '<a class="bt cl" target="_blank" rel="noopener" href="' + esc(a.link) + '">Abrir a transmissão</a>' : '') +
+    (sim(a.exemplo) ? '<div>' + SELO_EX + '</div>' : '') + '</div>';
+}
+async function abrirAvisos() {
+  const cx = $('#av-lista');
+  try {
+    let h = '';
+    const s = await meuSeminarista(), cv = lerPerfil() ? conviteDe(s) : null;
+    if (cv) h += '<div class="av dq"><span class="tp">' + ico('cruz') + 'Convite</span><h3>Ordenação ' + esc(cv.tipo) + ' de ' + esc(s.nome) + '</h3><p class="qd">' + esc(dataLonga(dataDeIso(cv.iso))) + (cv.hora ? ', às ' + esc(horaCurta(cv.hora)) : '') + '</p>' +
+      (cv.local ? '<p>' + esc(cv.local) + '</p>' : '') + '<p class="suave">Você reza por ele. Por isso recebeu este convite.</p><a class="bt" href="#rogo" id="av-convite">Ver o convite</a>' + (s._demo ? '<div>' + SELO_EX + '</div>' : '') + '</div>';
+    h += (await avisosEmOrdem()).map(cartaoAviso).join('');
+    cx.innerHTML = h || '<p>Não há avisos no momento.</p>';
+    const b = $('#av-convite'); if (b) b.onclick = () => { alvoRogo = 'bloco-convite'; };
+  } catch (e) { semRede(cx, abrirAvisos); }
+}
+
+/* ============================================================
+   INÍCIO: o Evangelho de hoje e o próximo aviso
+   ============================================================ */
+async function abrirInicio() {
+  try {
+    const d = dataDeIso(diaLocal()), l = await evangelhoDe(d);
+    $('#ini-ev').innerHTML = '<div class="olho" style="margin-bottom:4px">Evangelho do dia</div><div class="peq pm">' + esc(dataLonga(d)) + '</div>' +
+      (l ? '<div class="ref">' + esc(l.referencia) + '</div><p class="peq">' + corDe(l.cor) + esc(l.liturgia) + '</p>' : '<p style="margin-top:8px">Abra para ver a liturgia de hoje.</p>') +
+      '<a class="bt cl" href="#evangelho">Ler o Evangelho</a>';
+    if (l) { $('#porta-ev').textContent = 'Hoje: ' + l.referencia + '.'; }
+  } catch (e) { $('#ini-ev').innerHTML = '<a class="bt cl" href="#evangelho">Evangelho do dia</a>'; }
+  try {
+    const x = (await avisosEmOrdem())[0];
+    $('#ini-aviso').innerHTML = x ? '<div class="olho" style="margin-bottom:4px">Próximo aviso · ' + esc(x.a.tipo) + '</div><h3>' + esc(x.a.titulo) + '</h3><p class="qd" style="font:600 16px/1.35 var(--sans);color:var(--bordo)">' + esc(quandoDe(x.a, x.d)) + '</p>' +
+      (x.a.onde ? '<p class="suave">' + esc(x.a.onde) + '</p>' : '') + (sim(x.a.exemplo) ? SELO_EX : '') + '<a class="bt cl" href="#avisos">Ver todos os avisos</a>' : '<a class="bt cl" href="#avisos">Avisos das irmãs</a>';
+  } catch (e) { $('#ini-aviso').innerHTML = '<a class="bt cl" href="#avisos">Avisos das irmãs</a>'; }
+  try { const D = await Api.tercos(); $('#porta-terco').textContent = 'Hoje, ' + DIAS[new Date().getDay()] + ': ' + gruposDeHoje(D).nome + '.'; } catch (e) {}
+  try { const g = lerRogo(); if (g && lerPerfil()) $('#porta-rogo').textContent = 'Seu seminarista: ' + g.nome + '. Acompanhe a caminhada dele.'; } catch (e) {}
+}
+
+/* ============================================================
+   ÁREA DAS IRMÃS: a caminhada de cada seminarista
+   NA DEMONSTRAÇÃO tudo o que se muda aqui fica só neste aparelho (chave oblatas.demo.irmas)
+   e NÃO altera o cadastro de nenhum seminarista. No ar, vai para a planilha pelo servidor.
+   ============================================================ */
+let psId = null, ultimoPainel = null, psOcupado = false;
+function gravarDemoSem(id, campos, noticia) {
+  const d = demoIrmas(); d.sem[id] = Object.assign({}, d.sem[id] || {}, campos);
+  if (noticia) d.atualizacoes.push(Object.assign({id: 'D' + Date.now(), seminarista_id: id, data: brDe(diaLocal()), texto: '', exemplo: 'sim'}, noticia));
+  gravarJ(K.demo, d);
+}
+// Na demonstração a mudança fica neste aparelho. Ligado à planilha, vai ao servidor com o PIN:
+// a tela espera a resposta e diz se gravou ou não.
+async function salvarSem(id, campos, noticia, msg, bt) {
+  if (DEMO) { gravarDemoSem(id, campos, noticia); await desenharCardSem(); desenharSelo(); avisar(msg); return; }
+  if (psOcupado) return; psOcupado = true;
+  const cx = $('#card-sem'), est = $('#ps-estado');
+  $$('select,input,button', cx).forEach(e => { e.disabled = true; });
+  if (bt) bt.textContent = 'Gravando…';
+  if (est) { est.className = 'peq'; est.textContent = 'Gravando na planilha…'; }
+  let pin = null; try { pin = sessionStorage.getItem('oblatas.painel'); } catch (e) {}
+  let ok = false, rede = false;
+  try { const r = await Api.salvarSeminarista(pin, id, campos, noticia); ok = !!(r && r.ok); } catch (e) { rede = true; }
+  if (ok) {
+    // a tela já mostra o que foi gravado; em seguida confere com a planilha
+    const s = ((ultimoPainel && ultimoPainel.seminaristas) || []).find(x => x.id === id); if (s) Object.assign(s, campos);
+    if (noticia && ultimoPainel) (ultimoPainel.atualizacoes = ultimoPainel.atualizacoes || []).push(Object.assign({id: 'U' + Date.now(), seminarista_id: id, data: brDe(diaLocal()), texto: '', exemplo: 'não'}, noticia));
+    try { const p = await Api.painel(pin); if (p && p.ok) ultimoPainel = p; } catch (e) {}
+  }
+  psOcupado = false;
+  await desenharCardSem();
+  if (ok) { desenharSelo(); avisar(msg + ' Gravado na planilha.'); return; }
+  const e2 = $('#ps-estado');
+  if (e2) { e2.className = 'erro'; e2.textContent = rede ? 'Não foi possível gravar agora. Confira a internet e tente de novo.' : 'A planilha não aceitou a mudança. Saia e entre de novo com o PIN.'; }
+  avisar('Não foi gravado. Tente de novo.');
+}
+const mesAnoHoje = () => { const d = new Date(); return String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); };
+async function desenharCardSem() {
+  const cx = $('#card-sem'); if (!cx) return;
+  const lig = !DEMO, cab = '<div class="rot">Seminaristas</div><h3>A caminhada de cada um</h3>';
+  let todos;
+  try { todos = lig ? ((ultimoPainel && ultimoPainel.seminaristas) || []) : await Api.seminaristas(); }
+  catch (e) { semRede(cx, desenharCardSem); return; }
+  const meu = lerRogo();
+  if (!todos.length) { cx.innerHTML = cab + '<p>A aba SEMINARISTAS da planilha ainda está vazia.</p>'; return; }
+  if (!psId || !todos.some(x => x.id === psId)) psId = (meu && todos.some(x => x.id === meu.id)) ? meu.id : todos[0].id;
+  const s = comDemo(todos.find(x => x.id === psId)), d = demoIrmas(), n = parseInt(s.id.slice(-2), 10) || 0;
+  const quero = lerJ(K.queroir, {}), temConvite = !!conviteDe(s), orc = (lig && ultimoPainel.oracao) || {};
+  // demonstração: números de exemplo. Ligado: a contagem vem da aba PESSOAS (só a contagem, nunca os nomes).
+  const rezam = lig ? Number((orc.por_seminarista || {})[s.id] || 0) : 3 + (n * 7) % 6 + (meu && meu.id === s.id ? 1 : 0);
+  const vao = lig ? Number((orc.quero_ir || {})[s.id] || 0) : temConvite ? 1 + n % 3 + (quero[s.id] ? 1 : 0) : 0;
+  let base = [];
+  try { base = lig ? (ultimoPainel.atualizacoes || []) : (await Api._arquivo('atualizacoes')).concat(d.atualizacoes); } catch (e) {}
+  const nots = base.filter(u => u.seminarista_id === s.id || u.seminarista_id === 'TODOS')
+    .sort((a, b) => isoDe(b.data).localeCompare(isoDe(a.data)) || String(b.id).localeCompare(String(a.id)));
+  const op = (lista, atual) => lista.map(v => '<option' + (v === atual ? ' selected' : '') + '>' + esc(v) + '</option>').join('');
+  cx.innerHTML = cab +
+    '<div class="psg"><div><label for="ps-sem">Seminarista</label><select class="campo" id="ps-sem">' + todos.map(x => '<option value="' + esc(x.id) + '"' + (x.id === s.id ? ' selected' : '') + '>' + esc(x.nome) + ' · ' + esc(x.paroquia) + '</option>').join('') + '</select></div></div>' +
+    (MODO === 'ligado' ? '<p class="peq" id="ps-semconta" style="margin:12px 0">A contagem de quem reza começa quando a entrada com o Google for ligada.</p>' :
+      '<div class="psn"><div><b>' + rezam + '</b><span>pessoas rezam por ele</span></div><div><b>' + vao + '</b><span>marcaram “Quero ir” à ordenação</span></div></div>') +
+    '<div id="ps-estado" class="peq" role="status" aria-live="polite"></div>' +
+    '<div class="psg d2"><div><label for="ps-sit">Situação na caminhada</label><select class="campo" id="ps-sit">' + op(SITUACOES, s.situacao || SITUACOES[0]) + '</select>' +
+      '<div class="peq" style="margin-top:6px">Confirmado em ' + esc(mesAno(s.situacao_confirmada) || 'data não informada') + '.</div></div>' +
+    '<div><label for="ps-etapa">Etapa da formação</label><select class="campo" id="ps-etapa"><option value="">Não informada</option>' + op(ETAPAS, s.etapa || '') + '</select>' +
+      '<div class="peq" style="margin-top:6px">Nomes das etapas a confirmar com as irmãs.</div></div></div>' +
+    '<div class="bts"><button class="bt" id="ps-confirma">' + ico('ok') + 'Confirmar que segue na caminhada</button></div>' +
+    '<div class="subt">Convite para a ordenação</div>' +
+    '<div class="psg d2"><div><label for="ps-otipo">Ordenação</label><select class="campo" id="ps-otipo">' + op(['sacerdotal', 'diaconal'], s.ordenacao_tipo || 'sacerdotal') + '</select></div>' +
+      '<div><label for="ps-odata">Data</label><input class="campo" id="ps-odata" type="date" value="' + esc(isoDe(s.ordenacao_data)) + '"></div>' +
+      '<div><label for="ps-ohora">Hora</label><input class="campo" id="ps-ohora" type="time" value="' + esc(s.ordenacao_hora || '') + '"></div>' +
+      '<div><label for="ps-olocal">Igreja e cidade</label><input class="campo" id="ps-olocal" type="text" maxlength="80" value="' + esc(s.ordenacao_local || '') + '" placeholder="Exemplo: Catedral, Niterói"></div></div>' +
+    '<div class="psg"><div><label for="ps-oobs">Recado (opcional)</label><input class="campo" id="ps-oobs" type="text" maxlength="120" value="' + esc(s.ordenacao_observacao || '') + '"></div></div>' +
+    '<div class="erro" id="ps-oerro" role="alert"></div>' +
+    '<div class="bts lado"><button class="bt cl" id="ps-osalva">Salvar o convite</button>' + (s.ordenacao_data ? '<button class="bt cl" id="ps-otira">Tirar o convite</button>' : '') + '</div>' +
+    '<div class="subt">Notícias para quem reza por ele</div>' +
+    '<ul class="tempo">' + (nots.slice(0, 5).map(u => '<li><time>' + esc(u.data) + (u.tipo ? ' · ' + esc(u.tipo) : '') + (u.seminarista_id === 'TODOS' ? ' · para todos' : '') + '</time><b>' + esc(u.titulo) + '</b></li>').join('') || '<li>Nenhuma notícia.</li>') + '</ul>' +
+    '<div class="psg d2" style="margin-top:14px"><div><label for="ps-ntipo">Tipo</label><select class="campo" id="ps-ntipo">' + op(['Início do ano letivo', 'Leitorado', 'Acolitado', 'Retiro', 'Pedido de oração', 'Aviso'], '') + '</select></div>' +
+      '<div><label for="ps-ntit">Notícia em uma frase</label><input class="campo" id="ps-ntit" type="text" maxlength="90" placeholder="Exemplo: início do ano letivo"></div></div>' +
+    '<div class="erro" id="ps-nerro" role="alert"></div>' +
+    '<div class="bts"><button class="bt cl" id="ps-nsalva">Acrescentar a notícia</button></div>' +
+    (lig ? '<p class="nota">O que for mudado aqui é gravado na planilha da casa, e quem reza por ele vê a novidade ao abrir o aplicativo. A etapa e as notícias de um seminarista só aparecem para quem reza se ele autorizou. Nunca se escreve o motivo de uma saída.</p>' :
+      '<p class="nota">Demonstração: o que for mudado aqui fica só neste aparelho e não altera o cadastro de nenhum seminarista. No ar, as irmãs mudam na planilha ou nesta tela, e quem reza por ele recebe a novidade. Nunca se escreve o motivo de uma saída.</p>' +
+      '<p><button class="lkb" id="ps-limpa">Desfazer as mudanças da demonstração</button></p>');
+  $('#ps-sem').onchange = e => { psId = e.target.value; desenharCardSem(); };
+  $('#ps-sit').onchange = e => {
+    const v = e.target.value, campos = {situacao: v, situacao_confirmada: mesAnoHoje()};
+    if (v === SITUACOES[1]) campos.etapa = ETAPAS[ETAPAS.length - 2]; if (v === SITUACOES[2]) campos.etapa = ETAPAS[ETAPAS.length - 1];
+    salvarSem(s.id, campos, v === SITUACOES[0] ? null : {tipo: v === SITUACOES[3] ? 'Situação' : 'Ordenação', titulo: v === SITUACOES[3] ? 'Situação atualizada pelas irmãs' : v}, 'Situação atualizada.');
+  };
+  $('#ps-etapa').onchange = e => {
+    const v = e.target.value, antes = ETAPAS.indexOf(s.etapa), agora = ETAPAS.indexOf(v);
+    salvarSem(s.id, {etapa: v}, v ? {tipo: 'Etapa', titulo: (agora > antes ? 'Avançou para ' : 'Etapa atualizada: ') + v} : null, 'Etapa atualizada.');
+  };
+  $('#ps-confirma').onclick = e => salvarSem(s.id, {situacao: SITUACOES[0], situacao_confirmada: mesAnoHoje()}, null, 'Confirmado: segue na caminhada.', e.currentTarget);
+  $('#ps-osalva').onclick = e => {
+    const iso = $('#ps-odata').value, local = $('#ps-olocal').value.trim();
+    if (!iso || iso < diaLocal()) { $('#ps-oerro').textContent = 'Escolha a data da ordenação (de hoje em diante).'; return; }
+    if (!local) { $('#ps-oerro').textContent = 'Escreva a igreja e a cidade.'; return; }
+    salvarSem(s.id, {ordenacao_tipo: $('#ps-otipo').value, ordenacao_data: brDe(iso), ordenacao_hora: $('#ps-ohora').value, ordenacao_local: local, ordenacao_observacao: $('#ps-oobs').value.trim()},
+      {tipo: 'Ordenação', titulo: 'Convite para a ordenação ' + $('#ps-otipo').value}, 'Convite salvo.', e.currentTarget);
+  };
+  const bt = $('#ps-otira'); if (bt) bt.onclick = e => salvarSem(s.id, {ordenacao_tipo: '', ordenacao_data: '', ordenacao_hora: '', ordenacao_local: '', ordenacao_observacao: ''}, null, 'Convite tirado.', e.currentTarget);
+  $('#ps-nsalva').onclick = e => {
+    const t = $('#ps-ntit').value.trim(); if (t.length < 4) { $('#ps-nerro').textContent = 'Escreva a notícia em uma frase.'; return; }
+    salvarSem(s.id, {}, {tipo: $('#ps-ntipo').value, titulo: t}, 'Notícia acrescentada.', e.currentTarget);
+  };
+  const bl = $('#ps-limpa'); if (bl) bl.onclick = () => { apagarJ(K.demo); desenharCardSem(); desenharSelo(); avisar('Mudanças da demonstração desfeitas.'); };
+}
+
+// fora da demonstração: os avisos de "dados inventados" saem; a dica do PIN de teste só some no ar completo
+if (!DEMO) {
+  $('#pin-nota').textContent = 'O PIN é conferido no servidor. Os dados vêm da planilha da casa.';
+  // o selo "Dados de exemplo" só volta se a planilha disser que a linha é de exemplo
+  ['#selo-nec', '#selo-obras', '#selo-painel'].forEach(q => { $(q).hidden = true; });
+}
+if (MODO === 'completo') { $('#pin-dica').hidden = true; $('#bt-refazer').hidden = true; }
+
+mostrar();
+/* BOTÃO PROVISÓRIO: zera tudo o que a demonstração guardou neste aparelho (tirar antes de ir ao ar) */
+(function () {
+  const b = document.getElementById('bt-zerar'); if (!b) return;
+  let armado = 0;
+  b.addEventListener('click', () => {
+    if (Date.now() - armado > 4000) { armado = Date.now(); b.textContent = 'Toque de novo para zerar'; setTimeout(() => { if (Date.now() - armado >= 4000) b.textContent = 'Zerar (provisório)'; }, 4100); return; }
+    try { Object.keys(localStorage).filter(k => k.indexOf('oblatas') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    try { Object.keys(sessionStorage).filter(k => k.indexOf('oblatas') === 0).forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
+    b.textContent = 'Zerado';
+    try { location.hash = '#inicio'; } catch (e) {}
+    setTimeout(() => { try { location.reload(); } catch (e) {} }, 250);
+  });
+})();
+</script>
+</body>
+</html>
