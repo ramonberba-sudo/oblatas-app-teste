@@ -1,0 +1,186 @@
+{
+ "oracoes": {
+  "sinal_da_cruz": "Pelo sinal da Santa Cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém.",
+  "oferecimento": "Divino Jesus, nós vos oferecemos este terço que vamos rezar, meditando nos mistérios da nossa redenção. Concedei-nos, por intercessão da Virgem Maria, Mãe de Deus e nossa Mãe, as virtudes necessárias para bem rezá-lo e a graça de ganhar as indulgências desta santa devoção.",
+  "creio": "Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.",
+  "pai_nosso": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.",
+  "ave_maria": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.",
+  "gloria": "Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.",
+  "o_meu_jesus": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno; levai as almas todas para o céu e socorrei principalmente as que mais precisarem da vossa misericórdia.",
+  "agradecimento": "Infinitas graças vos damos, Soberana Rainha, pelos benefícios que todos os dias recebemos de vossas mãos liberais. Dignai-vos agora e para sempre tomar-nos debaixo do vosso poderoso amparo e, para mais vos alegrar, vos saudamos com uma Salve-Rainha.",
+  "salve_rainha": "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.\n\nV. Rogai por nós, santa Mãe de Deus.\nR. Para que sejamos dignos das promessas de Cristo. Amém."
+ },
+ "grupos": [
+  {
+   "id": "gozosos",
+   "nome": "Mistérios Gozosos",
+   "sobre": "A alegria da chegada de Jesus",
+   "dias": [
+    "segunda-feira",
+    "sábado"
+   ],
+   "misterios": [
+    {
+     "titulo": "1º mistério – A Anunciação do Anjo a Maria",
+     "leitura": "Lucas 1,26-38",
+     "meditacao": "O anjo Gabriel visita uma jovem simples de Nazaré e lhe anuncia que ela será a Mãe do Salvador. Maria não entende tudo, mas confia: \"Eis aqui a serva do Senhor\". Seu sim abre a porta para Deus entrar na nossa história.",
+     "graca": "a humildade e a confiança para dizer sim a Deus."
+    },
+    {
+     "titulo": "2º mistério – A Visitação de Maria a Santa Isabel",
+     "leitura": "Lucas 1,39-56",
+     "meditacao": "Grávida de Jesus, Maria vai às pressas ajudar a prima Isabel, já idosa. Ao ouvir a saudação de Maria, o menino João salta de alegria. Quem leva Jesus leva alegria e serviço aos outros.",
+     "graca": "o amor ao próximo e a disposição de servir."
+    },
+    {
+     "titulo": "3º mistério – O Nascimento de Jesus em Belém",
+     "leitura": "Lucas 2,1-20",
+     "meditacao": "Não havia lugar na hospedaria. O Filho de Deus nasce pobre, numa manjedoura, e os primeiros a visitá-lo são pastores simples. Deus se faz pequeno para estar perto de nós.",
+     "graca": "o desapego e um coração pobre e acolhedor."
+    },
+    {
+     "titulo": "4º mistério – A Apresentação do Menino Jesus no Templo",
+     "leitura": "Lucas 2,22-38",
+     "meditacao": "Maria e José levam Jesus ao Templo para oferecê-lo a Deus. O velho Simeão e a profetisa Ana, que esperaram a vida inteira, reconhecem nele o Salvador. Deus cumpre suas promessas, mesmo na velhice.",
+     "graca": "a fidelidade e a perseverança na espera."
+    },
+    {
+     "titulo": "5º mistério – A Perda e o Encontro de Jesus no Templo",
+     "leitura": "Lucas 2,41-52",
+     "meditacao": "Durante três dias, Maria e José procuram Jesus com o coração aflito, e o encontram no Templo, entre os doutores. Quando nos sentimos longe de Deus, é na casa do Pai que voltamos a encontrá-lo.",
+     "graca": "a graça de buscar sempre a Jesus e nunca perdê-lo."
+    }
+   ]
+  },
+  {
+   "id": "dolorosos",
+   "nome": "Mistérios Dolorosos",
+   "sobre": "A Paixão de Jesus por nós",
+   "dias": [
+    "terça-feira",
+    "sexta-feira"
+   ],
+   "misterios": [
+    {
+     "titulo": "1º mistério – A Agonia de Jesus no Horto",
+     "leitura": "Mateus 26,36-46",
+     "meditacao": "No Horto das Oliveiras, Jesus sente tristeza e medo, a ponto de suar sangue. Mesmo assim reza: \"Não seja como eu quero, mas como tu queres\". Nas nossas angústias, Ele está conosco.",
+     "graca": "a confiança na vontade de Deus nas horas difíceis."
+    },
+    {
+     "titulo": "2º mistério – A Flagelação de Jesus",
+     "leitura": "João 19,1",
+     "meditacao": "Jesus é amarrado e açoitado sem culpa alguma. Em silêncio, carrega no próprio corpo as nossas dores e os nossos pecados.",
+     "graca": "a paciência no sofrimento e a pureza de vida."
+    },
+    {
+     "titulo": "3º mistério – A Coroação de Espinhos",
+     "leitura": "Mateus 27,27-31",
+     "meditacao": "Os soldados zombam de Jesus, colocam-lhe uma coroa de espinhos e o chamam de rei por deboche. O verdadeiro Rei aceita a humilhação por amor de nós.",
+     "graca": "a humildade e a força para suportar ofensas."
+    },
+    {
+     "titulo": "4º mistério – Jesus carrega a Cruz até o Calvário",
+     "leitura": "Lucas 23,26-32",
+     "meditacao": "Cansado e ferido, Jesus leva a cruz pelas ruas de Jerusalém. Cai, levanta-se, recebe a ajuda de Simão de Cirene e encontra sua Mãe. Ele nos ensina a carregar a nossa cruz de cada dia.",
+     "graca": "a coragem de carregar a própria cruz e ajudar os que sofrem."
+    },
+    {
+     "titulo": "5º mistério – A Crucifixão e Morte de Jesus",
+     "leitura": "João 19,25-30",
+     "meditacao": "Pregado na cruz, Jesus perdoa quem o crucifica, entrega-nos Maria como Mãe e entrega o seu espírito ao Pai. Não existe amor maior do que este.",
+     "graca": "o arrependimento dos pecados e a perseverança até o fim."
+    }
+   ]
+  },
+  {
+   "id": "gloriosos",
+   "nome": "Mistérios Gloriosos",
+   "sobre": "A vitória de Jesus e a glória de Maria",
+   "dias": [
+    "quarta-feira",
+    "domingo"
+   ],
+   "misterios": [
+    {
+     "titulo": "1º mistério – A Ressurreição de Jesus",
+     "leitura": "Marcos 16,1-7",
+     "meditacao": "No primeiro dia da semana, as mulheres encontram o túmulo vazio: Jesus está vivo! A morte não tem a última palavra. Com Ele, também nós ressuscitaremos.",
+     "graca": "uma fé viva e a esperança na vida eterna."
+    },
+    {
+     "titulo": "2º mistério – A Ascensão de Jesus ao Céu",
+     "leitura": "Atos 1,6-11",
+     "meditacao": "Diante dos apóstolos, Jesus sobe ao céu e promete estar conosco todos os dias. Ele vai à nossa frente para nos preparar um lugar.",
+     "graca": "o desejo do céu e a esperança cristã."
+    },
+    {
+     "titulo": "3º mistério – A Vinda do Espírito Santo sobre Maria e os Apóstolos",
+     "leitura": "Atos 2,1-13",
+     "meditacao": "Reunidos em oração com Maria, os apóstolos recebem o Espírito Santo como línguas de fogo. O medo vira coragem, e a Igreja começa a anunciar Jesus a todos os povos.",
+     "graca": "os dons do Espírito Santo e o amor à Igreja."
+    },
+    {
+     "titulo": "4º mistério – A Assunção de Maria ao Céu",
+     "leitura": "Apocalipse 12,1",
+     "meditacao": "Terminada a sua vida na terra, Maria foi levada de corpo e alma à glória do céu. Ela, que guardou Jesus no coração, é a primeira a participar plenamente da vitória do Filho.",
+     "graca": "a graça de uma boa morte e a devoção a Maria."
+    },
+    {
+     "titulo": "5º mistério – A Coroação de Maria como Rainha do Céu e da Terra",
+     "leitura": "Apocalipse 12,1",
+     "meditacao": "Maria é coroada Rainha do céu e da terra. Ela não reina com poder humano, mas com amor de mãe, intercedendo por cada um de nós.",
+     "graca": "a confiança na intercessão de Maria e a perseverança no bem."
+    }
+   ]
+  },
+  {
+   "id": "luminosos",
+   "nome": "Mistérios Luminosos",
+   "sobre": "A luz da vida pública de Jesus",
+   "dias": [
+    "quinta-feira"
+   ],
+   "misterios": [
+    {
+     "titulo": "1º mistério – O Batismo de Jesus no Rio Jordão",
+     "leitura": "Mateus 3,13-17",
+     "meditacao": "Jesus entra nas águas do Jordão, o céu se abre, o Espírito desce como pomba e o Pai diz: \"Este é o meu Filho amado\". No nosso batismo, também nós fomos feitos filhos amados de Deus.",
+     "graca": "viver com alegria e fidelidade o nosso batismo."
+    },
+    {
+     "titulo": "2º mistério – A Autorrevelação de Jesus nas Bodas de Caná",
+     "leitura": "João 2,1-12",
+     "meditacao": "Numa festa de casamento, o vinho acaba. Maria percebe, intercede e diz aos empregados: \"Fazei tudo o que ele vos disser\". Jesus transforma a água em vinho, o primeiro dos seus sinais.",
+     "graca": "a confiança na intercessão de Maria e a obediência a Jesus."
+    },
+    {
+     "titulo": "3º mistério – O Anúncio do Reino de Deus e o convite à conversão",
+     "leitura": "Marcos 1,14-15",
+     "meditacao": "Jesus percorre as cidades anunciando: \"O Reino de Deus está próximo, convertei-vos e crede no Evangelho\". Ele cura, perdoa e acolhe os pecadores.",
+     "graca": "a conversão do coração e a graça de uma boa confissão."
+    },
+    {
+     "titulo": "4º mistério – A Transfiguração de Jesus",
+     "leitura": "Lucas 9,28-36",
+     "meditacao": "No monte, diante de Pedro, Tiago e João, o rosto de Jesus brilha como o sol. Uma voz do céu diz: \"Escutai-o\". Jesus mostra sua glória para fortalecer os discípulos antes da cruz.",
+     "graca": "o desejo de escutar a Palavra de Deus e a santidade."
+    },
+    {
+     "titulo": "5º mistério – A Instituição da Eucaristia",
+     "leitura": "Lucas 22,14-20",
+     "meditacao": "Na Última Ceia, Jesus toma o pão e o vinho e diz: \"Isto é o meu corpo... este é o meu sangue\". Ele fica conosco para sempre na Eucaristia, alimento da nossa caminhada.",
+     "graca": "o amor e a adoração a Jesus na Eucaristia."
+    }
+   ]
+  }
+ ],
+ "outros": [
+  {
+   "nome": "Coroa do Espírito Santo",
+   "estado": "Em breve",
+   "nota": "Aguardando o texto que as irmãs rezam. Não foi usado nenhum texto sem fonte tradicional confirmada."
+  }
+ ],
+ "fonte": "Orações tradicionais da Igreja, de domínio público, no texto usado no Brasil. As meditações de cada mistério são textos próprios do App da Paróquia Nossa Senhora do Amparo, reaproveitados aqui: a aprovar pelas irmãs."
+}

@@ -1,0 +1,137 @@
+[
+ {
+  "id": "vinde-espirito-santo",
+  "grupo": "Ao Espírito Santo",
+  "titulo": "Vinde, Espírito Santo",
+  "texto": "Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.\n\nEnviai o vosso Espírito e tudo será criado.\nE renovareis a face da terra.\n\nOremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, concedei-nos que, no mesmo Espírito, saibamos o que é reto e gozemos sempre da sua consolação. Por Cristo, Senhor nosso. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "veni-sancte-spiritus",
+  "grupo": "Ao Espírito Santo",
+  "titulo": "Veni, Sancte Spiritus (em latim)",
+  "texto": "Veni, Sancte Spiritus,\net emitte caelitus\nlucis tuae radium.\n\nVeni, pater pauperum,\nveni, dator munerum,\nveni, lumen cordium.\n\nConsolator optime,\ndulcis hospes animae,\ndulce refrigerium.\n\nIn labore requies,\nin aestu temperies,\nin fletu solatium.\n\nO lux beatissima,\nreple cordis intima\ntuorum fidelium.\n\nSine tuo numine,\nnihil est in homine,\nnihil est innoxium.\n\nLava quod est sordidum,\nriga quod est aridum,\nsana quod est saucium.\n\nFlecte quod est rigidum,\nfove quod est frigidum,\nrege quod est devium.\n\nDa tuis fidelibus,\nin te confidentibus,\nsacrum septenarium.\n\nDa virtutis meritum,\nda salutis exitum,\nda perenne gaudium.\nAmen. Alleluia.",
+  "fonte": "Sequência de Pentecostes, do século XIII (domínio público). Texto em latim. A tradução em português fica a escolher pelas irmãs.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "consagracao-espirito-santo",
+  "grupo": "Ao Espírito Santo",
+  "titulo": "Consagração ao Espírito Santo",
+  "texto": "Ó Espírito Santo, divino Espírito de luz e de amor, eu vos consagro a minha inteligência, o meu coração, a minha vontade e todo o meu ser, no tempo e na eternidade.\n\nQue a minha inteligência seja sempre dócil às vossas celestes inspirações e à doutrina da santa Igreja Católica, da qual sois o guia infalível.\n\nQue o meu coração seja sempre inflamado do amor de Deus e do próximo.\n\nQue a minha vontade seja sempre conforme à vontade divina.\n\nE que toda a minha vida seja uma imitação fiel da vida e das virtudes de Nosso Senhor e Salvador Jesus Cristo, a quem, com o Pai e convosco, sejam dadas honra e glória para sempre. Amém.",
+  "fonte": "Oração tradicional, atribuída a São Pio X (domínio público). Redação em português escrita de memória: a conferir pelas irmãs.",
+  "provisorio": "sim",
+  "ativo": "sim"
+ },
+ {
+  "id": "pelos-sacerdotes",
+  "grupo": "Pelos sacerdotes e seminaristas",
+  "titulo": "Oração pelos sacerdotes",
+  "texto": "Ó Jesus, Sumo e Eterno Sacerdote, guardai os vossos sacerdotes no abrigo do vosso Sagrado Coração, onde ninguém lhes possa fazer mal.\n\nConservai imaculadas as suas mãos ungidas, que tocam todos os dias o vosso sagrado Corpo.\n\nConservai puros os seus lábios, tingidos pelo vosso precioso Sangue.\n\nConservai puro e desprendido do mundo o seu coração, selado com o sublime sinal do vosso glorioso sacerdócio.\n\nFazei-os crescer no amor e na fidelidade a Vós e protegei-os do contágio do mundo.\n\nDai-lhes, com o poder de transformar o pão e o vinho, o poder de transformar os corações.\n\nAbençoai os seus trabalhos com abundantes frutos e concedei-lhes um dia a coroa da vida eterna. Amém.",
+  "fonte": "Oração tradicional, atribuída a Santa Teresinha do Menino Jesus (domínio público). Redação em português escrita de memória: a conferir pelas irmãs.",
+  "provisorio": "sim",
+  "ativo": "sim"
+ },
+ {
+  "id": "pelo-meu-seminarista",
+  "grupo": "Pelos sacerdotes e seminaristas",
+  "titulo": "Oração pelo seminarista que me foi confiado",
+  "texto": "Veni Sancte Spiritus!\n\nSenhor Jesus, Sumo e Eterno Sacerdote, olhai pelo seminarista que me foi confiado, a quem chamastes para seguir-vos mais de perto.\n\nDai-lhe um coração semelhante ao vosso, perseverança na vocação e alegria em vos servir.\n\nQue o Espírito Santo o conduza, e que a Virgem Maria, Mãe da Igreja, o guarde.\n\nAmém.\n\nVeni Lumen Cordium.",
+  "fonte": "Texto redigido para esta demonstração. Não é uma oração oficial da casa.",
+  "provisorio": "sim",
+  "ativo": "sim"
+ },
+ {
+  "id": "sinal-da-cruz",
+  "grupo": "Orações de todo dia",
+  "titulo": "Sinal da Cruz",
+  "texto": "Pelo sinal da Santa Cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos.\n\nEm nome do Pai, e do Filho, e do Espírito Santo. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "pai-nosso",
+  "grupo": "Orações de todo dia",
+  "titulo": "Pai-Nosso",
+  "texto": "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu.\n\nO pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "ave-maria",
+  "grupo": "Orações de todo dia",
+  "titulo": "Ave-Maria",
+  "texto": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus.\n\nSanta Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "gloria-ao-pai",
+  "grupo": "Orações de todo dia",
+  "titulo": "Glória ao Pai",
+  "texto": "Glória ao Pai, e ao Filho, e ao Espírito Santo.\n\nComo era no princípio, agora e sempre. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "credo",
+  "grupo": "Orações de todo dia",
+  "titulo": "Credo (Símbolo dos Apóstolos)",
+  "texto": "Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos.\n\nCreio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "salve-rainha",
+  "grupo": "Orações de todo dia",
+  "titulo": "Salve Rainha",
+  "texto": "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas.\n\nEia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria.\n\nRogai por nós, santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "angelus",
+  "grupo": "Orações de todo dia",
+  "titulo": "Angelus",
+  "texto": "O Anjo do Senhor anunciou a Maria.\nE ela concebeu do Espírito Santo.\nAve Maria...\n\nEis aqui a serva do Senhor.\nFaça-se em mim segundo a vossa palavra.\nAve Maria...\n\nE o Verbo se fez carne.\nE habitou entre nós.\nAve Maria...\n\nRogai por nós, santa Mãe de Deus.\nPara que sejamos dignos das promessas de Cristo.\n\nOremos: Infundi, Senhor, como vos pedimos, a vossa graça em nossas almas, para que nós, que pela anunciação do Anjo viemos ao conhecimento da encarnação de Jesus Cristo, vosso Filho, por sua paixão e morte na cruz sejamos conduzidos à glória da ressurreição. Pelo mesmo Cristo, Senhor nosso. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "santo-anjo-do-senhor",
+  "grupo": "Orações de todo dia",
+  "titulo": "Santo Anjo do Senhor",
+  "texto": "Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, me guarda, me governa e me ilumina. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "lembrai-vos",
+  "grupo": "Orações de todo dia",
+  "titulo": "Lembrai-vos (Memorare)",
+  "texto": "Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que têm recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro, fosse por vós desamparado.\n\nAnimado eu, pois, com igual confiança, a vós, ó Virgem entre todas singular, como a Mãe recorro, de vós me valho e, gemendo sob o peso dos meus pecados, me prostro a vossos pés.\n\nNão desprezeis as minhas súplicas, ó Mãe do Verbo de Deus humanado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ },
+ {
+  "id": "ato-de-contricao",
+  "grupo": "Orações de todo dia",
+  "titulo": "Ato de Contrição",
+  "texto": "Senhor meu Jesus Cristo, Deus e homem verdadeiro, Criador e Redentor meu, por serdes vós quem sois, sumamente bom e digno de ser amado sobre todas as coisas, e porque vos amo e estimo, pesa-me, Senhor, de todo o meu coração, de vos ter ofendido; pesa-me também por ter perdido o céu e merecido o inferno.\n\nE proponho firmemente, ajudado com o auxílio da vossa divina graça, emendar-me e nunca mais vos tornar a ofender, e espero alcançar o perdão de minhas culpas pela vossa infinita misericórdia. Amém.",
+  "fonte": "Oração tradicional da Igreja (domínio público), no texto usado no Brasil. Mesmo texto do App da Paróquia Amparo.",
+  "provisorio": "não",
+  "ativo": "sim"
+ }
+]
