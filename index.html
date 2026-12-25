@@ -420,6 +420,12 @@ details.or .co{padding:0 18px 18px}
 .av .bt{margin-top:12px;min-height:50px;font-size:16px}
 .av .selo{margin-top:10px;font-size:13px;padding:4px 12px 4px 8px}
 .psg{display:grid;gap:12px;margin-top:12px}
+.cadb{display:grid;gap:8px;margin-top:14px}
+.cadb button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:10px 16px;text-align:left;border:1px solid rgba(119,7,16,.28);border-radius:14px;background:#fff;color:var(--cafe);font:600 17px/1.3 var(--sans);cursor:pointer}
+.cadb button span{min-width:0;overflow-wrap:anywhere}
+.cadb button small{display:block;margin-top:2px;font:400 14px/1.35 var(--sans);opacity:.75}
+.cadb button .i{width:18px;height:18px;flex:none;color:var(--bordo)}
+#card-cad .psg [hidden]{display:none}
 .psg label{display:block;font:600 14px var(--sans);margin-bottom:5px}
 .psn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .psn div{background:var(--linho);border-radius:14px;padding:12px}
@@ -973,6 +979,7 @@ details.or .co{padding:0 18px 18px}
         <span class="selo" id="selo-painel"><svg class="i"><use href="#i-info"/></svg>Dados de exemplo</span>
         <button class="bt cl" id="bt-sair" style="margin-left:auto;width:auto;min-height:44px;padding:8px 18px;font-size:15px"><svg class="i" style="width:20px;height:20px"><use href="#i-sair"/></svg>Sair</button>
       </div>
+      <div class="card" id="card-cad" style="margin-bottom:16px"></div>
       <div class="card" id="card-sem" style="margin-bottom:16px"></div>
       <div class="cards" id="cards"></div>
     </div>
@@ -1121,11 +1128,11 @@ const Api = {
   },
   limpar() { this._pub = {}; },
   // ----- parte pública
-  async necessidades() { return DEMO ? this._arquivo('necessidades') : this._lista('necessidades'); },
-  async metas() { return DEMO ? this._arquivo('metas') : this._lista('metas'); },
+  async necessidades() { return DEMO ? this._demo('necessidades') : this._lista('necessidades'); },
+  async metas() { return DEMO ? this._demo('metas') : this._lista('metas'); },
   async pix() { return this._arquivo('pix'); },
   async seminaristas() { return DEMO ? this._arquivo('seminaristas') : (await this._lista('seminaristas')).map(s => Object.assign({}, s, {foto: s.foto || CONFIG.teste_fotos[s.id] || ''})); },
-  async avisos() { return DEMO ? this._arquivo('avisos') : this._lista('avisos'); },
+  async avisos() { return DEMO ? this._demo('avisos') : this._lista('avisos'); },
   async atualizacoes() {
     if (DEMO) return this._arquivo('atualizacoes');
     const p = lerPerfil(), g = lerRogo();
@@ -1175,7 +1182,7 @@ const Api = {
     // Versão real: o servidor devolve SÓ o percentual do mês (nunca valores nem nomes).
     if (!DEMO) { const c = await this._servidor('casaDoMes'); if (!c || !(c.mes >= 1)) throw new Error('casaDoMes'); return c; }
     // Na demonstração o percentual sai dos dados de exemplo.
-    const [ent, metas] = await Promise.all([this._arquivo('entradas'), this._arquivo('metas')]);
+    const [ent, metas] = await Promise.all([this._demo('entradas'), this._demo('metas')]);
     const custo = Number((metas.find(m => m.tipo === 'custo_mensal') || {}).valor_meta || 0);
     const chave = e => { const p = String(e.data).split('/'); return p[2] + '-' + p[1]; };
     const atual = ent.map(chave).sort().pop(), doMes = ent.filter(e => chave(e) === atual && e.destino === 'CASA');
@@ -1189,9 +1196,21 @@ const Api = {
     const demo = await this._arquivo('demo.exemplo');
     const lim = v => String(v).trim().toLowerCase().replace(/^0/, 'o');   // aceita maiúsculas e o zero no lugar do O
     if (lim(pin) !== lim(demo.pin_demo)) return {ok: false};
-    const [entradas, benfeitores, metas, necessidades] = await Promise.all(
-      ['entradas', 'benfeitores', 'metas', 'necessidades'].map(n => this._arquivo(n)));
-    return {ok: true, entradas, benfeitores, metas, necessidades};
+    const [entradas, benfeitores, metas, necessidades, avisos] = await Promise.all(
+      ['entradas', 'benfeitores', 'metas', 'necessidades', 'avisos'].map(n => this._demo(n)));
+    return {ok: true, entradas: entradas.map((e, i) => Object.assign({}, e, {_linha: i + 2})), benfeitores, metas, necessidades, avisos};
+  },
+  // demonstração: o que foi preenchido fica só neste aparelho
+  async _demo(nome) { return lerJ('oblatas.demo.cad', {})[nome] || this._arquivo(nome); },
+  // cadastros das irmãs (doações, necessidades, obras, benfeitores, avisos): o servidor confere o PIN e grava na planilha
+  async salvarCadastro(pin, d) {
+    if (!DEMO) { const r = await this._servidor('salvarCadastro', Object.assign({pin}, d)); this.limpar(); return r; }
+    const n = CAD[d.aba].chave, l = (await this._demo(n)).map(x => Object.assign({}, x)), i = d.aba === 'ENTRADAS' ? (d.linha ? d.linha - 2 : -1) : l.findIndex(x => d.id && x.id === d.id);
+    if (d.excluir) l.splice(i, 1);
+    else if (i >= 0) Object.assign(l[i], d.campos);
+    else l.push(Object.assign(d.aba === 'ENTRADAS' ? {} : {id: d.aba.slice(0, 1) + Date.now(), tipo: 'obra', exemplo: 'não'}, d.campos));
+    const g = lerJ('oblatas.demo.cad', {}); g[n] = l; gravarJ('oblatas.demo.cad', g);
+    return {ok: true};
   },
   // grava na planilha o que as irmãs mudaram na caminhada de um seminarista (o PIN vai junto e é conferido lá)
   async salvarSeminarista(pin, id, campos, noticia) {
@@ -1812,14 +1831,15 @@ async function entrar(pin, silencioso) {
   $('#pin-area').hidden = true; $('#painel').hidden = false;
   ultimoPainel = r;
   $('#selo-painel').hidden = !temExemplo([].concat(r.entradas, r.benfeitores, r.metas, r.necessidades));
-  desenharPainel(r);
+  cad.aba = null; cad.item = null;
+  desenharPainel(r); desenharCadastros();
   desenharCardSem();
 }
 $('#f-pin').addEventListener('submit', e => { e.preventDefault(); const v = $('#pin').value.replace(/[\s.\u200b-\u200d\ufeff]/g, ''); if (!v.trim()) { $('#pin-erro').textContent = 'Digite o PIN.'; return; } entrar(v, false); });
 $('#bt-sair').addEventListener('click', () => {
   try { sessionStorage.removeItem('oblatas.painel'); } catch (e) {}
   ultimoPainel = null; psId = null;
-  $('#cards').innerHTML = ''; $('#card-sem').innerHTML = ''; $('#painel').hidden = true; $('#pin-area').hidden = false; window.scrollTo(0, 0);
+  $('#cards').innerHTML = ''; $('#card-sem').innerHTML = ''; $('#card-cad').innerHTML = ''; $('#painel').hidden = true; $('#pin-area').hidden = false; window.scrollTo(0, 0);
 });
 
 function desenharPainel(r) {
@@ -1910,7 +1930,7 @@ function desenharPainel(r) {
   // 6. necessidades
   const nec = r.necessidades.filter(n => String(n.ativo).toLowerCase() !== 'não');
   h += '<div class="card"><div class="rot">Aparece no site</div><h3>Lista de necessidades</h3>' +
-    '<div class="peq">Para mudar, basta alterar a aba NECESSIDADES da planilha.</div>' +
+    '<div class="peq">Para mudar, use “Necessidades da casa” no quadro Preencher, no alto.</div>' +
     '<table class="tab"><thead><tr><th>Item</th><th class="n">Chegou</th><th class="n">Falta</th></tr></thead><tbody>' +
     nec.map(n => '<tr><td>' + esc(n.item) + (sim(n.urgente) ? ' <span style="color:var(--vermelho);font-weight:600;font-size:13px">urgente</span>' : '') + '</td><td class="n">' + num(n.chegou) + ' de ' + num(n.precisa) + '</td><td class="n">' +
       (n.precisa - n.chegou > 0 ? num(n.precisa - n.chegou) + ' ' + esc(n.unidade) : 'completo') + '</td></tr>').join('') + '</tbody></table></div>';
@@ -1922,6 +1942,120 @@ function desenharPainel(r) {
 
   $('#cards').innerHTML = h;
   animar($('#cards'));
+}
+
+/* ============================================================
+   PREENCHER: as irmãs cadastram aqui e o servidor grava na planilha
+   ============================================================ */
+const CATEGORIAS = ['Alimentos', 'Higiene', 'Limpeza', 'Ateliê', 'Casa', 'Saúde', 'Outros'];
+const TIPOS_ENTRADA = ['Pix', 'Depósito ou transferência', 'Dinheiro', 'Ateliê (círios e produtos)', 'Alimentos e materiais (valor estimado)', 'Outro'];
+const CAD = {
+  ENTRADAS: {chave: 'entradas', botao: 'Doação que chegou', titulo: 'Doações que chegaram', novo: 'Registrar uma doação', icone: 'i-coracao', privado: true,
+    rotulo: x => reais(x.valor, true), sub: x => x.data + ' · ' + x.tipo + (x.benfeitor_id ? ' · ' + nomeBenf(x.benfeitor_id) : ''),
+    campos: [['data', 'Dia em que chegou', 'data', {obr: 1, padrao: () => brDe(diaLocal())}], ['valor', 'Valor (R$)', 'numero', {obr: 1}], ['tipo', 'Como chegou', 'lista', {op: () => TIPOS_ENTRADA}],
+      ['destino', 'Para que é', 'lista', {op: () => [['CASA', 'Manutenção da casa']].concat((ultimoPainel.metas || []).filter(m => m.tipo === 'obra').map(m => [m.id, 'Obra: ' + m.nome]))}],
+      ['benfeitor_id', 'Quem ajudou', 'lista', {op: () => [['', 'Não informar']].concat((ultimoPainel.benfeitores || []).map(b => [b.id, b.nome]))}], ['observacao', 'Observação', 'texto']]},
+  NECESSIDADES: {chave: 'necessidades', botao: 'Necessidades da casa', titulo: 'Necessidades da casa', novo: 'Acrescentar uma necessidade', icone: 'i-casa',
+    rotulo: x => x.item, sub: x => 'Chegou ' + num(x.chegou) + ' de ' + num(x.precisa) + ' ' + x.unidade + (sim(x.urgente) ? ' · urgente' : ''),
+    campos: [['item', 'O que falta', 'texto', {obr: 1, ex: 'Arroz'}], ['categoria', 'Tipo', 'lista', {op: () => CATEGORIAS}], ['precisa', 'Quanto precisa', 'numero', {obr: 1}], ['chegou', 'Quanto já chegou', 'numero', {padrao: () => 0}],
+      ['unidade', 'Medida', 'texto', {ex: 'kg, litros, caixas'}], ['urgente', 'É urgente', 'simnao'], ['observacao', 'Observação', 'texto'], ['ativo', 'Mostrar no aplicativo', 'simnao', {padrao: () => 'sim'}]]},
+  METAS: {chave: 'metas', botao: 'Obras e custo da casa', titulo: 'Obras e custo da casa', novo: 'Acrescentar uma obra', icone: 'i-obra',
+    rotulo: x => x.nome, sub: x => x.tipo === 'custo_mensal' ? reais(x.valor_meta) + ' por mês' : reais(x.valor_arrecadado) + ' de ' + reais(x.valor_meta),
+    campos: [['nome', 'Nome', 'texto', {obr: 1}], ['cidade', 'Cidade', 'texto'], ['descricao', 'Descrição curta', 'longo'], ['valor_meta', 'Valor necessário (R$)', 'numero', {obr: 1}],
+      ['valor_arrecadado', 'Já guardado (R$)', 'numero', {padrao: () => 0, soObra: 1}], ['ordem', 'Ordem de prioridade (1 é a primeira)', 'numero', {padrao: () => (ultimoPainel.metas || []).length, soObra: 1}], ['ativo', 'Mostrar no aplicativo', 'simnao', {padrao: () => 'sim', soObra: 1}]]},
+  BENFEITORES: {chave: 'benfeitores', botao: 'Benfeitores', titulo: 'Benfeitores', novo: 'Acrescentar um benfeitor', icone: 'i-pessoas', privado: true,
+    rotulo: x => x.nome, sub: x => [x.cidade, sim(x.ajuda_todo_mes) ? reais(x.valor_combinado) + ' por mês' : 'ajuda quando pode'].filter(Boolean).join(' · '),
+    campos: [['nome', 'Nome', 'texto', {obr: 1}], ['cidade', 'Cidade', 'texto'], ['aniversario', 'Aniversário (dia/mês)', 'diames', {ex: '27/12'}], ['whatsapp', 'WhatsApp', 'telefone'], ['ajuda_todo_mes', 'Ajuda todo mês', 'simnao'],
+      ['valor_combinado', 'Valor combinado (R$)', 'numero', {padrao: () => 0}], ['desde', 'Ajuda desde (mês/ano)', 'mesano', {ex: '02/2024'}], ['observacao', 'Observação', 'texto']]},
+  AVISOS: {chave: 'avisos', botao: 'Avisos e lives', titulo: 'Avisos, adoração e lives', novo: 'Escrever um aviso', icone: 'i-sino',
+    rotulo: x => x.titulo, sub: x => [x.tipo, x.repete ? x.dia_da_semana : x.data, x.hora_inicio].filter(Boolean).join(' · '),
+    campos: [['tipo', 'Tipo', 'lista', {op: () => ['Aviso', 'Adoração', 'Live', 'Missa', 'Evento']}], ['titulo', 'Título', 'texto', {obr: 1}], ['texto', 'Texto', 'longo'],
+      ['repete', 'Quando', 'lista', {op: () => [['', 'Numa data'], ['toda semana', 'Toda semana']]}], ['data', 'Data', 'data', {se: v => !v.repete}], ['dia_da_semana', 'Dia da semana', 'lista', {op: () => DIAS_AVISO, se: v => !!v.repete}],
+      ['hora_inicio', 'Começa às', 'hora'], ['hora_fim', 'Termina às', 'hora'], ['onde', 'Onde', 'texto', {ex: 'Instagram @oblatasdocenaculo'}], ['link', 'Link', 'link'],
+      ['destaque', 'Destacar', 'simnao'], ['ativo', 'Mostrar no aplicativo', 'simnao', {padrao: () => 'sim'}]]}
+};
+const DIAS_AVISO = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const nomeBenf = id => ((ultimoPainel.benfeitores || []).find(b => b.id === id) || {}).nome || 'benfeitor';
+const cad = {aba: null, item: null, ocupado: false};   // item: null = lista, {} = novo, objeto = editar
+const lerNumero = t => { t = String(t).replace(/[^\d,.\-]/g, ''); if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); return t === '' ? NaN : Number(t); };
+
+function desenharCadastros(focar) {
+  const cx = $('#card-cad'); if (!cx || !ultimoPainel) return;
+  const cab = '<div class="rot">Preencher</div>';
+  if (!cad.aba) {
+    cx.innerHTML = cab + '<h3>O que você quer registrar?</h3><div class="peq">Escolha, preencha e salve. ' + (DEMO ? 'Na demonstração fica só neste aparelho.' : 'Vai direto para a planilha da casa.') + '</div><div class="cadb">' +
+      Object.keys(CAD).map(a => '<button type="button" data-aba="' + a + '"><span>' + esc(CAD[a].botao) + '</span>' + ico('seta') + '</button>').join('') + '</div>';
+    $$('[data-aba]', cx).forEach(b => { b.onclick = () => { cad.aba = b.dataset.aba; cad.item = null; desenharCadastros(true); }; });
+  } else if (!cad.item) {
+    const c = CAD[cad.aba]; let l = (ultimoPainel[c.chave] || []).slice();
+    if (cad.aba === 'ENTRADAS') l = l.sort((a, b) => isoDe(b.data).localeCompare(isoDe(a.data)) || b._linha - a._linha).slice(0, 15);
+    cx.innerHTML = cab + '<h3>' + esc(c.titulo) + '</h3><div class="peq">' + (c.privado ? 'Só as irmãs veem.' : 'Aparece no aplicativo para todos.') + '</div>' +
+      '<div class="bts"><button class="bt" type="button" id="cad-novo">' + esc(c.novo) + '</button></div>' +
+      '<div class="subt">' + (cad.aba === 'ENTRADAS' ? 'As últimas, toque para corrigir' : 'Toque para mudar') + '</div><div class="cadb">' +
+      (l.map((x, i) => '<button type="button" data-i="' + i + '"><span>' + esc(c.rotulo(x)) + '<small>' + esc(c.sub(x)) + (String(x.ativo).toLowerCase() === 'não' ? ' · escondido' : '') + '</small></span>' + ico('seta') + '</button>').join('') || '<p>Ainda não há nada aqui.</p>') +
+      '</div><div class="bts"><button class="bt cl" type="button" id="cad-volta">Voltar</button></div>';
+    $('#cad-novo').onclick = () => { cad.item = {}; desenharCadastros(true); };
+    $('#cad-volta').onclick = () => { cad.aba = null; desenharCadastros(true); };
+    $$('[data-i]', cx).forEach(b => { b.onclick = () => { cad.item = l[+b.dataset.i]; desenharCadastros(true); }; });
+  } else formularioCad(cx, cab);
+  if (focar) window.scrollTo(0, Math.max(0, cx.getBoundingClientRect().top + window.scrollY - 80));
+}
+function formularioCad(cx, cab) {
+  const c = CAD[cad.aba], x = cad.item, novo = x.id == null && x._linha == null, custo = x.tipo === 'custo_mensal' && cad.aba === 'METAS';
+  const campos = c.campos.filter(f => !(custo && (f[3] || {}).soObra));
+  const val = f => novo ? ((f[3] || {}).padrao ? f[3].padrao() : '') : (x[f[0]] == null ? '' : x[f[0]]);
+  const campo = f => {
+    const [k, rot, tp, o = {}] = f, id = 'cd-' + k, v = val(f), base = 'class="campo" id="' + id + '"' + (o.ex ? ' placeholder="Exemplo: ' + esc(o.ex) + '"' : '');
+    let h;
+    if (tp === 'lista') {
+      const ops = o.op().map(p => Array.isArray(p) ? p : [p, p]); if (v !== '' && !ops.some(p => p[0] === v)) ops.unshift([v, v]);
+      h = '<select ' + base + '>' + ops.map(p => '<option value="' + esc(p[0]) + '"' + (p[0] === v ? ' selected' : '') + '>' + esc(p[1]) + '</option>').join('') + '</select>';
+    } else if (tp === 'simnao') h = '<select ' + base + '><option value="sim"' + (sim(v) ? ' selected' : '') + '>Sim</option><option value="não"' + (sim(v) ? '' : ' selected') + '>Não</option></select>';
+    else if (tp === 'longo') h = '<textarea ' + base + ' maxlength="400">' + esc(v) + '</textarea>';
+    else if (tp === 'data') h = '<input ' + base + ' type="date" value="' + esc(v ? isoDe(v) : '') + '">';
+    else if (tp === 'hora') h = '<input ' + base + ' type="time" value="' + esc(v) + '">';
+    else h = '<input ' + base + ' type="' + (tp === 'telefone' ? 'tel' : 'text') + '"' + (tp === 'numero' ? ' inputmode="decimal"' : tp === 'link' ? ' inputmode="url" autocapitalize="off"' : '') + ' maxlength="140" value="' + esc(tp === 'numero' ? String(v).replace('.', ',') : v) + '">';
+    return '<div data-c="' + k + '"><label for="' + id + '">' + esc(rot) + (o.obr ? '' : ' <span class="peq">(opcional)</span>') + '</label>' + h + '</div>';
+  };
+  cx.innerHTML = cab + '<h3>' + esc(novo ? c.novo : c.rotulo(x)) + '</h3><form id="cad-f" novalidate><div class="psg d2">' + campos.map(campo).join('') + '</div>' +
+    (cad.aba === 'ENTRADAS' ? '<p class="nota">Se a doação for para uma obra, atualize também o “Já guardado” em Obras e custo da casa.</p>' : '') +
+    '<div class="erro" id="cad-erro" role="alert"></div><div class="bts lado"><button class="bt" type="submit" id="cad-salva">Salvar</button><button class="bt cl" type="button" id="cad-cancela">Cancelar</button></div>' +
+    (!novo && cad.aba === 'ENTRADAS' ? '<div class="bts"><button class="bt cl" type="button" id="cad-exclui">Excluir esta doação</button></div>' : '') + '</form>';
+  $$('.psg label .peq', cx).forEach(e => { const f = campos.find(y => y[0] === e.closest('[data-c]').dataset.c); if (['lista', 'simnao'].indexOf(f[2]) >= 0) e.remove(); });
+  const cond = () => { const v = {}; campos.forEach(f => { v[f[0]] = $('#cd-' + f[0]).value; }); campos.forEach(f => { if ((f[3] || {}).se) $('[data-c="' + f[0] + '"]', cx).hidden = !f[3].se(v); }); return v; };
+  cond(); $('#cad-f').onchange = cond;
+  $('#cad-cancela').onclick = () => { cad.item = null; desenharCadastros(true); };
+  $('#cad-f').onsubmit = e => {
+    e.preventDefault(); const v = cond(), er = (f, t) => { $('#cad-erro').textContent = t; $('#cd-' + f[0]).focus(); };
+    for (const f of campos) {
+      const [k, rot, tp, o = {}] = f; v[k] = String(v[k]).trim();
+      if (o.se && !o.se(v)) { v[k] = ''; continue; }
+      if (o.obr && !v[k]) return er(f, 'Preencha: ' + rot + '.');
+      if (tp === 'data' && v[k]) v[k] = brDe(v[k]);
+      if (tp === 'numero') { const n = v[k] === '' ? 0 : lerNumero(v[k]); if (isNaN(n) || n < 0) return er(f, 'Confira o número em: ' + rot + '.'); if (o.obr && !n) return er(f, 'Preencha: ' + rot + '.'); v[k] = n; }
+      if (tp === 'diames' && v[k] && !/^(0?[1-9]|[12]\d|3[01])\/(0?[1-9]|1[0-2])$/.test(v[k])) return er(f, 'Escreva o aniversário assim: 27/12.');
+      if (tp === 'mesano' && v[k] && !/^(0?[1-9]|1[0-2])\/\d{4}$/.test(v[k])) return er(f, 'Escreva o mês e o ano assim: 02/2024.');
+      if (tp === 'link' && v[k] && !/^https?:\/\//i.test(v[k])) v[k] = 'https://' + v[k];
+    }
+    if (cad.aba === 'AVISOS' && !v.repete && !v.data && novo && v.tipo !== 'Aviso') return er(campos.find(f => f[0] === 'data'), 'Escolha a data.');
+    gravarCad(v, false);
+  };
+  const bx = $('#cad-exclui'); let armado = false;
+  if (bx) bx.onclick = () => { if (!armado) { armado = true; bx.textContent = 'Toque de novo para excluir'; setTimeout(() => { armado = false; if (bx.isConnected && !cad.ocupado) bx.textContent = 'Excluir esta doação'; }, 4000); return; } gravarCad({}, true); };
+}
+async function gravarCad(campos, excluir) {
+  if (cad.ocupado) return; cad.ocupado = true;
+  const cx = $('#card-cad'), x = cad.item, b = $(excluir ? '#cad-exclui' : '#cad-salva');
+  $$('input,select,textarea,button', cx).forEach(e => { e.disabled = true; }); b.textContent = excluir ? 'Excluindo…' : 'Salvando…'; $('#cad-erro').textContent = '';
+  let pin = null; try { pin = sessionStorage.getItem('oblatas.painel'); } catch (e) {}
+  let r = null; try { r = await Api.salvarCadastro(pin, {aba: cad.aba, id: x.id || '', linha: x._linha || 0, antes: x._linha ? {data: x.data, valor: x.valor} : null, campos, excluir}); } catch (e) {}
+  if (r && r.ok) {
+    try { const p = await Api.painel(pin); if (p && p.ok) ultimoPainel = p; } catch (e) {}
+    cad.ocupado = false; cad.item = null; desenharPainel(ultimoPainel); desenharCadastros(true);
+    avisar(excluir ? 'Doação excluída.' : DEMO ? 'Salvo neste aparelho (demonstração).' : 'Salvo na planilha.'); return;
+  }
+  cad.ocupado = false; $$('input,select,textarea,button', cx).forEach(e => { e.disabled = false; }); b.textContent = excluir ? 'Excluir esta doação' : 'Salvar';
+  $('#cad-erro').textContent = r ? (r.erro || 'Não foi aceito. Confira os campos ou saia e entre de novo com o PIN.') : 'Não foi possível salvar agora. Confira a internet e tente de novo; o que você escreveu continua aqui.';
 }
 
 /* ============================================================
