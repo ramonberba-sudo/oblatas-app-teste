@@ -94,6 +94,39 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stro
 .heroi .arco{width:min(78%,330px);aspect-ratio:3/3.5;margin:28px auto 0;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid rgba(185,141,69,.7);border-bottom:0;padding:8px 8px 0}
 .heroi .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0}
 
+/* chamado principal da tela inicial: receber um seminarista */
+.heroi.ini{padding:16px 0 30px}
+.heroi.ini .logo{display:none}
+.heroi.ini .olho{margin-bottom:8px}
+.heroi.ini h1{font-size:29px;line-height:1.1}
+.heroi.ini .sub{font-size:16px;margin-top:8px}
+.chama{margin-top:16px;text-align:center}
+@media (max-height:700px) and (max-width:899px){.heroi.ini .sub{display:none}}
+.mural{margin:0 calc(50% - 50vw);overflow:hidden;display:grid;gap:8px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mural .fila{display:flex;gap:8px;width:max-content;animation:mural 70s linear infinite}
+.mural .fila:nth-child(2){animation-direction:reverse;animation-duration:84s}
+.mural img{display:block;width:70px;height:84px;object-fit:cover;border-radius:999px 999px 10px 10px;border:1px solid rgba(233,200,130,.65)}
+@keyframes mural{to{transform:translateX(-50%)}}
+.chama h2{color:var(--marfim);font-size:27px;line-height:1.15;margin:12px 0 4px}
+.chama h2 i{color:var(--ouro)}
+.chama p{color:rgba(247,241,230,.88);margin:0 auto 14px;max-width:26em;font-size:16px;line-height:1.35}
+.chama .bt{min-height:62px;font-size:19px;max-width:420px;margin:0 auto}
+.chama .bt.ouro{box-shadow:0 0 0 5px rgba(185,141,69,.22),0 8px 26px rgba(0,0,0,.35)}
+.chama .meu{width:150px;height:180px;margin:0 auto;border-radius:999px 999px 0 0;overflow:hidden;border:2px solid var(--ouro);box-shadow:0 0 34px rgba(233,200,130,.35)}
+.chama .meu img,.chama .meu svg{width:100%;height:100%;object-fit:cover}
+.arco-q{width:min(70%,280px);aspect-ratio:3/3.5;margin:0 auto 26px;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid var(--ouro);padding:7px 7px 0}
+.arco-q img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0}
+.topo .sauda a{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;background:var(--bordo);color:var(--marfim);font:600 15px var(--sans);text-decoration:none}
+.porta.maior{background:var(--vinho);border-color:var(--ouro);padding-top:24px;padding-bottom:24px}
+.porta.maior h3{color:var(--marfim);font-size:27px} .porta.maior p{color:rgba(247,241,230,.88)}
+.porta.maior>.i,.porta.maior .ic{color:var(--ouro)} .porta.maior .ic{background:rgba(247,241,230,.08);border-color:var(--ouro)}
+@media (min-width:900px){
+  .heroi.ini{padding:54px 0 60px} .heroi.ini .cx{align-items:center;grid-template-columns:.85fr 1.15fr} .heroi.ini .txt{padding-bottom:0}
+  .heroi.ini .logo{display:block;width:130px;margin-bottom:24px} .mural img{width:92px;height:110px} .heroi.ini h1{font-size:50px} .heroi.ini .sub{font-size:18px}
+  .chama{margin-top:0;min-width:0} .mural{margin:0} .chama h2{font-size:36px} .chama .meu{width:220px;height:264px}
+}
+@media (prefers-reduced-motion:reduce){.mural .fila{animation:none}}
+
 /* cabeça das outras telas */
 .cab{background:var(--vinho);color:var(--marfim);padding:34px 0 38px;position:relative;overflow:hidden}
 .cab h1{color:var(--marfim)} .cab h1 i{color:var(--ouro);display:block}
@@ -586,15 +619,15 @@ details.or .co{padding:0 18px 18px}
 
 <!-- ============================== INÍCIO ============================== -->
 <section class="tela" id="t-inicio">
-  <div class="heroi">
+  <div class="heroi ini">
     <div class="cx">
       <div class="txt">
         <img class="logo" src="img/logo_branco.png" alt="Oblatas do Cenáculo" width="298" height="300">
-        <div class="olho">Veni Sancte Spiritus!</div>
+        <div class="olho">Irmãs Oblatas do Cenáculo</div>
         <h1>Por eles eu rogo; e por eles eu me consagro</h1>
         <p class="sub">Pelo triunfo do Espírito Santo e santificação das almas sacerdotais.</p>
       </div>
-      <div class="arco"><img src="img/irma_arco.jpg" alt="Irmã Oblata do Cenáculo em oração, com coroa de flores" width="900" height="1097"></div>
+      <div class="chama" id="chama"><div class="esq" style="opacity:.2"></div></div>
     </div>
   </div>
 
@@ -612,6 +645,7 @@ details.or .co{padding:0 18px 18px}
   <div class="sec">
     <div class="cx duas">
       <div>
+        <div class="arco-q"><img src="img/irma_arco.jpg" alt="Irmã Oblata do Cenáculo em oração, com coroa de flores" width="900" height="1097" loading="lazy"></div>
         <div class="olho">Quem somos</div>
         <h2>Irmãs Oblatas <i>do Cenáculo</i></h2>
         <div class="luzes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -678,7 +712,7 @@ details.or .co{padding:0 18px 18px}
   <div class="sec">
     <div class="cx">
       <div class="portas">
-        <a class="porta" href="#rogo"><div class="ic"><svg class="i"><use href="#i-cruz"/></svg></div><div><h3>Por eles eu rogo</h3><p id="porta-rogo">Receba um seminarista e acompanhe a caminhada dele até a ordenação.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
+        <a class="porta maior" href="#rogo"><div class="ic"><svg class="i"><use href="#i-cruz"/></svg></div><div><h3>Por eles eu rogo</h3><p id="porta-rogo">Receba um seminarista e acompanhe a caminhada dele até a ordenação.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
         <a class="porta" href="#evangelho"><div class="ic"><svg class="i"><use href="#i-livro"/></svg></div><div><h3>Evangelho do dia</h3><p id="porta-ev">A Palavra de hoje.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
         <a class="porta" href="#oracoes"><div class="ic"><svg class="i"><use href="#i-chama"/></svg></div><div><h3>Orações</h3><p>Ao Espírito Santo, pelos sacerdotes e as orações de todo dia.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
         <a class="porta" href="#tercos"><div class="ic"><svg class="i"><use href="#i-terco"/></svg></div><div><h3>Terços</h3><p id="porta-terco">O Santo Terço, com os mistérios de hoje.</p></div><svg class="i"><use href="#i-seta"/></svg></a>
@@ -1347,7 +1381,11 @@ function conviteDe(s) {
 let alvoRogo = null;
 async function desenharSelo() {
   const selo = $('#selo'), g = lerRogo();
-  if (!g || !lerPerfil()) { selo.hidden = true; $('#sauda').hidden = false; return; }
+  if (!g || !lerPerfil()) {
+    // sem seminarista: o convite acompanha a pessoa nas outras telas (na inicial e na do sorteio o chamado já está na página)
+    const t = location.hash.slice(1); selo.hidden = true; $('#sauda').hidden = false;
+    $('#sauda').innerHTML = !t || t === 'inicio' || t === 'rogo' || TELAS.indexOf(t) < 0 ? 'Veni Sancte Spiritus!' : '<a href="#rogo">Receber um seminarista</a>'; return;
+  }
   const s = await meuSeminarista();
   const feito = lerRezei().includes(diaLocal());
   const iniciais = s.nome.split(/\s+/).slice(0, 2).map(p => p.charAt(0)).join('').toUpperCase();
@@ -2228,7 +2266,25 @@ async function abrirAvisos() {
 /* ============================================================
    INÍCIO: o Evangelho de hoje e o próximo aviso
    ============================================================ */
+// o chamado principal: receber um seminarista ou, para quem já recebeu, rezar por ele hoje
+async function desenharChamado() {
+  const cx = $('#chama'), g = lerRogo();
+  if (g && lerPerfil()) {
+    const s = await meuSeminarista(), feito = lerRezei().includes(diaLocal());
+    cx.innerHTML = '<div class="meu">' + (podeFoto(s) ? '<img src="' + esc(s.foto) + '" alt="Foto de ' + esc(s.nome) + '">' : SILHUETA) + '</div><h2>Você reza por <i>' + esc(s.nome) + '</i></h2>' +
+      '<p>' + (feito ? 'Você já rezou por ele hoje. Deo gratias!' : 'Hoje ele conta com a sua oração.') + '</p><a class="bt ouro" href="#rogo">' + (feito ? 'Acompanhar a caminhada dele' : 'Rezar por ele hoje') + '</a>';
+    $('.bt', cx).onclick = () => { if (!feito) alvoRogo = 'rezei'; };
+    return;
+  }
+  let l = []; try { l = (await Api.seminaristas()).map(comDemo).filter(s => String(s.ativo || 'sim').toLowerCase() !== 'não' && (s.situacao || SITUACOES[0]) === SITUACOES[0]); } catch (e) {}
+  const fs = l.filter(podeFoto).map(s => s.foto.replace('img/sem/', 'img/sem/rosto/')), m = Math.ceil(fs.length / 2);
+  const fila = a => { while (a.length < 8) a = a.concat(a); return '<div class="fila">' + a.concat(a).map(f => '<img src="' + esc(f) + '" alt="" width="80" height="96">').join('') + '</div>'; };
+  cx.innerHTML = (fs.length >= 6 ? '<div class="mural" role="img" aria-label="Rostos dos seminaristas que esperam a sua oração">' + fila(fs.slice(0, m)) + fila(fs.slice(m)) + '</div>' : '') +
+    '<h2>Reze por um <i>seminarista</i></h2><p>' + (l.length ? 'São ' + num(l.length) + ' a caminho do altar. ' : '') + 'Receba um deles e acompanhe a caminhada até a ordenação.</p>' +
+    '<a class="bt ouro" href="#rogo">Receber meu seminarista</a>';
+}
 async function abrirInicio() {
+  desenharChamado();
   try {
     const d = dataDeIso(diaLocal()), l = await evangelhoDe(d);
     $('#ini-ev').innerHTML = '<div class="olho" style="margin-bottom:4px">Evangelho do dia</div><div class="peq pm">' + esc(dataLonga(d)) + '</div>' +
